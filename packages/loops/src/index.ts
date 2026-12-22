@@ -24,7 +24,9 @@ import kinetic2 from './loops/kinetic2.ts';
 import kinetic3 from './loops/kinetic3.ts';
 import illustration2 from './loops/illustration2.ts';
 import illustration3 from './loops/illustration3.ts';
+import game2 from './loops/game2.ts';
+import game3 from './loops/game3.ts';
 import vfx from './loops/vfx.ts';
 
 export { compile, still, type Loop } from './engine.ts';
-export const loops: Loop[] = [essentials, ui, ui2, ui3, animation, animation2, animation3, editing, editing2, editing3, kinetic, kinetic2, kinetic3, illustration, illustration2, illustration3, game, camera, lenses, composition, lighting, color, vfx, sound, music].flat();
+export const loops: Loop[] = [essentials, ui, ui2, ui3, animation, animation2, animation3, editing, editing2, editing3, kinetic, kinetic2, kinetic3, illustration, illustration2, illustration3, game, game2, game3, camera, lenses, composition, lighting, color, vfx, sound, music].flat();
