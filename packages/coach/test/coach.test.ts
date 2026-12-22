@@ -53,7 +53,7 @@ describe('apply and guides', () => {
   it('applies swaps and additions', () => {
     const text = 'The ball squishes and the background is blurry.';
     const h = run(text);
-    expect(apply(text, h.map(hit => ({ hit, term: hit.terms[0] })))).toBe('The ball squashes and stretches and the background blurred with a shallow depth of field.');
+    expect(apply(text, h.map(hit => ({ hit, term: hit.terms[0] })))).toBe('The ball squishes, using squash and stretch and the background is blurry, using shallow depth of field.');
   });
   it('builds guide wording from the picks', () => {
     const bold = guides.find(g => g.id === 'bold')!;
@@ -74,5 +74,51 @@ describe('library terms', () => {
     expect(ids('Horror short: hallway lit from below, the camera slowly gets closer to the door, everything goes silent.'))
       .toEqual(['underlight', 'pushin', 'silencebeat']);
     expect(ids('Platformer: the jump feels floaty and coins should fly to the counter when collected.')).toEqual(['jumparc/fastfall', 'collectburst']);
+  });
+});
+
+describe('agent handoff documents', () => {
+  it('keeps the creative sections and drops set-up and code', async () => {
+    const { parseHandoff } = await import('../src/context.ts');
+    const doc = `# Rust Knight trailer\n\n## Goal\nA 60 second action trailer for YouTube. Combat should feel heavy.\n\n## Setup\nRun npm install.\n\n\`\`\`\nnpm run dev\n\`\`\`\n\n## Style and tone\nGritty, anime impact frames. Avoid glitch effects.\n`;
+    const h = parseHandoff(doc);
+    expect(h.name).toBe('Rust Knight trailer');
+    expect(h.text).toContain('Combat should feel heavy');
+    expect(h.text).toContain('Avoid glitch effects');
+    expect(h.text).not.toContain('npm');
+    expect(h.dropped).toContain('Setup');
+  });
+  it('reads JSON handoffs', async () => {
+    const { parseHandoff } = await import('../src/context.ts');
+    const h = parseHandoff(JSON.stringify({ title: 'Ad', summary: 'A calm product ad.', repo: 'x/y', style: 'premium, minimal' }));
+    expect(h.name).toBe('Ad');
+    expect(h.text).toContain('premium');
+    expect(h.text).not.toContain('x/y');
+  });
+});
+
+describe('recipes tied to a phrase', () => {
+  it('keeps the phrase, drops removed steps, adds extras and intensity', async () => {
+    const { weaveRecipe, find } = await import('../src/index.ts');
+    const text = 'When the hero punches the robot, I want the hit to feel hard.';
+    const h = find(text, terms, { triggers, recipes, guides }).find(x => x.kind === 'recipe')!;
+    expect(h).toBeTruthy();
+    const first = h.recipe!.phases[0]!.items.find(([id]) => id)![0]!;
+    const out = weaveRecipe(text, h, terms, { skip: [first], extra: ['dutch'], intensity: 4 });
+    expect(out).toContain(h.phrase + ' (strong intensity; ');
+    expect(out).toContain('also dutch angle');
+    expect(out).not.toContain(byId.get(first)!.name.toLowerCase() + ',');
+  });
+});
+
+describe('options per phrase', () => {
+  it('pads a phrase to several choices without repeats', async () => {
+    const { padOptions } = await import('../src/index.ts');
+    const h = padOptions(run('The letters show up one by one.', 'balanced', { max: 4 }), terms, 4);
+    const t = h[0]!.terms.map(x => x.id);
+    expect(t[0]).toBe('stagger');
+    expect(t.length).toBeGreaterThan(1);
+    expect(new Set(t).size).toBe(t.length);
+    expect(h[0]!.why.length).toBe(t.length);
   });
 });

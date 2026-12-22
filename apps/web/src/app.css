@@ -48,16 +48,29 @@ section + section { margin-top: var(--space-6); }
 .legend mark { color: inherit; width: 22px; height: 12px; display: inline-block; }
 .seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: var(--radius-pill); background: var(--color-surface-alt); }
 .seg .chip { border-color: transparent; min-height: 32px; }
-.sugs { display: grid; gap: var(--space-3); max-height: min(70vh, 720px); overflow: auto; padding: 2px; }
-.sug { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: var(--space-3); align-items: start; }
+.sugs { display: grid; gap: var(--space-4); max-height: min(78vh, 900px); overflow: auto; padding: 2px; }
+/* One card per phrase: options on top, the demo across the top third, then a big title and "More details". */
+.sug { display: grid; gap: var(--space-3); align-content: start; }
 .sug--goal { border-style: dashed; }
 .sug--pair { border-style: dashed; }
 .sug q, .gcard q, .rcard q { font-style: italic; color: var(--color-ink-soft); }
-.sug__term { font-family: var(--font-display); font-weight: var(--font-weight-display); font-size: var(--font-size-lg); line-height: 1.15; }
-.sug p { margin: var(--space-1) 0 var(--space-2); font-size: var(--font-size-sm); }
-.why { font-size: var(--font-size-xs); color: var(--color-ink-soft); margin-bottom: var(--space-2); }
+.sug__lead { line-height: 1.4; }
+.alts { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.alts .chip { min-height: 36px; }
+.sug__media .slot { --slot-aspect: 16 / 9; }
+.sug__media .slot__label { font-size: var(--font-size-lg); }
+.sug__term { font-family: var(--font-display); font-weight: var(--font-weight-display); font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.25rem); line-height: 1.05; text-decoration: none; color: var(--color-ink); }
+.sug__term:hover { text-decoration: underline; }
+.sug__more { border-top: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); }
+.sug__more > summary { cursor: pointer; padding: var(--space-2) 0; font-weight: var(--font-weight-medium); list-style: none; display: flex; justify-content: space-between; align-items: center; min-height: 44px; }
+.sug__more > summary::-webkit-details-marker { display: none; }
+.sug__more > summary::after { content: '+'; font-size: var(--font-size-lg); transition: transform var(--motion-duration-base) var(--motion-ease-spring); }
+.sug__more[open] > summary::after { transform: rotate(45deg); }
+.sug__more > :not(summary) { margin: 0 0 var(--space-3); }
+.sug__more p { font-size: var(--font-size-md); }
+.sug__more .small a { color: inherit; }
+.why { font-size: var(--font-size-sm); color: var(--color-ink-soft); }
 .why b { color: var(--color-ink); }
-@media (max-width: 520px) { .sug { grid-template-columns: 80px minmax(0, 1fr); } }
 .empty { padding: var(--space-5); text-align: center; color: var(--color-ink-soft); border: var(--border-width) dashed var(--color-line); border-radius: var(--radius-md); }
 
 /* guided card */
@@ -79,6 +92,19 @@ section + section { margin-top: var(--space-6); }
 .ritem b { display: block; }
 .ritem a { text-decoration: none; }
 .ritem a:hover b { text-decoration: underline; }
+.rcard .ritem { grid-template-columns: 64px minmax(0, 1fr) auto; }
+.rcard .ritem.is-off > :not(.ritem__x) { opacity: .4; }
+.rcard .ritem.is-off b { text-decoration: line-through; }
+.ritem__x { all: unset; box-sizing: border-box; cursor: pointer; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; line-height: 1; border: var(--border-width) solid var(--color-line); background: var(--color-surface); color: var(--color-ink); }
+.ritem__x:hover { border-color: var(--color-ink); }
+.ritem__x:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+.radd { display: flex; gap: var(--space-2); margin-top: var(--space-2); }
+.radd .field { flex: 1; min-width: 0; }
+.rint { display: grid; gap: var(--space-1); padding-top: var(--space-2); border-top: 1px solid var(--color-line); }
+.rint label { display: flex; justify-content: space-between; }
+.rint label span { font-weight: var(--font-weight-medium); text-transform: capitalize; }
+.rint input[type=range] { width: 100%; accent-color: var(--color-brand); min-height: 32px; }
+.rint__ends { display: flex; justify-content: space-between; }
 .ritem .nodemo { aspect-ratio: 1; border-radius: var(--radius-sm); border: 1.5px dashed var(--color-line); display: grid; place-items: center; font-size: 10px; color: var(--color-ink-soft); text-align: center; }
 details.fold { border-top: 1px solid var(--color-line); }
 details.fold > summary { cursor: pointer; padding: var(--space-3) 0; font-family: var(--font-display); font-weight: var(--font-weight-display); font-size: var(--font-size-lg); list-style: none; display: flex; justify-content: space-between; gap: var(--space-3); }
@@ -151,3 +177,13 @@ a.tag:hover { background: var(--color-line); transform: translateY(var(--motion-
 .flipdemo.is-flipped .panel { transform: rotateY(-180deg); }
 .compgrid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
 .swap-note { border-left: 3px solid var(--color-brand); padding-left: var(--space-3); }
+
+/* project context documents (agent handoffs) and "point at the phrase" mode */
+.handoff { border: var(--border-width) dashed var(--color-line); border-radius: var(--radius-md); padding: var(--space-2) var(--space-3); }
+.handoff > summary { cursor: pointer; font-weight: var(--font-weight-medium); min-height: 36px; display: flex; align-items: center; }
+.handoff textarea { min-height: 90px; }
+.docs { display: grid; gap: var(--space-2); }
+.doc { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--color-surface-alt); }
+.doc > div { display: grid; }
+.pending { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--color-brand); color: var(--color-on-brand, var(--color-ink)); }
+.pending[hidden] { display: none; }
