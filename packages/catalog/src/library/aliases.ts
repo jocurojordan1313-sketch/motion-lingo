@@ -91,4 +91,6 @@ export const extraAliases: Record<string, string[]> = {
   posterize: ['posterise'],
   echoeffect: ['echo'],
   pagecurl: ['page turn', 'CC Page Turn'],
+  beauty: ['de-aging', 'digital de-aging', 'beautifying'],
+  grainmatch: ['denoise and regrain', 'regrain'],
 };

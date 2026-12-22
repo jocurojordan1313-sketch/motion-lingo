@@ -31,3 +31,4 @@ to mark which catalog terms a source confirms. A term confirmed here shows "Foun
 | davinci-resolve-resolvefx.txt | DaVinci Resolve 18 Reference Manual, ResolveFX overview chapter (partial read) |
 | blender-compositor-nodes.txt | https://docs.blender.org/manual/en/4.5/compositing/index.html |
 | unity-animation-glossary.txt | https://docs.unity3d.com/2023.2/Documentation/Manual/AnimationGlossary.html |
+| vidiq-transcripts-2026-12-22.txt | Terms spoken in 6 YouTube breakdowns pulled with vidIQ: E0pOLukIB4s, 0GYcJmwa6hs, lLAj2rvBouI, 74RgTcutbL8, 3WRSIS6Q3cg (sound), d5uP3wjc3Tc (VFX compositing) |
