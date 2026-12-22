@@ -1,0 +1,14 @@
+{
+  "name": "@motion-lingo/loops",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Looping vector demos for the term library, drawn in code. `npm run loops` writes them to apps/web/public/media.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@fontsource/shrikhand": "^5.3.1",
+    "opentype.js": "^2.0.2"
+  }
+}

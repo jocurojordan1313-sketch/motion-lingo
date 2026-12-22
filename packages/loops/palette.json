@@ -1,0 +1,19 @@
+{
+  "$about": "Colors every loop is drawn with. Each is [path in packages/brand/src/tokens.json, value to use until that token exists], or a tint: {\"mix\": [a, b, how much of b]}. Change the brand tokens, run `npm run loops`, and every loop is redrawn.",
+  "cream": ["color.cream", "#FFF4D6"],
+  "navy": ["color.navy", "#14215C"],
+  "yellow": ["color.yellow", "#FFDD00"],
+  "pink": ["color.pink", "#FF6FA8"],
+  "orange": ["color.orange", "#FF8038"],
+  "teal": ["color.teal", "#2CC9B5"],
+  "white": ["", "#FFFFFF"],
+  "sky": { "mix": ["teal", "white", 0.62] },
+  "cream2": { "mix": ["cream", "orange", 0.22] },
+  "pink2": { "mix": ["pink", "navy", 0.24] },
+  "navy2": { "mix": ["navy", "white", 0.17] },
+  "navy3": { "mix": ["navy", "white", 0.38] },
+  "night": { "mix": ["navy", "#000000", 0.35] },
+  "skin": { "mix": ["orange", "cream", 0.42] },
+  "skin2": { "mix": ["orange", "cream", 0.1] },
+  "lettering": ["font.display", "Shrikhand"]
+}
