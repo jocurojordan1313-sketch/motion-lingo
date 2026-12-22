@@ -12,7 +12,7 @@ export function renderStyle(main: HTMLElement): () => void {
   main.innerHTML = `
   <div class="wrap">
     <div class="hero"><div class="eyebrow">Style guide</div><h1>One set of tokens for every app.</h1>
-      <p>Chamotion Lingo and the other Bin Suite apps share these fonts, colors, sizes and timings. Change a value in <code>packages/brand/src/tokens.json</code>, run <code>npm run tokens</code>, and every page updates. These are placeholders until the brand is final.</p>
+      <p>Chamotion Lingo and the other Bin Suite apps share these fonts, colors, sizes and timings. Change a value in <code>packages/brand/src/tokens.json</code>, run <code>npm run tokens</code>, and every page updates.</p>
       <div class="row" style="margin-top:var(--space-4)"><b>Preview as</b><div class="seg" id="prod">${Object.keys(T.products!).map(p => `<button class="chip" type="button" data-p="${p}" aria-pressed="${p === 'motion-lingo'}">${esc(p.replace('-', ' '))}</button>`).join('')}</div></div>
     </div>
 
@@ -20,7 +20,7 @@ export function renderStyle(main: HTMLElement): () => void {
       <div class="swatches">${colors.map(([k, v]) => `<div class="swatch"><i style="background:var(--color-${k})"></i><div><b>${esc(k)}</b><code>--color-${esc(k)}</code><code>${esc(pair(v))}</code></div></div>`).join('')}</div></section>
 
     <section><h2>Type</h2><p class="muted">Display: <code>${esc(String(T.font!.display))}</code><br>Body: <code>${esc(String(T.font!.body))}</code></p>
-      <div class="typescale">${sizes.reverse().map(k => `<div><code>--font-${k}</code><span style="font-size:var(--font-${k});font-family:${k.match(/2xl|3xl|xl/) ? 'var(--font-display)' : 'var(--font-body)'};font-weight:${k.match(/2xl|3xl/) ? 'var(--font-weight-bold)' : 'inherit'};line-height:1.15">Squash and stretch</span></div>`).join('')}</div></section>
+      <div class="typescale">${sizes.reverse().map(k => `<div><code>--font-${k}</code><span style="font-size:var(--font-${k});font-family:${k.match(/2xl|3xl|xl/) ? 'var(--font-display)' : 'var(--font-body)'};font-weight:${k.match(/2xl|3xl/) ? 'var(--font-weight-display)' : 'inherit'};line-height:1.15">Squash and stretch</span></div>`).join('')}</div></section>
 
     <section><h2>Space and shape</h2>
       <div class="tokrow">${Object.entries(T.space!).map(([k, v]) => `<div><div class="spacebox" style="width:var(--space-${k})"></div><code>space-${k} ${esc(String(v))}</code></div>`).join('')}</div>
