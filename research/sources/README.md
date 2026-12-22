@@ -13,3 +13,17 @@ to mark which catalog terms a source confirms. A term confirmed here shows "Foun
 | colorist-terms.txt | https://jayaretv.com/color/colorist-terms/ and https://redsharknews.com/post-vfx/item/7057-how-to-do-basic-color-correction-grading-suite-terminology |
 | film-scoring-glossary.txt | https://skool.com/audio-artist-academy/film-scoring-terms-glossary |
 | photography-dictionaries.txt | https://www.digitalcameraworld.com/uk/features/dictionary-of-photography-terms and https://expertphotography.com/photography-terms |
+| mocaponline-game-animation-glossary.txt | https://mocaponline.com/blogs/mocap-news/game-animation-glossary-terms |
+| morphic-sound-effects-glossary.txt | https://morphic.com/resources/how-to/sound-effects-glossary |
+| filmsound-terminology.txt | https://filmsound.org/terminology.htm |
+| zionandzion-motion-vfx-terms.txt | https://www.zionandzion.com/mastering-motion-graphics-and-visual-effects-vfx-lingo/ |
+| linearity-ui-animation-guide.txt | https://www.linearity.io/blog/ui-animation-guide/ |
+| videoproc-video-editing-terms.txt | https://videoproc.com/resource/video-editing-terms.htm |
+| tutsplus-video-editing-glossary.txt | https://photography.tutsplus.com/articles/video-film-editing-terms-beginners-glossary--cms-108567 |
+| mockplus-motion-design-principles.txt | https://mockplus.com/blog/post/20-motion-design-principles-with-examples |
+| provideocoalition-abcs-of-sound.txt | https://www.provideocoalition.com/the-abcs-of-sound/ and part II |
+| gamedeveloper-12-principles-games.txt | https://www.gamedeveloper.com/production/the-12-principles-of-animation-in-video-games |
+| wikipedia-video-game-glossary.txt | https://en.wikipedia.org/wiki/Glossary_of_video_game_terms (read via the IPFS mirror; animation and feel entries only) |
+| ucs-sound-categories.txt | Universal Category System sound library categories as listed at https://BigSoundBank.com/categories.html (category and "category + subcategory" names) |
+| reddit-vfx-wiki-glossary.txt | r/vfx wiki glossary, https://nyc1.lr.ggtyler.dev/r/vfx/wiki/intro_to_vfx/glossary (mirror) |
+| material-design-components.txt | https://developer.android.com/design/ui/mobile/guides/components/material-overview |
