@@ -13,6 +13,7 @@
     "check": "npm run typecheck && npm run validate && npm test",
     "dev": "npm run dev -w @motion-lingo/web",
     "build": "npm run build -w @motion-lingo/web",
+    "source-check": "node --experimental-strip-types scripts/source-check.ts",
     "tokens": "node --experimental-strip-types scripts/build-tokens.ts"
   },
   "devDependencies": {

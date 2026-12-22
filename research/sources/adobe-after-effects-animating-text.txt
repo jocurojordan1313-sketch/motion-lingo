@@ -1,0 +1,1 @@
+Text animator | Range selector | Wiggly selector | Expression selector | Character offset | Character value | Line anchor | Line spacing | Tracking | Per-character 3D | Randomize order | Blur | Skew | Text on path | Ramp up | Ease high | Ease low | Animate each letter
