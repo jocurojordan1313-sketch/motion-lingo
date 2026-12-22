@@ -1,0 +1,22 @@
+{
+  "name": "@motion-lingo/connector",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Chamotion Lingo MCP server: lets Claude (and other MCP clients) look up motion and design terms, coach a prompt and suggest effect recipes, using the person's own AI account.",
+  "bin": {
+    "chamotion-lingo-mcp": "./src/stdio.ts"
+  },
+  "scripts": {
+    "start": "node --experimental-strip-types src/stdio.ts",
+    "start:http": "node --experimental-strip-types src/http.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@motion-lingo/catalog": "0.1.0",
+    "@motion-lingo/coach": "0.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8"
+  }
+}

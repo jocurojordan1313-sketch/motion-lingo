@@ -1,0 +1,53 @@
+# Chamotion Lingo connector (MCP server)
+
+Gives Claude (and any MCP client) the Chamotion Lingo term library. It runs no AI and needs no API key:
+the person's own Claude account does the thinking, this server only supplies the vocabulary. Everything is read-only.
+
+## Tools
+
+| Tool | What it does |
+|---|---|
+| `coach_prompt` | Finds vague wording, goals and feelings in a prompt and suggests precise terms with reasons, demo links, recipes and an improved prompt. `pickiness`: light, balanced (default) or eager. |
+| `search_terms` | Word search over names, other names and descriptions, optionally in one category. |
+| `get_term` | Full entry for one term by id, name or another name ("American night" finds Day for night). |
+| `list_categories` | Categories, term counts and the books each draws on. |
+| `find_recipe` | Step-by-step technique recipes for an effect goal ("make a hit feel heavy"). |
+
+Prompt: `prompt_review` asks Claude to coach a prompt and wait for a yes before running it.
+
+Each term links to its looping demo in the web app. Set `CHAMOTION_APP_URL` to change where those links point.
+
+## Use it locally (Claude Desktop or Claude Code)
+
+Needs Node 22 or later and this repo cloned.
+
+Claude Code:
+
+```
+claude mcp add chamotion-lingo -- node --experimental-strip-types /path/to/repo/apps/connector/src/stdio.ts
+```
+
+Claude Desktop: Settings > Developer > Edit config, then add:
+
+```json
+{
+  "mcpServers": {
+    "chamotion-lingo": {
+      "command": "node",
+      "args": ["--experimental-strip-types", "/path/to/repo/apps/connector/src/stdio.ts"]
+    }
+  }
+}
+```
+
+## Use it in claude.ai (remote connector)
+
+1. Host the HTTP server somewhere public: `npm run start:http -w @motion-lingo/connector` serves `POST /mcp` (and `GET /health`) on `PORT` (default 8787). It is stateless, so any Node host works.
+2. In claude.ai: Customize > Connectors > + Add > Add custom connector. Name it Chamotion Lingo, paste `https://<your-host>/mcp`, choose "No sign in", then Add.
+
+Custom connectors work on every Claude plan, including Free (Free allows one custom connector).
+Source: https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp
+
+## Tests
+
+`npm test` runs the tools through a real MCP client, both in memory and over HTTP.
