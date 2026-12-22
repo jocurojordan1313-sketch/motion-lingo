@@ -1,7 +1,7 @@
 // Shapes, lettering, characters and props shared by every loop.
 import { h, type Kid, type Node, type Num, type Props, type Str } from './engine.ts';
-import { clamp, lerp, rad, rep, type Fn } from './motion.ts';
-import { C } from './palette.ts';
+import { clamp, lerp, rad, rep, TAU, type Fn } from './motion.ts';
+import { C, mix } from './palette.ts';
 import { letters } from './type.ts';
 
 export const n1 = (v: number) => Math.round(v * 10) / 10;
@@ -179,3 +179,29 @@ export const card = (w: number, ht: number, fill: Str, p: Props = {}, ...kids: K
 export const handset = (screen: Str, ...kids: Kid[]): Node => phone({ x: 100, y: 30 }, screen, ...kids);
 /** Something on screen between two moments, with short fades. */
 export const during = (a: number, b: number, fade = 0.05): Fn => t => Math.max(0, Math.min(1, (t - a) / fade, (b - t) / fade));
+
+export interface Gait { stride?: number; lift?: number; hip?: number; bob?: number; bounces?: number; lean?: number; arm?: number; elbow?: number; stance?: number; hunch?: number; head?: Num; toe?: number }
+/** Elbow or knee between two points, for two bones of the same length. `side` picks which way it bends. */
+export const joint = (ax: number, ay: number, bx: number, by: number, len: number, side = 1): [number, number, number, number] => {
+  const dx = bx - ax, dy = by - ay, d = Math.min(len * 2 - 0.01, Math.max(1, Math.hypot(dx, dy))), k = d / Math.max(1, Math.hypot(dx, dy)), out = Math.sqrt(len * len - (d / 2) ** 2) * side;
+  return [ax + (dx * k) / 2 + (dy * k / d) * out, ay + (dy * k) / 2 - (dx * k / d) * out, ax + dx * k, ay + dy * k];
+};
+/** Someone walking to the right, seen from the side, about 190 tall with feet at 0,0. `ph` is where in the step cycle they are: 0 is contact, .08 down, .25 passing, .38 up. */
+export function walker(p: Props, ph: Fn, gait: Gait = {}, wear: Outfit = {}): Node {
+  const q = { stride: 38, lift: 22, hip: 84, bob: 5, bounces: 2, lean: 4, arm: 32, elbow: 24, stance: 0.5, hunch: 0, head: 0, toe: 22, ...gait };
+  const skin = wear.skin ?? C.skin, top = wear.top ?? C.pink, legs = wear.legs ?? C.navy2, hair = wear.hair ?? C.navy, shoe = C.navy, far = (c: Str) => (typeof c === 'string' ? mix(c, C.navy, 0.3) : c);
+  const w = (v: number) => ((v % 1) + 1) % 1, hipY = (t: number) => -q.hip + q.bob * Math.cos(TAU * q.bounces * (ph(t) - 0.08));
+  const foot = (u: number): [number, number, number] => {
+    if (u < q.stance) { const v = u / q.stance; return [q.stride * (1 - 2 * v), 0, v < 0.12 ? -q.toe * (1 - v / 0.12) : v > 0.72 ? ((v - 0.72) / 0.28) * q.toe * 1.4 : 0]; }
+    const v = (u - q.stance) / (1 - q.stance), e = v * v * (3 - 2 * v); return [q.stride * (2 * e - 1), -q.lift * Math.sin(Math.PI * v), q.toe * 1.4 * (1 - v) - q.toe * v];
+  };
+  const leg = (off: number, color: Str): Kid[] => {
+    const f = (t: number) => foot(w(ph(t) + off)), heel = (t: number) => { const [x, y, a] = f(t); return [x - 8, y - 9 - Math.max(0, a) * 0.42] as const; };
+    return [line(t => { const h = hipY(t), [ax, ay] = heel(t), [kx, ky, ex, ey] = joint(0, h, ax, ay, 40, 1); return `M0 ${n1(h)}L${n1(kx)} ${n1(ky)}L${n1(ex)} ${n1(ey)}`; }, color, 17),
+      g({ x: t => heel(t)[0], y: t => heel(t)[1], r: t => f(t)[2] }, path('M-11 9V-2Q-11 -10 0 -9Q12 -4 24 2Q28 9 20 9Z', shoe))];
+  };
+  const arm = (off: number, color: Str): Kid => line(t => { const a = rad(-Math.cos(TAU * (ph(t) + off)) * q.arm - q.hunch * 0.6), b = a + rad(q.elbow + Math.max(0, -Math.cos(TAU * (ph(t) + off))) * q.elbow * 0.6), x = Math.sin(a) * 27, y = -46 + Math.cos(a) * 27; return `M0 -46L${n1(x)} ${n1(y)}L${n1(x + Math.sin(b) * 26)} ${n1(y + Math.cos(b) * 26)}`; }, color, 12);
+  const upper = (...kids: Kid[]) => g({ y: hipY, r: q.lean + q.hunch * 0.5 }, ...kids);
+  return g(p, upper(arm(0.5, far(skin))), ...leg(0.5, far(legs)), ...leg(0, legs),
+    upper(block(40, 62, top, { rx: 18, y: 8 }), g({ y: -62, r: t => q.hunch * 0.4 + val(q.head, t) }, circ(23, skin, { x: 5, y: -16 }), circ(3.4, C.navy, { x: 18, y: -17 }), path('M-20 -8Q-26 -42 8 -41Q27 -40 27 -26Q14 -32 2 -26Q-2 -12 -14 -4Z', hair)), arm(0, skin)));
+}
