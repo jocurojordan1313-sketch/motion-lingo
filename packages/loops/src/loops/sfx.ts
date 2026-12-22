@@ -1,11 +1,11 @@
 // Sound effects, first set. Each picture is timed to scripts/sounds/sfx.ts, second for second.
-import { beats, bars, heard, level, lips, mic, note, phones, pops, rings, says, speaker } from '../ear.ts';
-import { fire, smoke, tag } from '../fx.ts';
+import { beats, bars, heard, level, lips, mic, note, phones, pops, rings, says } from '../ear.ts';
+import { tag } from '../fx.ts';
 import { clamp, k, lerp, on, osc, rep, shake, TAU } from '../motion.ts';
 import { C, mix } from '../palette.ts';
-import { arrow, block, box, circ, eyes, finger, g, ground, handset, HEART, house, lamp, line, oval, path, person, poly, rect, spell, star, stride, text, tick, tower, walker } from '../parts.ts';
+import { block, box, circ, eyes, finger, g, ground, HEART, line, oval, path, person, poly, rect, star, text, tick, tower, walker } from '../parts.ts';
 import { burst, full, puff } from '../play.ts';
-import { city, cuts, forest, portrait, room } from '../scenes.ts';
+import { city, cuts, portrait, room } from '../scenes.ts';
 
 const show = (a: number, b: number) => on(a, b);
 

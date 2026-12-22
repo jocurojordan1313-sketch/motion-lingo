@@ -1,5 +1,5 @@
 // Sound effects, first set. Moments match packages/loops/src/loops/sfx.ts, second for second.
-import { babble, band, bass, bell, bird, brass, bubble, chord, clap, crackle, crash, crumbs, cut, drive, drums, gain, hat, high, hit, key, kick, level, low, make, many, map, mix, noise, note, pad, piano, pluck, ramp, reverse, room, say, silence, snap, snare, speed, step, strings, swoosh, taiko, thud, tiny, tone, tremolo, tune, wind, type Buf, type Out } from './kit.ts';
+import { babble, band, bass, bell, bird, brass, bubble, chord, crackle, crash, crumbs, cut, drive, drums, gain, high, hit, key, kick, level, low, many, map, mix, noise, note, pad, piano, pluck, ramp, reverse, room, say, snap, snare, speed, step, swoosh, taiko, thud, tiny, tone, tremolo, tune, wind, type Buf, type Out } from './kit.ts';
 
 type Part = [number, Buf, number?];
 /** A bright little loop of music, for anything that needs a song to happen to. */

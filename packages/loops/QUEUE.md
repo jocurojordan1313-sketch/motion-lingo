@@ -1,13 +1,9 @@
 # Loop queue
 
-1215 of 1318 terms have a loop. 103 are queued in 2 batches.
+1272 of 1318 terms have a loop. 46 are queued in 1 batches.
 
 Written by `npm run loops`. Terms added to the library join the queue on the next run.
 
-## 1. Sound effects (57)
-
-Creature vocals `creaturesfx`, Horror sound effects `horrorsfx`, Cash register sound `cashsfx`, Camera shutter sound `camerasfx`, Notification sound `notifsfx`, Error sound `errorsfx`, Footsteps `footsteps`, Cloth foley `clothfoley`, Prop foley `propsfoley`, Hard effects `hardeffects`, Natural sound `natsound`, Soundscape `soundscape`, City ambience `citysfx`, Nature ambience `naturesfx`, Wind `windsfx`, Rain sound `rainsfx`, Underwater sound `underwatersfx`, Space silence `spacesilence`, Electrical hum `hum`, Sound layering `soundlayering`, Transient `transient`, Sweetener `sweetener`, Pitch shifting `pitchshift`, Time stretching `timestretch`, Granular synthesis `granular`, Synthesised effects `synthsfx`, EQ `eq`, Distortion and saturation `distortion`, Panning `panning`, Pre-impact silence `ducksfx`, Reversed sound `reversesfx`, Stutter effect `stuttersfx`, Radio chatter `telephone`, Megaphone voice `megaphone`, Whispered voice `whisper`, Crowd reaction `crowdreaction`, Countdown ticks `countdownsfx`, Alarm `alarmsfx`, Vinyl crackle `vinylcrackle`, Sound library `sfxlibrary`, Field recording `fieldrecording`, Adaptive audio `adaptiveaudio`, Sound variation `randomization`, Sound for silent viewing `audiodescription`, Acousmatic sound `acousmatic`, Added value `addedvalue`, Synchresis `synchresis`, Anempathetic sound `anempathetic`, Dialogue priority `vococentrism`, Establishing sound `establishingsound`, Hyper-real sound `hyperreal`, Production sound `productionsound`, Worldizing `worldizing`, Whoosh-to-hit `whooshtohit`, Downer `downer`, Suck-back `suckback`, Gore foley `gorefoley`
-
-## 2. Music and rhythm (46)
+## 1. Music and rhythm (46)
 
 Mickey-mousing `mickeymousing`, Silence beat `silencebeat`, Swell `swell`, Needle drop `needledrop`, Score `score`, Leitmotif `leitmotif`, Diegetic sound `diegetic`, Diegetic shift `transdiegetic`, Cutting to music `musiccut`, Musical button `button`, Tension strings `tension`, Lo-fi texture `lofi`, Hitting the beat `musicaltiming`, Tempo (BPM) `tempo`, Downbeat `downbeat`, Off-beat cutting `offbeat`, Pacing `pacing`, Build-up `buildup`, Breakdown `musicbreakdown`, Music fade-out `musicfade`, Music crossfade `musiccrossfade`, Stems `stems`, Re-edit to length `remix`, Ostinato `ostinato`, Contrapuntal music `counterpointmusic`, Emotional underscore `emotionalscore`, Epic trailer music `epicmusic`, Trending audio `trendingaudio`, Music lip sync `lipsyncmusic`, Temp track `temptrack`, Spotting session `spotting`, Cue sheet `cuesheet`, Click track `clicktrack`, Free timing `freetiming`, Music bed `musicbed`, Bumper `bumpermusic`, Featured music `featuredmusic`, Music montage `musicmontage`, Half-time feel `halftime`, Double-time `doubletime`, Key change `keychange`, Song structure `songstructure`, Cold ending `coldending`, Vamp `vamp`, Pickup `anacrusis`, Music leads picture `audiolead`

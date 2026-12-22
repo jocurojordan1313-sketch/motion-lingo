@@ -1,6 +1,5 @@
 // Sound effects, second set. Moments match packages/loops/src/loops/sfx2.ts, second for second.
-import { band, bass, bell, bird, brass, chord, clap, crackle, crash, crumbs, crush, cut, drip, drive, engine, gain, high, hit, kick, lead, level, low, make, many, map, mix, noise, note, pad, place, pluck, ramp, reverse, room, rustle, say, semi, snap, speed, step, strings, swoosh, taiko, TAU, thud, tiny, tone, tune, white, type Buf, type Out } from './kit.ts';
-import { song } from './sfx.ts';
+import { band, bass, bell, bird, brass, chord, clap, crackle, crash, crumbs, crush, cut, drive, engine, gain, high, hit, kick, lead, low, make, many, map, mix, noise, note, pad, place, reverse, room, rustle, say, snap, strings, swoosh, taiko, TAU, thud, tiny, tone, tune, white, type Buf, type Out } from './kit.ts';
 
 type Part = [number, Buf, number?];
 /** Air pushed through lips or a nose. */

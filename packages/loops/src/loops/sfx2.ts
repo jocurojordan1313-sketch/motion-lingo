@@ -1,11 +1,11 @@
 // Sound effects, second set. Each picture is timed to scripts/sounds/sfx2.ts, second for second.
-import { beats, heard, level, lips, mic, note, phones, pops, rings, says } from '../ear.ts';
-import { fire, noise, smoke, tag } from '../fx.ts';
+import { beats, heard, level, lips, mic, phones, pops, rings } from '../ear.ts';
+import { fire, tag } from '../fx.ts';
 import { clamp, k, lerp, on, osc, random, rep, shake, TAU } from '../motion.ts';
 import { C, mix } from '../palette.ts';
-import { block, box, browser, circ, eyes, finger, g, ground, HEART, line, oval, path, person, phone, poly, rect, star, text, tick, tower, walker } from '../parts.ts';
-import { burst, coin, foe, full, gun, hop, puff } from '../play.ts';
-import { city, cuts, portrait, snow } from '../scenes.ts';
+import { block, box, circ, finger, g, ground, HEART, line, oval, path, person, poly, rect, star, text, tick, tower } from '../parts.ts';
+import { burst, foe, full, gun, hop, puff } from '../play.ts';
+import { cuts, portrait } from '../scenes.ts';
 import { car } from '../shots.ts';
 
 const RED = '#ff3b5c';
