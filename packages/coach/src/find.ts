@@ -95,6 +95,20 @@ function cues(obj: { cues: string[] }): RegExp[] {
   return c;
 }
 
+/** Compile every pattern up front (e.g. at server start-up) so the first prompt is as fast as the rest. */
+export function warm(terms: Term[], opts: { triggers?: Triggers; recipes?: Recipe[]; guides?: Guide[] } = {}): void {
+  // V8 compiles a RegExp on first use (and to native code on a later use). One run each keeps start-up
+  // well under Cloudflare's 1 s budget; the native step then happens over the first request or two.
+  const T = opts.triggers || EMPTY_TRIGGERS;
+  const all: (RegExp | null)[] = [];
+  for (const t of terms) {
+    const p = prep(t, T.terms[t.id]);
+    all.push(...p.term, ...p.goal, ...p.ctx, ...p.pairs.flat(), p.not, p.known);
+  }
+  for (const o of [...(opts.recipes || []), ...(opts.guides || [])]) all.push(...cues(o));
+  for (const r of all) if (r) { r.lastIndex = 0; r.exec('warm up'); }
+}
+
 /** Which media the text is about. */
 export function detectMedia(text: string, media: Triggers['media']): Medium[] {
   return (Object.entries(media) as [Medium, string[]][]).filter(([, words]) => firstMatch(anyRe(words), text)).map(([k]) => k);
@@ -133,18 +147,24 @@ export function find(text: string, terms: Term[], opts: FindOptions = {}): Hit[]
 
   for (const term of terms) {
     const p = prep(term, T.terms[term.id]);
-    const ctxHits = p.ctx.map(r => firstMatch(r, text)).filter((w): w is string => !!w).slice(0, 2);
-    const tm = p.medium || T.catMedium[term.cat] || null;
-    let medBonus = 0, medWhy: string | null = null;
-    if (tm && media.length) {
-      const shared = tm.filter(m => media.includes(m));
-      if (shared.length) { medBonus = 1; medWhy = 'fits a ' + MEDIUM_LABEL[shared[0]] + (fromProject ? ' project' : ' prompt'); }
-      else medBonus = -1;
-    }
+    // Context and medium only matter once a phrase matched, so they are worked out lazily (most terms never match).
+    let ctxHits: string[] | null = null, medBonus = 0, medWhy: string | null = null;
+    const context = () => {
+      if (ctxHits) return;
+      ctxHits = p.ctx.map(r => firstMatch(r, text)).filter((w): w is string => !!w).slice(0, 2);
+      const tm = p.medium || T.catMedium[term.cat] || null;
+      if (tm && media.length) {
+        const shared = tm.filter(m => media.includes(m));
+        if (shared.length) { medBonus = 1; medWhy = 'fits a ' + MEDIUM_LABEL[shared[0]] + (fromProject ? ' project' : ' prompt'); }
+        else medBonus = -1;
+      }
+    };
     const score = (kind: HitKind, s: number, e: number, ph: string): Cand => {
-      let sc = BASE[kind] + ctxHits.length + medBonus;
+      context();
+      const ctx = ctxHits!;
+      let sc = BASE[kind] + ctx.length + medBonus;
       const why = [kind === 'pair' ? '“' + ph + '” reads like it' : 'the phrase “' + ph + '”'];
-      if (ctxHits.length) why.push('context: ' + ctxHits.join(', '));
+      if (ctx.length) why.push('context: ' + ctx.join(', '));
       if (medWhy) why.push(medWhy);
       const pw = projPick.get(term.id);
       if (pw) { sc += 1; why.push('your brief: ' + pw.slice(0, 2).join(', ')); }

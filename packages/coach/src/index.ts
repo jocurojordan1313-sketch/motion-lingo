@@ -1,4 +1,4 @@
-export { find, apply, addition, recipeSentence, detectMedia, LEVELS } from './find.ts';
+export { find, warm, apply, addition, recipeSentence, detectMedia, LEVELS } from './find.ts';
 export type { Hit, HitKind, Level, FindOptions } from './find.ts';
 export { parseBrief, buildContext, projectPicks, LEX } from './context.ts';
 export type { Project, ProjectContext, ProjectPick, ParsedBrief, ParamKind } from './context.ts';
