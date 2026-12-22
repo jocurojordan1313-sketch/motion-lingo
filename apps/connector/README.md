@@ -40,13 +40,26 @@ Claude Desktop: Settings > Developer > Edit config, then add:
 }
 ```
 
-## Use it in claude.ai (remote connector)
+## Use it in claude.ai (remote connector, hosted free on Cloudflare Workers)
 
-1. Host the HTTP server somewhere public: `npm run start:http -w @motion-lingo/connector` serves `POST /mcp` (and `GET /health`) on `PORT` (default 8787). It is stateless, so any Node host works.
-2. In claude.ai: Customize > Connectors > + Add > Add custom connector. Name it Chamotion Lingo, paste `https://<your-host>/mcp`, choose "No sign in", then Add.
+`src/worker.ts` is the same connector for Cloudflare Workers (config in `wrangler.toml`). The Workers Free plan
+needs no card and never bills: past 100,000 requests a day, extra requests fail until midnight UTC.
+
+1. Make a free account at https://dash.cloudflare.com/sign-up.
+2. From the repo folder on your computer: `npm install`, then `npx wrangler login`
+   (opens the browser to approve), then `npm run deploy -w @motion-lingo/connector`. It prints the address,
+   like `https://chamotion-lingo.<your-name>.workers.dev`.
+3. In claude.ai: Customize > Connectors > + Add > Add custom connector. Name it Chamotion Lingo, paste the
+   address with `/mcp` on the end, choose "No sign in", then Add.
 
 Custom connectors work on every Claude plan, including Free (Free allows one custom connector).
 Source: https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp
+
+Speed: the Free plan allows 10 ms of CPU per request. All patterns are compiled at start-up (`warm()`), so a
+coach call takes about 3 to 7 ms. The first call on a fresh Worker instance can take longer while the regex
+engine finishes compiling; Cloudflare allows occasional overruns.
+
+Any other Node host also works: `npm run start:http -w @motion-lingo/connector` serves `POST /mcp` on `PORT`.
 
 ## Tests
 

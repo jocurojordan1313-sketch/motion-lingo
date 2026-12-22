@@ -5,13 +5,15 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 import { terms, triggers, recipes, guides, sources, CATEGORIES } from '@motion-lingo/catalog';
 import type { Term, Recipe } from '@motion-lingo/catalog';
-import { find, apply, recipeSentence, LEVELS } from '@motion-lingo/coach';
+import { find, warm, apply, recipeSentence, LEVELS } from '@motion-lingo/coach';
 import type { Level } from '@motion-lingo/coach';
 
 /** Where each term's looping demo lives. Override with CHAMOTION_APP_URL once the app has a home. */
 export const APP_URL = process.env.CHAMOTION_APP_URL || 'https://claude.ai/artifact/6ZZBJ9T9Cv9MQ2TKtvg7zE';
 
 const byId = new Map(terms.map(t => [t.id, t]));
+/** Compile all patterns once per process (Workers: during start-up, which has its own 1 s budget). */
+warm(terms, { triggers, recipes, guides });
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
 /** Short card used in lists. */
