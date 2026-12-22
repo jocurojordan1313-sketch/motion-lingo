@@ -1,12 +1,13 @@
 /* Generated from tokens.json by scripts/build-tokens.ts. Edit tokens.json, not this file. */
 :root {
   color-scheme: light dark;
-  --font-display: 'Syne', 'Inter', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, sans-serif;
+  --font-display: 'Shrikhand', Georgia, serif;
+  --font-body: 'Figtree', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --font-weight-regular: 400;
   --font-weight-medium: 600;
-  --font-weight-bold: 800;
+  --font-weight-bold: 700;
+  --font-weight-display: 400;
   --font-size-xs: 12px;
   --font-size-sm: 14px;
   --font-size-md: 16px;
@@ -16,31 +17,37 @@
   --font-size-3xl: clamp(36px, 6vw, 56px);
   --font-line-tight: 1.05;
   --font-line-body: 1.55;
-  --color-brand: light-dark(#ff5a3c, #ff6b4f);
-  --color-brand-ink: light-dark(#1a0d08, #1a0d08);
-  --color-accent: light-dark(#2b6cff, #7aa2ff);
-  --color-bg: light-dark(#ffffff, #121115);
-  --color-surface: light-dark(#ffffff, #1b1a20);
-  --color-surface-alt: light-dark(#f6f3ef, #232129);
-  --color-ink: light-dark(#17120f, #f3efe9);
-  --color-ink-soft: light-dark(#5b5550, #b3aca5);
-  --color-line: light-dark(#e6e0d9, #34313a);
-  --color-focus: light-dark(#2b6cff, #7aa2ff);
-  --color-success: light-dark(#1f9d55, #4ade80);
-  --color-warning: light-dark(#b7791f, #fbbf24);
-  --color-danger: light-dark(#d64545, #f87171);
-  --color-hl-term: light-dark(#ffe2da, #4a2318);
-  --color-hl-term-line: light-dark(#ff5a3c, #ff6b4f);
-  --color-hl-goal: light-dark(#dcf1ff, #17364a);
-  --color-hl-goal-line: light-dark(#2b8fd6, #5cb8f5);
-  --color-hl-recipe: light-dark(#fff1bf, #4a3d10);
-  --color-hl-recipe-line: light-dark(#e0a800, #e0a800);
-  --color-hl-guide: light-dark(#efe3ff, #33244a);
-  --color-hl-guide-line: light-dark(#8b5cf6, #a78bfa);
-  --color-hl-pair: light-dark(#ffe9dc, #3f2418);
-  --color-slot-bg: light-dark(#1d1c22, #0c0b0f);
-  --color-slot-ink: light-dark(#cfc8c0, #8d877f);
-  --color-slot-line: light-dark(#3a3842, #2b2931);
+  --color-yellow: #FFDD00;
+  --color-navy: #14215C;
+  --color-cream: #FFF4D6;
+  --color-pink: #FF6FA8;
+  --color-teal: #2CC9B5;
+  --color-orange: #FF8038;
+  --color-brand: light-dark(#FFDD00, #FFDD00);
+  --color-brand-ink: light-dark(#14215C, #14215C);
+  --color-accent: light-dark(#2CC9B5, #2CC9B5);
+  --color-bg: light-dark(#FFF4D6, #14215C);
+  --color-surface: light-dark(#FFFBF0, #273369);
+  --color-surface-alt: light-dark(#FFED96, #36416F);
+  --color-ink: light-dark(#14215C, #FFF4D6);
+  --color-ink-soft: light-dark(#474F77, #D0CABE);
+  --color-line: light-dark(#D0CABE, #51587C);
+  --color-focus: light-dark(#14215C, #FFDD00);
+  --color-success: light-dark(#1B7F47, #6FE0A0);
+  --color-warning: light-dark(#8F5A00, #FFDD00);
+  --color-danger: light-dark(#C23434, #FF9A9A);
+  --color-hl-term: light-dark(#FFE85B, #6B6840);
+  --color-hl-term-line: light-dark(#14215C, #FFDD00);
+  --color-hl-goal: light-dark(#B7EADC, #1B5377);
+  --color-hl-goal-line: light-dark(#14215C, #2CC9B5);
+  --color-hl-recipe: light-dark(#FFD3B8, #6B4350);
+  --color-hl-recipe-line: light-dark(#14215C, #FF8038);
+  --color-hl-guide: light-dark(#FFD1DA, #5A3873);
+  --color-hl-guide-line: light-dark(#14215C, #FF6FA8);
+  --color-hl-pair: light-dark(#FFF3B8, #45445A);
+  --color-slot-bg: light-dark(#14215C, #0E1741);
+  --color-slot-ink: light-dark(#FFF4D6, #FFF4D6);
+  --color-slot-line: light-dark(#51587C, #51587C);
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -49,13 +56,13 @@
   --space-6: 32px;
   --space-7: 48px;
   --space-8: 64px;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
   --radius-pill: 999px;
   --border-width: 1.5px;
-  --shadow-card: 0 1px 2px rgb(0 0 0 / .06), 0 4px 16px rgb(0 0 0 / .06);
-  --shadow-pop: 0 8px 32px rgb(0 0 0 / .18);
+  --shadow-card: 0 2px 0 rgb(20 33 92 / .14);
+  --shadow-pop: 0 8px 32px rgb(20 33 92 / .24);
   --motion-duration-instant: 80ms;
   --motion-duration-fast: 140ms;
   --motion-duration-base: 240ms;
@@ -69,13 +76,13 @@
   --motion-press-scale: .96;
   --motion-hover-lift: -2px;
   --slot-aspect: 1 / 1;
-  --slot-radius: 12px;
+  --slot-radius: 14px;
 }
 :root[data-theme=light] { color-scheme: light; }
 :root[data-theme=dark] { color-scheme: dark; }
 [data-product=motion-lingo] {
-  --color-brand: light-dark(#ff5a3c, #ff6b4f);
-  --color-accent: light-dark(#2b6cff, #7aa2ff);
+  --color-brand: light-dark(#FFDD00, #FFDD00);
+  --color-accent: light-dark(#2CC9B5, #2CC9B5);
 }
 [data-product=bin-goblin] {
   --color-brand: light-dark(#4caf50, #6fd473);

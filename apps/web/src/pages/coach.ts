@@ -1,6 +1,6 @@
 import { LEVELS, addition, apply, buildContext, buildGuide, find, guideAreas, projectPicks, recipeSentence, type Hit, type Level, type Project, type ProjectContext, type ProjectPick } from '@motion-lingo/coach';
 import type { Recipe } from '@motion-lingo/catalog';
-import { toast } from '@motion-lingo/brand';
+import { sprint, startSprint, toast } from '@motion-lingo/brand';
 import { areas, byId, copy, esc, guides, load, recipes, save, slot, strength, terms, termLink, triggers } from '../lib.ts';
 
 const SAMPLE = 'Logo intro for my channel. I want it to be bold. The letters show up one by one, then a ball drops in, squishes when it lands, and the title slides up and slows down at the end. Then we see the hero on a cliff. When the hero punches the robot, I want the hit to feel hard. I want them to look powerful, and I want to show how huge the city behind them is. The camera slides away really fast to the next shot, which fades into the end card. The ending should feel lonely and a little dreamy.';
@@ -13,9 +13,12 @@ type GuideState = { option?: number; strength?: number; area?: number };
 
 export function renderCoach(main: HTMLElement): () => void {
   main.innerHTML = `
-  <div class="wrap">
+  <div class="poster"><div class="wrap">
     <div class="hero"><div class="eyebrow">Prompt coach</div><h1>Say what you see, get the word pros use.</h1>
-      <p>Write your prompt the way you would say it. Vague phrases get highlighted with the proper term, why it fits, and an example of it moving.</p></div>
+      <p>Write your prompt the way you would say it. Vague phrases get highlighted with the proper term, why it fits, and an example of it moving.</p></div></div>
+    <button class="poster__scene" id="scene" type="button" aria-label="A chameleon sprinting at full speed. Tap to make it zoom off and change color.">${sprint()}</button>
+  </div>
+  <div class="wrap">
     <div class="coach">
       <div class="stack">
         <details class="proj panel" id="proj">
@@ -50,6 +53,7 @@ export function renderCoach(main: HTMLElement): () => void {
   </div>`;
 
   const $ = <T extends HTMLElement = HTMLElement>(id: string) => main.querySelector<T>('#' + id)!;
+  const stopSprint = startSprint(main, $('scene'));
   const ta = $<HTMLTextAreaElement>('prompt'), bd = $('bd');
   let matches: Hit[] = [], active = -1;
   let level: Level = load<Level>('level', 'balanced');
@@ -262,5 +266,5 @@ export function renderCoach(main: HTMLElement): () => void {
   if (pctx) $<HTMLDetailsElement>('proj').open = true;
   analyse();
 
-  return () => { ro.disconnect(); removeEventListener('resize', onResize); removeEventListener('message', onMsg); };
+  return () => { stopSprint(); ro.disconnect(); removeEventListener('resize', onResize); removeEventListener('message', onMsg); };
 }
