@@ -17,7 +17,7 @@ const data = loops.map(l => { const t = byId.get(l.id)!; return { id: l.id, name
 const html = readFileSync(at('../packages/loops/preview/index.html'), 'utf8')
   .replace('/*COLORS*/', Object.entries(C).map(([k, v]) => `--${k}:${v}`).join(';'))
   .replace('/*DATA*/[]', JSON.stringify(data).replace(/</g, '\\u003c'))
-  .replaceAll('{{done}}', String(loops.length)).replaceAll('{{total}}', terms.length.toLocaleString('en-US'));
+  .replaceAll('{{done}}', loops.length.toLocaleString('en-US')).replaceAll('{{total}}', terms.length.toLocaleString('en-US'));
 writeFileSync(out + 'index.html', html);
 for (let n = 0; n * PACK < data.length; n++) writeFileSync(`${out}loops-${n}.json`, JSON.stringify(Object.fromEntries(data.filter(d => d.pack === n)
   .map(({ id }) => [id, [readFileSync(`${pub}media/${id}.svg`, 'utf8'), readFileSync(`${pub}media/${id}.still.svg`, 'utf8')]]))));
