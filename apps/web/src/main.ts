@@ -35,7 +35,7 @@ function render() {
   const tab = r.section === 'term' ? 'library' : r.section;
   tabs.querySelectorAll('a').forEach(a => (a.getAttribute('href') === '#/' + tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   syncTabs(tabs);
-  document.title = (r.section === 'term' ? byId.get(r.id)?.name + ' · ' : '') + 'Motion lingo';
+  document.title = (r.section === 'term' ? byId.get(r.id)?.name + ' · ' : '') + 'Chamotion Lingo';
 }
 
 function transitionFor(): Transition {

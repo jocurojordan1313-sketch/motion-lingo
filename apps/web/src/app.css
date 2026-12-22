@@ -1,4 +1,4 @@
-/* Layout for the Motion lingo web app. Every color, font, size and timing comes from
+/* Layout for the Chamotion Lingo web app. Every color, font, size and timing comes from
    packages/brand tokens, so restyling happens in tokens.json, not here. */
 
 .skip { position: absolute; left: -999px; top: 8px; z-index: 60; }

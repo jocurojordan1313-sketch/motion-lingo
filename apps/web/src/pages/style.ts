@@ -12,7 +12,7 @@ export function renderStyle(main: HTMLElement): () => void {
   main.innerHTML = `
   <div class="wrap">
     <div class="hero"><div class="eyebrow">Style guide</div><h1>One set of tokens for every app.</h1>
-      <p>Motion lingo and Bin Goblin share these fonts, colors, sizes and timings. Change a value in <code>packages/brand/src/tokens.json</code>, run <code>npm run tokens</code>, and every page updates. These are placeholders until the brand is final.</p>
+      <p>Chamotion Lingo and the other Bin Suite apps share these fonts, colors, sizes and timings. Change a value in <code>packages/brand/src/tokens.json</code>, run <code>npm run tokens</code>, and every page updates. These are placeholders until the brand is final.</p>
       <div class="row" style="margin-top:var(--space-4)"><b>Preview as</b><div class="seg" id="prod">${Object.keys(T.products!).map(p => `<button class="chip" type="button" data-p="${p}" aria-pressed="${p === 'motion-lingo'}">${esc(p.replace('-', ' '))}</button>`).join('')}</div></div>
     </div>
 
