@@ -8,7 +8,7 @@ import { box, circ, eyes, g, line, oval, path, rect } from './parts.ts';
  * shadow is what tells most portrait lighting patterns apart. Shadows and light are shapes laid over it, cut to its outline.
  */
 export interface Who { hair?: Str; top?: Str; skin?: Str }
-export interface Mood { open?: Num; smile?: number; brow?: number; turn?: number; look?: Num; nose?: Str; extra?: Kid }
+export interface Mood { open?: Num; smile?: number; brow?: number; turn?: number; look?: Num; nose?: Str; ink?: Str; extra?: Kid }
 const HEAD = 'M108 160Q108 284 200 288Q292 284 292 160Q292 70 200 70Q108 70 108 160Z', BODY = 'M0 400H400Q394 322 316 312L236 300V250H164V300L84 312Q6 322 0 400Z', HAIR = 'M100 178Q88 44 200 44Q312 44 300 178Q296 128 262 116Q180 128 150 104Q112 126 100 178Z';
 // Every part runs the same way round, so overlaps stay filled.
 const CUT = `${HEAD}${BODY}M100 178Q112 126 150 104Q180 128 262 116Q296 128 300 178Q312 44 200 44Q88 44 100 178ZM90 184A16 16 0 0 0 122 184A16 16 0 0 0 90 184ZM278 184A16 16 0 0 0 310 184A16 16 0 0 0 278 184Z`;
@@ -17,7 +17,7 @@ export const ALL = 'M-60 -60H460V460H-60Z';
 export const sit = (w: Who, p: Props = {}, over: Kid[] = [], m: Mood = {}): Node => {
   const d = m.turn ?? 0, skin = w.skin ?? C.skin, hair = w.hair ?? C.pink2, s = m.smile ?? 10;
   return g(p, path(BODY, w.top ?? C.teal), path('M164 250H236V300Q200 330 164 300Z', skin), rect(160, 282, 80, 8, C.night, { o: 0.16 }), ...(d ? [circ(17, skin, { x: 112 - d * 0.1, y: 184 })] : [circ(15, skin, { x: 106, y: 184 }), circ(15, skin, { x: 294, y: 184 })]), path(HEAD, skin), path(HAIR, hair),
-    g({ x: d }, g({ x: m.look ?? 0 }, eyes(68, 9, C.navy, { x: 200, y: 176 }, m.open ?? 1)), ...[-1, 1].map(q => line('M-17 0Q0 -7 17 0', w.hair ?? C.pink2, 7, { x: 200 + q * 34, y: 146, r: q * (m.brow ?? 0) })), path('M202 172Q210 196 216 210Q206 222 188 215', 'none', { stroke: m.nose ?? '#e08a55', 'stroke-width': 5, 'stroke-linecap': 'round' }), path(`M172 ${246 - s / 3}Q200 ${246 + s} 228 ${246 - s / 3}`, 'none', { stroke: C.navy, 'stroke-width': 7, 'stroke-linecap': 'round' }), m.extra),
+    g({ x: d }, g({ x: m.look ?? 0 }, eyes(68, 9, m.ink ?? C.navy, { x: 200, y: 176 }, m.open ?? 1)), ...[-1, 1].map(q => line('M-17 0Q0 -7 17 0', w.hair ?? C.pink2, 7, { x: 200 + q * 34, y: 146, r: q * (m.brow ?? 0) })), path('M202 172Q210 196 216 210Q206 222 188 215', 'none', { stroke: m.nose ?? '#e08a55', 'stroke-width': 5, 'stroke-linecap': 'round' }), path(`M172 ${246 - s / 3}Q200 ${246 + s} 228 ${246 - s / 3}`, 'none', { stroke: m.ink ?? C.navy, 'stroke-width': 7, 'stroke-linecap': 'round' }), m.extra),
     g({ clip: path(CUT, '#fff') }, ...over));
 };
 /** Shadow and light laid on a sitter. */
