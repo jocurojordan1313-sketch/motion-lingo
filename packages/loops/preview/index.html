@@ -32,32 +32,38 @@ dialog::backdrop{background:rgb(10 15 45/.72)}
 #big svg{display:block;width:100%;height:auto}
 .txt{padding:16px 20px 20px}h2{font:400 28px/1.1 Shrikhand,Georgia,serif;margin:0 0 6px}.txt p{margin:0 0 16px}
 .row{display:flex;gap:8px;flex-wrap:wrap}.row button{min-height:48px;padding:0 20px;border-radius:99px;background:var(--chip);font-weight:700}
-.row #play{background:var(--yellow);color:var(--navy)}[hidden]{display:none!important}
+.row #play{background:var(--yellow);color:var(--navy)}#late{padding:0 16px 24px;text-align:center}[hidden]{display:none!important}
 </style></head><body>
 <header><h1>Every term, in motion</h1><p>{{done}} of {{total}} terms have a loop so far. Tap one to see it large.</p><div class="bar"><i id="fill"></i></div></header>
 <nav aria-label="Category" id="cats"></nav>
-<main id="grid"><p>Loading loops…</p></main>
+<main id="grid"></main>
+<p id="late" hidden>Some loops did not load. Reload the page to try again.</p>
 <dialog id="box" aria-labelledby="name"><div id="big"></div><div class="txt"><h2 id="name"></h2><p id="desc"></p><div class="row"><button id="play" type="button">Play sound</button><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button><button id="close" type="button">Close</button></div></div></dialog>
 <script>{
 const DATA=/*DATA*/[];
 const $=id=>document.getElementById(id),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('fill').style.width=100*DATA.length/Number('{{total}}'.replace(/,/g,''))+'%';
-let ART={},shown=DATA,now=0,audio=null;
+const ART={},packs={};
+let shown=DATA,now=0,audio=null;
+// Drawings come in packs, fetched when one of theirs is about to be seen.
+const pack=n=>packs[n]??=fetch('loops-'+n+'.json').then(r=>r.ok?r.json():Promise.reject()).then(a=>{Object.assign(ART,a)}).catch(()=>{delete packs[n];$('late').hidden=false});
 // Only loops on screen move, which spares the battery.
-const watch=new IntersectionObserver(es=>{for(const e of es){const want=url(e.target.dataset.id,e.isIntersecting&&!calm?0:1);if(e.target.getAttribute('src')!==want)e.target.src=want}},{rootMargin:'60px'});
+const seen=new Map(),show=async img=>{const id=img.dataset.id;if(!ART[id]){if(!seen.get(img))return;await pack(img.dataset.pack);if(!ART[id])return}const want=url(id,seen.get(img)&&!calm?0:1);if(img.getAttribute('src')!==want)img.src=want};
+const watch=new IntersectionObserver(es=>{for(const e of es){seen.set(e.target,e.isIntersecting);show(e.target)}},{rootMargin:'300px'});
 const urls={},url=(id,k)=>urls[id+k]??=URL.createObjectURL(new Blob([ART[id][k]],{type:'image/svg+xml'}));
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n};
 function draw(cat){
-  shown=cat?DATA.filter(d=>d.cat===cat):DATA;watch.disconnect();
+  shown=cat?DATA.filter(d=>d.cat===cat):DATA;watch.disconnect();seen.clear();
   $('grid').replaceChildren(...shown.map((d,i)=>{
-    const b=el('button','card'),pic=el('span','pic'),img=el('img');b.type='button';img.alt='';img.dataset.id=d.id;img.src=url(d.id,1);pic.append(img);if(d.sound)pic.append(el('b','','Sound'));
+    const b=el('button','card'),pic=el('span','pic'),img=el('img');b.type='button';img.alt='';img.dataset.id=d.id;img.dataset.pack=d.pack;img.width=img.height=200;pic.append(img);if(d.sound)pic.append(el('b','','Sound'));
     b.append(pic,el('strong','',d.name),el('small','',d.cat));b.onclick=()=>open(i);watch.observe(img);return b}));
   for(const c of $('cats').children)c.setAttribute('aria-pressed',String((c.dataset.cat||'')===cat));
 }
 function hush(){if(audio){audio.onended=null;audio.pause();audio=null}$('play').textContent='Play sound'}
-function open(i){
-  hush();now=(i+shown.length)%shown.length;const d=shown[now];
+async function open(i){
+  hush();const mine=now=(i+shown.length)%shown.length,d=shown[now];
   $('name').textContent=d.name;$('desc').textContent=d.desc;$('play').hidden=!d.sound;if(!$('box').open)$('box').showModal();
+  $('big').replaceChildren();await pack(d.pack);if(mine!==now||!ART[d.id]||!$('box').open)return;
   const text=ART[d.id][calm?1:0];
   $('big').replaceChildren(document.importNode(new DOMParser().parseFromString(text,'image/svg+xml').documentElement,true));
 }
@@ -70,5 +76,5 @@ $('prev').onclick=()=>open(now-1);$('next').onclick=()=>open(now+1);$('close').o
 $('box').addEventListener('close',()=>{hush();$('big').replaceChildren()});$('box').onclick=e=>{if(e.target===$('box'))$('box').close()};
 addEventListener('keydown',e=>{if($('box').open){if(e.key==='ArrowRight')open(now+1);if(e.key==='ArrowLeft')open(now-1)}});
 for(const c of['',...new Set(DATA.map(d=>d.cat))]){const b=el('button','',c||'All');b.type='button';b.dataset.cat=c;b.onclick=()=>{draw(c);scrollTo(0,0)};$('cats').append(b)}
-fetch('loops.json').then(r=>r.json()).then(a=>{ART=a;draw('')}).catch(()=>{$('grid').textContent='The loops did not load. Reload the page to try again.'});
+draw('');
 }</script></body></html>

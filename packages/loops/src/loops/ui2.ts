@@ -7,9 +7,9 @@ const card = (w: number, ht: number, fill: Str, p: Props = {}, ...kids: Kid[]) =
 const ease = (f: Fn, y: (v: number) => number, color: Str): Kid => line('M' + curve(60, u => [90 + u * 220, y(f(u))]).map(([a, b]) => `${a.toFixed(1)} ${b.toFixed(1)}`).join('L'), color, 7);
 /** A graph of the curve with a dot riding it, above a tile that moves by the same curve. */
 const curveDemo = (id: string, bg: string, tile: string, f: Fn) => loop(id, 2.8, bg, 0.3, () => {
-  const u = (t: number) => clamp((t - 0.1) / 0.5), back = k([0.8, 0], [0.86, 1], [0.94, 1], [1, 0]), y = (v: number) => 214 - v * 128;
-  return [box(300, 210, C.cream, { x: 200, y: 145, rx: 22 }), line('M90 62V214H316', C.cream2, 5), dashed('M90 86H316', C.navy3, 3, '2 9'), ease(f, y, C.navy), circ(13, C.pink, { x: t => 90 + u(t) * 220, y: t => y(f(u(t))), s: t => 1 - back(t) }),
-    line('M70 336H330', C.navy, 6), ...[84, 292].map(x => line(`M${x} 326V346`, C.navy, 6)), box(56, 56, tile, { x: t => lerp(84, 292, t > 0.9 ? 0 : f(u(t))), y: 300, rx: 16, s: t => (1 - back(t)) * 1 })];
+  const u = (t: number) => clamp((t - 0.1) / 0.5), back = k([0.8, 0], [0.86, 1], [0.94, 1], [1, 0]), y = (v: number) => 214 - v * 112;
+  return [box(300, 210, C.cream, { x: 200, y: 145, rx: 22 }), line('M90 62V214H316', C.cream2, 5), dashed('M90 102H316', C.navy3, 3, '2 9'), ease(f, y, C.navy), circ(13, C.pink, { x: t => 90 + u(t) * 220, y: t => y(f(u(t))), s: t => 1 - back(t) }),
+    line('M70 336H330', bg === C.navy ? C.cream : C.navy, 6), ...[84, 292].map(x => line(`M${x} 326V346`, bg === C.navy ? C.cream : C.navy, 6)), box(56, 56, tile, { x: t => lerp(84, 292, t > 0.9 ? 0 : f(u(t))), y: 300, rx: 16, s: t => (1 - back(t)) * 1 })];
 });
 const backIn: Fn = u => 2.70158 * u ** 3 - 1.70158 * u ** 2;
 const bounceOut: Fn = u => { const n = 7.5625, d = 2.75; if (u < 1 / d) return n * u * u; if (u < 2 / d) return n * (u -= 1.5 / d) * u + 0.75; if (u < 2.5 / d) return n * (u -= 2.25 / d) * u + 0.9375; return n * (u -= 2.625 / d) * u + 0.984375; };
@@ -186,12 +186,12 @@ export default [
   }),
 
   loop('spring', 3, C.cream, 0.2, () => {
-    const x = spring(t => (t < 0.5 ? 292 : 132), 3, 240, 7);
-    return [rect(0, 0, 40, 400, C.navy), rect(0, 262, 400, 138, C.yellow), line(t => 'M40 214' + rep(13, i => `L${(56 + (i / 12) * (x(t) - 116)).toFixed(1)} ${i % 2 ? 186 : 242}`).join('') + `L${(x(t) - 44).toFixed(1)} 214`, C.navy2, 9), g({ x, y: 262 }, buddy(C.pink, { s: 1.05 }, { look: 0 })), path('M0 0L-11 20H11Z', C.navy, { x: t => (t < 0.5 ? 292 : 132), y: 286 })];
+    const x = spring(t => (t < 0.5 ? 292 : 156), 3, 240, 7);
+    return [rect(0, 0, 40, 400, C.navy), rect(0, 262, 400, 138, C.yellow), line(t => 'M40 214' + rep(13, i => `L${(56 + (i / 12) * (x(t) - 116)).toFixed(1)} ${i % 2 ? 186 : 242}`).join('') + `L${(x(t) - 44).toFixed(1)} 214`, C.navy2, 9), g({ x, y: 262 }, buddy(C.pink, { s: 1.05 }, { look: 0 })), path('M0 0L-11 20H11Z', C.navy, { x: t => (t < 0.5 ? 292 : 156), y: 286 })];
   }),
 
   loop('stickyscroll', 5, C.yellow, 0.4, () => {
-    const s = k([0.04, 0], [0.88, 470, 'lin'], [0.99, 0]), pin = (t: number) => Math.min(Math.max(120 - s(t), 0), 0) + Math.max(120 - s(t), 0) - Math.max(0, s(t) - 410);
+    const s = k([0.04, 0], [0.88, 440, 'lin'], [0.99, 0]), pin = (t: number) => Math.min(Math.max(120 - s(t), 0), 0) + Math.max(120 - s(t), 0) - Math.max(0, s(t) - 410);
     return [phone({ x: 100, y: 30 }, C.cream, g({ y: t => -s(t) }, photo(200, 120, C.sky, C.teal, C.pink), ...rep(8, i => words(18, 196 + i * 78, [160, 120, 140], i > 4 ? C.navy : C.navy3, 20, 9)), rect(0, 456, 200, 500, C.sky)), g({ y: pin }, rect(0, 0, 200, 52, C.pink), rect(18, 20, 90, 12, C.cream, { rx: 6 }), g({ x: 172, y: 26, s: t => (pin(t) === 0 ? 1.25 : 0.9) }, circ(10, C.yellow), line('M0 9V22', C.navy, 4))))];
   }),
 

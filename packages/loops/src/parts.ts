@@ -171,3 +171,11 @@ export const photo = (w: number, ht: number, sky: Str = C.sky, hill: Str = C.tea
     path(`M0 ${n1(ht)}V${n1(ht * 0.72)}Q${n1(w * 0.28)} ${n1(ht * 0.4)} ${n1(w * 0.55)} ${n1(ht * 0.7)}T${n1(w)} ${n1(ht * 0.62)}V${n1(ht)}Z`, hill)));
 export const HEART = 'M0 34C-60 -4 -34 -46 0 -20C34 -46 60 -4 0 34Z';
 export const tick = (color: Str, width = 10, p: Props = {}): Node => line('M-18 2L-5 15L20 -14', color, width, p);
+/** A number that travels from a to b as u goes from 0 to 1. */
+export const blend = (u: Fn) => (a: number, b: number): Fn => t => a + (b - a) * u(t);
+/** A rounded panel centered on its own spot, with things on it. */
+export const card = (w: number, ht: number, fill: Str, p: Props = {}, ...kids: Kid[]): Node => g(p, box(w, ht, fill, { rx: 18 }), ...kids);
+/** The phone almost every interface loop happens on. */
+export const handset = (screen: Str, ...kids: Kid[]): Node => phone({ x: 100, y: 30 }, screen, ...kids);
+/** Something on screen between two moments, with short fades. */
+export const during = (a: number, b: number, fade = 0.05): Fn => t => Math.max(0, Math.min(1, (t - a) / fade, (b - t) / fade));

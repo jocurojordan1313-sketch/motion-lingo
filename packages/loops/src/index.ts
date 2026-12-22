@@ -15,7 +15,8 @@ import music from './loops/music.ts';
 import sound from './loops/sound.ts';
 import ui from './loops/ui.ts';
 import ui2 from './loops/ui2.ts';
+import ui3 from './loops/ui3.ts';
 import vfx from './loops/vfx.ts';
 
 export { compile, still, type Loop } from './engine.ts';
-export const loops: Loop[] = [essentials, ui, ui2, animation, editing, kinetic, illustration, game, camera, lenses, composition, lighting, color, vfx, sound, music].flat();
+export const loops: Loop[] = [essentials, ui, ui2, ui3, animation, editing, kinetic, illustration, game, camera, lenses, composition, lighting, color, vfx, sound, music].flat();
