@@ -38,11 +38,12 @@ export function renderStyle(main: HTMLElement): () => void {
     <section><h2>Prompt highlights</h2>
       <p style="font-size:var(--font-size-lg)">The ball <mark class="hl" style="color:inherit">squishes when it lands</mark>, I want them to <mark class="hl hl--goal" style="color:inherit">look powerful</mark>, the <mark class="hl hl--recipe" style="color:inherit">hit should feel hard</mark>, make it <mark class="hl hl--guide" style="color:inherit">bold</mark>, and <mark class="hl hl--pair" style="color:inherit">swings a sword fast</mark>.</p></section>
 
-    <section><h2>Video slots</h2>
+    <section><h2>Video and sound slots</h2>
       <p class="muted swap-note">Every example is a labeled square for now. When a video is ready, add one line to <code>apps/web/public/media.json</code> and every page swaps the square for the looping video. No page changes needed.</p>
       <div class="compgrid" style="margin-top:var(--space-4)">
         <div class="stack">${slot(byId.get('hitstop') || byId.values().next().value)}<span class="small muted">Full size: term pages and library cards</span></div>
         <div class="stack"><div style="width:112px">${slot(byId.get('squash') || byId.values().next().value, 'sm')}</div><span class="small muted">Small: suggestions, recipes, picks</span></div>
+        <div class="stack">${slot(byId.get('whoosh') || byId.values().next().value)}<span class="small muted">Sound terms: a waveform square that becomes tap-to-play</span></div>
         <div class="stack"><pre class="snip">{
   "hitstop": {
     "src": "media/hitstop.mp4",

@@ -9,8 +9,11 @@ export const cats = [...new Set(terms.map(t => t.cat))];
 export const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 export const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-/** A video slot for a term (a labeled square until media.json has its video). */
-export const slot = (t: Term | undefined, size: '' | 'sm' = '') => (t ? slotHTML(t.id, t.name, size) : '');
+/** Categories whose examples are sounds, not videos. */
+export const AUDIO_CATS = new Set<string>(['Sound effects', 'Music and rhythm']);
+/** A media slot for a term (a labeled square until media.json has its video or sound). */
+export const slot = (t: Term | undefined, size: '' | 'sm' = '') =>
+  (t ? slotHTML(t.id, t.name, size, AUDIO_CATS.has(t.cat) ? 'audio' : 'video') : '');
 
 export const termLink = (t: Term) => `#/term/${t.id}`;
 

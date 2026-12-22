@@ -4,7 +4,7 @@ export type Medium = 'game' | 'video' | 'ui' | 'illustration';
 export const CATEGORIES = [
   'Web & UI motion', 'Animation principles', 'Editing transitions', 'Kinetic type', 'Illustration',
   'Game animation', 'Camera and shots', 'Lenses and equipment', 'Composition',
-  'Lighting', 'Color and grade', 'VFX and compositing', 'Sound and feel'
+  'Lighting', 'Color and grade', 'VFX and compositing', 'Sound effects', 'Music and rhythm'
 ] as const;
 export type Category = (typeof CATEGORIES)[number];
 

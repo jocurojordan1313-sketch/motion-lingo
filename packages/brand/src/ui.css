@@ -110,6 +110,24 @@ mark.hl.is-active { background: color-mix(in srgb, var(--color-brand) 45%, trans
 .slot.has-video { outline: none; padding: 0; }
 .slot.has-video > video, .slot.has-video > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .slot.has-video > .slot__label, .slot.has-video > .slot__note, .slot.has-video > .slot__play { display: none; }
+/* Sound slots: a waveform instead of a frame. Tap to play; nothing autoplays. */
+.slot__wave { display: flex; align-items: center; justify-content: center; gap: 4px; height: 56px; margin-bottom: var(--space-2); }
+.slot__wave i { display: block; width: 4px; height: 100%; border-radius: 2px; background: currentColor; opacity: .55; transform: scaleY(var(--h, .4)); transform-origin: center; }
+.slot__wave i:nth-child(1) { --h: .3 } .slot__wave i:nth-child(2) { --h: .6 } .slot__wave i:nth-child(3) { --h: .9 }
+.slot__wave i:nth-child(4) { --h: .5 } .slot__wave i:nth-child(5) { --h: 1 } .slot__wave i:nth-child(6) { --h: .7 }
+.slot__wave i:nth-child(7) { --h: .4 } .slot__wave i:nth-child(8) { --h: .8 } .slot__wave i:nth-child(9) { --h: .35 }
+.slot--audio:not(.has-audio) { grid-template-rows: auto auto; align-content: center; }
+.slot--audio .slot__play::before { content: '♪'; border: 0; left: 0; top: 0; width: 100%; text-align: center; font-size: 13px; line-height: 19px; }
+.slot.has-audio { padding: 0; outline: 1.5px solid var(--color-slot-line); }
+.slot__sound { all: unset; box-sizing: border-box; position: absolute; inset: 0; display: grid; place-items: center; align-content: center; cursor: pointer; padding: var(--space-3); color: var(--color-slot-ink); }
+.slot__sound:focus-visible { outline: 2px solid var(--color-brand); outline-offset: -4px; border-radius: inherit; }
+.slot__sound .slot__note { position: static; margin-top: var(--space-1); }
+.slot.is-playing .slot__wave i { opacity: 1; color: var(--color-brand); animation: wave var(--motion-duration-page) var(--motion-ease-standard) infinite alternate; animation-delay: calc(var(--h) * -400ms); }
+@keyframes wave { from { transform: scaleY(.2); } to { transform: scaleY(var(--h)); } }
+.slot__sound--mini { all: unset; position: absolute; right: 8px; bottom: 8px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: var(--color-ink); color: var(--color-bg); font-size: 14px; box-shadow: var(--shadow-card); }
+.slot.is-playing .slot__sound--mini { background: var(--color-brand); }
+.slot--sm .slot__wave { height: 22px; gap: 2px; } .slot--sm .slot__wave i { width: 3px; }
+@media (prefers-reduced-motion: reduce) { .slot.is-playing .slot__wave i { animation: none; } }
 
 /* ---------- tabs with a sliding underline ---------- */
 .tabs { display: flex; gap: var(--space-4); position: relative; border-bottom: 1px solid var(--color-line); }

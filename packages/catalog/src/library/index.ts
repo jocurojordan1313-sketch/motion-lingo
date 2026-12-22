@@ -26,7 +26,9 @@ import lighting2 from './lighting2.ts';
 import color2 from './color2.ts';
 import vfx2 from './vfx2.ts';
 import sound2 from './sound2.ts';
+import sfx from './sfx.ts';
+import music from './music.ts';
 
-const batches = [ui, animation, editing, kinetic, illustration, game, camera, lenses, composition, lighting, color, vfx, sound, camera2, lenses2, editing2, animation2, game2, ui2, kinetic2, illustration2, composition2, lighting2, color2, vfx2, sound2];
+const batches = [ui, animation, editing, kinetic, illustration, game, camera, lenses, composition, lighting, color, vfx, sound, camera2, lenses2, editing2, animation2, game2, ui2, kinetic2, illustration2, composition2, lighting2, color2, vfx2, sound2, sfx, music];
 export const libraryTerms: Term[] = batches.flatMap(b => b.terms);
 export const libraryTriggers: Record<string, TermTriggers> = Object.assign({}, ...batches.map(b => b.triggers));

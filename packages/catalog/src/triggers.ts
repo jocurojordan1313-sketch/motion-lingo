@@ -122,10 +122,14 @@ export const triggers: Triggers = {
       "video",
       "game"
     ],
-    "Sound and feel": [
+    "Sound effects": [
       "video",
       "game",
       "ui"
+    ],
+    "Music and rhythm": [
+      "video",
+      "game"
     ]
   },
   "terms": {

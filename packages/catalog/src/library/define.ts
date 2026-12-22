@@ -20,6 +20,8 @@ export interface Entry {
   pairs?: [Pattern[], Pattern[]][];
   medium?: Medium[];
   related?: string[];
+  /** Override the batch category for one entry. */
+  cat?: Category;
 }
 
 const TOOLS: Record<Category, string[]> = {
@@ -35,19 +37,21 @@ const TOOLS: Record<Category, string[]> = {
   Lighting: ['On set', 'Blender', 'Unreal'],
   'Color and grade': ['DaVinci Resolve', 'Premiere Pro', 'Photoshop'],
   'VFX and compositing': ['After Effects', 'Nuke', 'Blender'],
-  'Sound and feel': ['Premiere Pro', 'Audition', 'FMOD'],
+  'Sound effects': ['Audition', 'Reaper', 'Pro Tools'],
+  'Music and rhythm': ['Premiere Pro', 'DaVinci Resolve', 'Ableton Live'],
 };
 const HINT: Record<Category, string> = {
   'Web & UI motion': 'UI animation', 'Animation principles': 'animation', 'Editing transitions': 'video editing',
   'Kinetic type': 'kinetic typography', Illustration: 'illustration', 'Game animation': 'game animation',
   'Camera and shots': 'cinematography', 'Lenses and equipment': 'camera lens', Composition: 'composition',
-  Lighting: 'film lighting', 'Color and grade': 'color grading', 'VFX and compositing': 'VFX', 'Sound and feel': 'sound design',
+  Lighting: 'film lighting', 'Color and grade': 'color grading', 'VFX and compositing': 'VFX', 'Sound effects': 'sound design', 'Music and rhythm': 'music editing',
 };
 const lower = (s: string) => s.replace(/\s*\(.*\)$/, '').replace(/^[A-Z](?![A-Z])/, c => c.toLowerCase());
 
-export function define(cat: Category, entries: Entry[]): { terms: Term[]; triggers: Record<string, TermTriggers> } {
+export function define(batchCat: Category, entries: Entry[]): { terms: Term[]; triggers: Record<string, TermTriggers> } {
   const terms: Term[] = [], triggers: Record<string, TermTriggers> = {};
-  for (const e of entries) {
+  for (const e0 of entries) {
+    const e = e0, cat = e0.cat || batchCat;
     const n = lower(e.name);
     terms.push({
       id: e.id, name: e.name, cat, desc: e.desc,

@@ -246,18 +246,38 @@ export const sources: Record<Category, CategorySources> = {
     ],
     "hint": "VFX"
   },
-  "Sound and feel": {
+  "Music and rhythm": {
     "books": [
-      "Game Feel, Steve Swink (2008)",
+      "In the Blink of an Eye, Walter Murch (2001)",
       "Audio-Vision, Michel Chion (1994)",
-      "The Sound Effects Bible, Ric Viers (2008)",
-      "Designing Sound, Andy Farnell (2010)",
-      "In the Blink of an Eye, Walter Murch (2001)"
+      "Unheard Melodies, Claudia Gorbman (1987)",
+      "On the Track, Karlin and Wright (2004)",
+      "Music Editing for Film and Television, Steven Saltzman (2014)"
     ],
     "watch": [
       [
-        "Game feel and juice",
-        "https://www.youtube.com/results?search_query=game%20feel%20juice%20talk"
+        "Editing to music",
+        "https://www.youtube.com/results?search_query=editing%20to%20music%20beat"
+      ],
+      [
+        "Film score explained",
+        "https://www.youtube.com/results?search_query=film%20score%20leitmotif%20explained"
+      ]
+    ],
+    "hint": "music editing"
+  },
+  "Sound effects": {
+    "books": [
+      "The Sound Effects Bible, Ric Viers (2008)",
+      "Sound Design, David Sonnenschein (2001)",
+      "Designing Sound, Andy Farnell (2010)",
+      "The Practical Art of Motion Picture Sound, David Lewis Yewdall (2011)",
+      "The Game Audio Tutorial, Stevens and Raybould (2011)"
+    ],
+    "watch": [
+      [
+        "Sound design breakdowns",
+        "https://www.youtube.com/results?search_query=sound%20design%20breakdown"
       ],
       [
         "Sound design for film",
