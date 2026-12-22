@@ -46,7 +46,7 @@ Claude Desktop: Settings > Developer > Edit config, then add:
 needs no card and never bills: past 100,000 requests a day, extra requests fail until midnight UTC.
 
 1. Make a free account at https://dash.cloudflare.com/sign-up.
-2. From the repo folder on your computer: `npm install`, then `npx wrangler login -c apps/connector/wrangler.toml`
+2. From the repo folder on your computer: `npm install`, then `npx wrangler login`
    (opens the browser to approve), then `npm run deploy -w @motion-lingo/connector`. It prints the address,
    like `https://chamotion-lingo.<your-name>.workers.dev`.
 3. In claude.ai: Customize > Connectors > + Add > Add custom connector. Name it Chamotion Lingo, paste the
