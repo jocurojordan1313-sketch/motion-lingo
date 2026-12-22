@@ -27,3 +27,7 @@ to mark which catalog terms a source confirms. A term confirmed here shows "Foun
 | ucs-sound-categories.txt | Universal Category System sound library categories as listed at https://BigSoundBank.com/categories.html (category and "category + subcategory" names) |
 | reddit-vfx-wiki-glossary.txt | r/vfx wiki glossary, https://nyc1.lr.ggtyler.dev/r/vfx/wiki/intro_to_vfx/glossary (mirror) |
 | material-design-components.txt | https://developer.android.com/design/ui/mobile/guides/components/material-overview |
+| adobe-after-effects-effect-list.txt | https://helpx.adobe.com/ph_en/after-effects/using/effect-list.html (CC prefixes dropped) |
+| davinci-resolve-resolvefx.txt | DaVinci Resolve 18 Reference Manual, ResolveFX overview chapter (partial read) |
+| blender-compositor-nodes.txt | https://docs.blender.org/manual/en/4.5/compositing/index.html |
+| unity-animation-glossary.txt | https://docs.unity3d.com/2023.2/Documentation/Manual/AnimationGlossary.html |

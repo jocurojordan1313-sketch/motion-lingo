@@ -34,9 +34,10 @@ import kinetic3 from './kinetic3.ts';
 import composition3 from './composition3.ts';
 import film3 from './film3.ts';
 import round2 from './round2.ts';
+import round3 from './round3.ts';
 import { extraAliases } from './aliases.ts';
 
-const batches = [ui, animation, editing, kinetic, illustration, game, camera, lenses, composition, lighting, color, vfx, sound, camera2, lenses2, editing2, animation2, game2, ui2, kinetic2, illustration2, composition2, lighting2, color2, vfx2, sound2, sfx, music, music2, color3, kinetic3, composition3, film3, round2];
+const batches = [ui, animation, editing, kinetic, illustration, game, camera, lenses, composition, lighting, color, vfx, sound, camera2, lenses2, editing2, animation2, game2, ui2, kinetic2, illustration2, composition2, lighting2, color2, vfx2, sound2, sfx, music, music2, color3, kinetic3, composition3, film3, round2, round3];
 export const libraryTerms: Term[] = batches.flatMap(b => b.terms);
 export { extraAliases };
 export const libraryTriggers: Record<string, TermTriggers> = Object.assign({}, ...batches.map(b => b.triggers));
