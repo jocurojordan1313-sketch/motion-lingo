@@ -68,11 +68,11 @@ describe('library terms', () => {
   });
   it('prefers an exact phrase over a loose pair', () => {
     expect(ids('Website hero: cards appear as you scroll, buttons lean toward the mouse, and the menu icon turns into an X.'))
-      .toEqual(['revealonscroll', 'magnetic', 'morphicon']);
+      .toEqual(['revealonscroll', 'magnetic', 'morphicon/hamburger']);
   });
   it('covers lighting, sound and game feel', () => {
     expect(ids('Horror short: hallway lit from below, the camera slowly gets closer to the door, everything goes silent.'))
       .toEqual(['underlight', 'pushin', 'silencebeat']);
-    expect(ids('Platformer: the jump feels floaty and coins should fly to the counter when collected.')).toEqual(['jumparc', 'collectburst']);
+    expect(ids('Platformer: the jump feels floaty and coins should fly to the counter when collected.')).toEqual(['jumparc/fastfall', 'collectburst']);
   });
 });
