@@ -20,7 +20,9 @@ import animation2 from './loops/animation2.ts';
 import animation3 from './loops/animation3.ts';
 import editing2 from './loops/editing2.ts';
 import editing3 from './loops/editing3.ts';
+import kinetic2 from './loops/kinetic2.ts';
+import kinetic3 from './loops/kinetic3.ts';
 import vfx from './loops/vfx.ts';
 
 export { compile, still, type Loop } from './engine.ts';
-export const loops: Loop[] = [essentials, ui, ui2, ui3, animation, animation2, animation3, editing, editing2, editing3, kinetic, illustration, game, camera, lenses, composition, lighting, color, vfx, sound, music].flat();
+export const loops: Loop[] = [essentials, ui, ui2, ui3, animation, animation2, animation3, editing, editing2, editing3, kinetic, kinetic2, kinetic3, illustration, game, camera, lenses, composition, lighting, color, vfx, sound, music].flat();

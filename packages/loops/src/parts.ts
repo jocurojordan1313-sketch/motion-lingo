@@ -2,7 +2,7 @@
 import { h, type Kid, type Node, type Num, type Props, type Str } from './engine.ts';
 import { clamp, lerp, rad, rep, TAU, type Fn } from './motion.ts';
 import { C, mix } from './palette.ts';
-import { letters } from './type.ts';
+import { letters, type FaceName } from './type.ts';
 
 export const n1 = (v: number) => Math.round(v * 10) / 10;
 const val = (v: Num, t: number) => (typeof v === 'function' ? v(t) : v);
@@ -47,13 +47,13 @@ export const window_ = (x: number, y: number, w: number, ht: number, rx = 0): No
 
 // ---------- lettering ----------
 /** Centered text, 0,0 at the middle of the baseline. */
-export function text(str: string, size: number, fill: Str, p: Props = {}, tracking = 0): Node {
-  const { list, width } = letters(str, size, tracking);
+export function text(str: string, size: number, fill: Str, p: Props = {}, tracking = 0, font: FaceName = 'brand'): Node {
+  const { list, width } = letters(str, size, tracking, font);
   return g(p, ...list.map(l => l.ch === ' ' ? null : path(l.d, fill, { x: n1(l.x + l.w / 2 - width / 2) })));
 }
 /** Centered text with each letter moved on its own by `each`. */
-export function spell(str: string, size: number, fill: Str, each: (i: number, ch: string) => Props, tracking = 0): Node {
-  const { list, width } = letters(str, size, tracking);
+export function spell(str: string, size: number, fill: Str, each: (i: number, ch: string) => Props, tracking = 0, font: FaceName = 'brand'): Node {
+  const { list, width } = letters(str, size, tracking, font);
   return g({}, ...list.map((l, i) => l.ch === ' ' ? null : g({ x: n1(l.x + l.w / 2 - width / 2) }, g(each(i, l.ch), path(l.d, fill)))));
 }
 
