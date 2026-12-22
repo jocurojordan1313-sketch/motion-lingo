@@ -9,7 +9,8 @@ body {
   font: var(--font-size-md)/var(--font-line-body) var(--font-body);
   -webkit-font-smoothing: antialiased; overflow-x: clip;
 }
-h1, h2, h3, h4 { font-family: var(--font-display); line-height: var(--font-line-tight); margin: 0; font-weight: var(--font-weight-bold); }
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: var(--font-line-tight); margin: 0; font-weight: var(--font-weight-display); }
+h1, h2, h3 { text-wrap: balance; }
 h1 { font-size: var(--font-size-3xl); }
 h2 { font-size: var(--font-size-2xl); }
 h3 { font-size: var(--font-size-lg); }
@@ -58,6 +59,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 }
 .chip:active { transform: scale(var(--motion-press-scale)); }
 .chip[aria-pressed=true] { background: var(--color-ink); color: var(--color-bg); border-color: var(--color-ink); }
+.chip[aria-pressed=true] .muted { color: inherit; }
 .chip--brand[aria-pressed=true] { background: var(--color-brand); color: var(--color-brand-ink); border-color: var(--color-brand); }
 .chip__x { border: 0; background: none; padding: 0 2px; cursor: pointer; font-size: 15px; line-height: 1; }
 
@@ -68,7 +70,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
   transition: transform var(--motion-duration-base) var(--motion-ease-standard), box-shadow var(--motion-duration-base) var(--motion-ease-standard), border-color var(--motion-duration-fast);
 }
 .card--hover:hover { transform: translateY(var(--motion-hover-lift)); box-shadow: var(--shadow-card); }
-.card.is-active { border-color: var(--color-brand); box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-brand) 30%, transparent); }
+.card.is-active { border-color: var(--color-ink); box-shadow: 0 0 0 3px var(--color-brand); }
 .enter { animation: rise var(--motion-duration-slow) var(--motion-ease-enter) both; animation-delay: calc(var(--i, 0) * var(--motion-stagger)); }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
 
@@ -101,11 +103,12 @@ mark.hl.is-active { background: color-mix(in srgb, var(--color-brand) 45%, trans
   display: grid; place-items: center; text-align: center; padding: var(--space-3);
   outline: 1.5px dashed var(--color-slot-line); outline-offset: -8px;
 }
-.slot__label { font-family: var(--font-display); font-weight: var(--font-weight-bold); font-size: var(--font-size-md); line-height: 1.15; }
+.slot__label { font-family: var(--font-display); font-weight: var(--font-weight-display); font-size: var(--font-size-md); line-height: 1.15; }
 .slot__note { position: absolute; left: 0; right: 0; bottom: 10px; font-size: var(--font-size-xs); opacity: .7; }
 .slot__play { position: absolute; top: 10px; right: 10px; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid currentColor; opacity: .5; }
 .slot__play::before { content: ''; position: absolute; left: 8px; top: 5px; border: 5px solid transparent; border-left: 7px solid currentColor; border-right: 0; }
-.slot--sm .slot__label { font-size: var(--font-size-xs); }
+.slot--sm { padding: var(--space-1); }
+.slot--sm .slot__label { font-family: var(--font-body); font-weight: var(--font-weight-medium); font-size: 11px; overflow-wrap: anywhere; hyphens: auto; }
 .slot--sm .slot__note, .slot--sm .slot__play { display: none; }
 .slot.has-video { outline: none; padding: 0; }
 .slot.has-video > video, .slot.has-video > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -129,11 +132,67 @@ mark.hl.is-active { background: color-mix(in srgb, var(--color-brand) 45%, trans
 .slot--sm .slot__wave { height: 22px; gap: 2px; } .slot--sm .slot__wave i { width: 3px; }
 @media (prefers-reduced-motion: reduce) { .slot.is-playing .slot__wave i { animation: none; } }
 
+/* ---------- chameleon (mascot.ts): a full-speed sprint ---------- */
+.mascot { position: relative; display: block; width: 100%; height: auto; overflow: visible; --stride: .3s; }
+.sprint__runner { --skin: var(--color-teal); }
+.sprint__runner[data-skin=pink] { --skin: var(--color-pink); } .sprint__runner[data-skin=orange] { --skin: var(--color-orange); }
+.mascot__skin { fill: var(--skin, var(--color-teal)); }
+.mascot__tail, .mascot__leg { fill: none; stroke: var(--skin, var(--color-teal)); stroke-width: 25; stroke-linecap: round; stroke-linejoin: round; }
+.mascot__leg { stroke-width: 22; }
+.mascot__far .mascot__leg { stroke: color-mix(in srgb, var(--skin, var(--color-teal)) 70%, var(--color-navy)); }
+.mascot__tongue { fill: none; stroke: var(--color-pink); stroke-width: 12; stroke-linecap: round; transform-origin: 418px 172px; animation: flap .16s ease-in-out infinite alternate; }
+[data-skin=pink] .mascot__tongue { stroke: var(--color-orange); }
+.mascot__body { transform-origin: 240px 230px; animation: gallop var(--stride) ease-in-out infinite; }
+.mascot__tail { transform-origin: 142px 214px; animation: whiptail var(--stride) ease-in-out infinite alternate; }
+.mascot__leg--a { transform: rotate(-48deg); animation: stride var(--stride) ease-in-out infinite alternate; }
+.mascot__leg--b { transform: rotate(48deg); animation: stride var(--stride) ease-in-out infinite alternate-reverse; }
+.mascot__pupil { animation: dart 1.7s steps(1) infinite; }
+@keyframes stride { from { transform: rotate(-58deg); } to { transform: rotate(62deg); } }
+@keyframes gallop { 0%, 100% { transform: translateY(4px) rotate(3deg) scale(1.05, .95); } 50% { transform: translateY(-16px) rotate(-3deg) scale(.98, 1.04); } }
+@keyframes whiptail { from { transform: rotate(-9deg) scale(1.04, .96); } to { transform: rotate(13deg) scale(.96, 1.04); } }
+@keyframes flap { from { transform: rotate(-7deg) scaleY(.85); } to { transform: rotate(9deg) scaleY(1.12); } }
+@keyframes dart { 0%, 100% { transform: none; } 55% { transform: translate(-20px, 4px); } 68% { transform: translate(2px, -9px); } 78% { transform: none; } }
+
+.sprint { position: absolute; inset: 0; overflow: hidden; }
+.sprint > div, .sprint__wind i { position: absolute; }
+/* soft gradient blobs stretched sideways: reads as motion blur without a blur filter */
+.sprint__blur { inset: 0 -900px 0 0; background:
+  radial-gradient(closest-side, color-mix(in srgb, var(--color-orange) 85%, transparent), transparent) 40px 58% / 460px 34% repeat-x,
+  radial-gradient(closest-side, color-mix(in srgb, var(--color-pink) 75%, transparent), transparent) 330px 82% / 900px 40% repeat-x,
+  radial-gradient(closest-side, color-mix(in srgb, var(--color-cream) 95%, transparent), transparent) 180px 18% / 450px 22% repeat-x;
+  background-size: 450px 34%, 900px 40%, 450px 22%; animation: rush-far 1.5s linear infinite; }
+@keyframes rush-far { to { transform: translateX(-900px); } }
+.sprint__wind { inset: 0; }
+.sprint__wind i { left: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--c), transparent); animation: streak .5s linear infinite; }
+@keyframes streak { to { transform: translateX(calc(-100vw - 340px)); } }
+.sprint__ground { left: 0; right: -480px; bottom: 0; height: 17%; background:
+  repeating-linear-gradient(90deg, transparent 0 60px, color-mix(in srgb, var(--color-teal) 70%, transparent) 130px, transparent 131px 240px) 0 26% / 240px 5px repeat-x,
+  repeating-linear-gradient(90deg, transparent 0 20px, color-mix(in srgb, var(--color-cream) 60%, transparent) 150px, transparent 151px 480px) 0 66% / 480px 4px repeat-x, var(--color-navy); animation: rush-near .42s linear infinite; }
+@keyframes rush-near { to { transform: translateX(-480px); } }
+.sprint__runner { bottom: 8%; left: 50%; width: min(66%, 400px); translate: -44% 0; animation: surge 2.3s ease-in-out infinite; }
+@keyframes surge { 0%, 100% { transform: translateX(-3%); } 40% { transform: translateX(6%); } 70% { transform: translateX(1%); } }
+.sprint__runner.is-zooming { animation: zoom 1s both; }
+@keyframes zoom { 0% { transform: none; animation-timing-function: ease-out; } 14% { transform: translateX(-9%) scaleX(.86); animation-timing-function: cubic-bezier(.6, 0, 1, .6); } 44% { transform: translateX(110vw) scaleX(1.5); animation-timing-function: step-end; } 46% { transform: translateX(-110vw) scaleX(1.4); animation-timing-function: cubic-bezier(.1, .8, .3, 1); } 84% { transform: translateX(7%) scaleX(.95); } 100% { transform: none; } }
+/* color smear behind the runner */
+.sprint__trail { position: absolute; right: 62%; top: 26%; width: 90%; height: 48%; background:
+  linear-gradient(270deg, var(--skin), transparent) 100% 4% / 88% 7% no-repeat, linear-gradient(270deg, var(--skin), transparent) 100% 30% / 100% 13% no-repeat,
+  linear-gradient(270deg, var(--color-cream), transparent) 100% 58% / 70% 5% no-repeat, linear-gradient(270deg, var(--skin), transparent) 100% 88% / 80% 9% no-repeat;
+  opacity: .75; transform-origin: right; animation: smear .24s ease-in-out infinite alternate; }
+@keyframes smear { from { transform: scaleX(.8); } to { transform: scaleX(1.1) translateY(3px); } }
+/* out-of-focus leaves whipping past the camera */
+.sprint__near { inset: auto auto -6% 100%; width: 420px; height: 34%; background: radial-gradient(closest-side, var(--color-orange) 30%, transparent) 0 100% / 240px 70% no-repeat, radial-gradient(closest-side, var(--color-pink) 30%, transparent) 100% 40% / 170px 46% no-repeat; animation: streak-near 1.9s linear infinite; }
+@keyframes streak-near { 0%, 45% { transform: none; } 75%, 100% { transform: translateX(calc(-100vw - 460px)); } }
+.sprint.is-paused, .sprint.is-paused * { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  .sprint, .sprint *, .mascot * { animation: none !important; }
+  .sprint__wind i { left: auto; right: 8%; } .sprint__wind i:nth-child(even) { right: 58%; }
+}
+
 /* ---------- tabs with a sliding underline ---------- */
 .tabs { display: flex; gap: var(--space-4); position: relative; border-bottom: 1px solid var(--color-line); }
 .tabs a, .tabs button { background: none; border: 0; padding: var(--space-3) 0; cursor: pointer; text-decoration: none; font-weight: var(--font-weight-medium); color: var(--color-ink-soft); transition: color var(--motion-duration-fast); }
 .tabs [aria-current=page] { color: var(--color-ink); }
-.tabs__bar { position: absolute; bottom: -1px; height: 3px; border-radius: 2px; background: var(--color-brand); left: var(--bar-x, 0); width: var(--bar-w, 0); transition: left var(--motion-duration-base) var(--motion-ease-spring), width var(--motion-duration-base) var(--motion-ease-spring); }
+.tabs__bar { position: absolute; bottom: -1px; height: 3px; border-radius: 2px; background: var(--color-ink); left: var(--bar-x, 0); width: var(--bar-w, 0); transition: left var(--motion-duration-base) var(--motion-ease-spring), width var(--motion-duration-base) var(--motion-ease-spring); }
 
 /* ---------- page transitions (View Transitions API; ui.ts falls back to classes) ---------- */
 ::view-transition-old(page), ::view-transition-new(page) { animation-duration: var(--motion-duration-page); animation-timing-function: var(--motion-ease-standard); }
