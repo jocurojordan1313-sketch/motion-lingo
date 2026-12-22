@@ -1,0 +1,7 @@
+{
+  "name": "@motion-lingo/brand",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Design tokens for the product family (Motion lingo, Bin Goblin): colors, fonts, sizes, radii, shadows and motion. Edit tokens.json; tokens.css is generated from it.",
+  "exports": { "./tokens.json": "./src/tokens.json", "./tokens.css": "./src/tokens.css", "./ui.css": "./src/ui.css", ".": "./src/index.ts" }
+}

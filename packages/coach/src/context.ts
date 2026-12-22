@@ -1,0 +1,165 @@
+/* Project context: reads a project brief or style guide and turns it into parameters the coach uses.
+   The project format is also what Bin Goblin hands over (see docs/project-context.md). */
+import type { Medium, Term } from '@motion-lingo/catalog';
+
+export type ParamKind = 'mood' | 'style' | 'pace';
+export interface LexEntry { kind: ParamKind; words: string; label: string; terms: string[] }
+
+/** Words a brief might use -> the parameter they set and the terms they point to. */
+export const LEX: LexEntry[] = [
+  { kind: 'mood', words: 'gritty|raw|real|authentic|documentary', label: 'gritty, real', terms: ['handheld', 'tracking', 'jumpcut', 'ecu'] },
+  { kind: 'mood', words: 'epic|grand|heroic|powerful|bold|blockbuster', label: 'epic, powerful', terms: ['hero', 'establishing', 'dollyzoom', 'anamorphic', 'maskreveal'] },
+  { kind: 'mood', words: 'premium|luxur(?:y|ious)|elegant|high[- ]end|sleek|polished|minimal(?:ist)?|clean', label: 'premium, clean', terms: ['easing', 'stagger', 'maskreveal', 'negative', 'dof', 'symmetry'] },
+  { kind: 'mood', words: 'cute|playful|fun|whimsical|friendly|cartoony|bubbly', label: 'playful, cute', terms: ['squash', 'overshoot', 'followthrough', 'arcs', 'idle'] },
+  { kind: 'mood', words: 'tense|suspense(?:ful)?|thriller|horror|creepy|eerie|dark|ominous|unsettling', label: 'tense, dark', terms: ['dutch', 'ecu', 'framewithin', 'dollyzoom', 'silhouette', 'handheld'] },
+  { kind: 'mood', words: 'calm|peaceful|serene|dreamy|soft|gentle|nostalgic|melancholy|lonely', label: 'calm, dreamy', terms: ['dissolve', 'dof', 'negative', 'easing', 'thirds'] },
+  { kind: 'mood', words: 'intense|aggressive|hard[- ]hitting|impactful|punchy|action|combat|fight(?:ing)?', label: 'intense, impactful', terms: ['hitstop', 'shake', 'impactframe', 'crashzoom', 'smear', 'debris', 'knockback'] },
+  { kind: 'mood', words: 'funny|comedy|comedic|humou?r(?:ous)?|meme', label: 'comedic', terms: ['smashcut', 'crashzoom', 'jumpcut', 'iris'] },
+  { kind: 'style', words: 'anime|manga|shonen', label: 'anime', terms: ['impactframe', 'speedlines', 'twos', 'smear'] },
+  { kind: 'style', words: 'retro|vintage|vhs|80s|90s|y2k', label: 'retro', terms: ['glitch', 'iris', 'wipe', 'fisheye', 'typewriter'] },
+  { kind: 'style', words: 'tech|techy|cyber(?:punk)?|futuristic|sci-?fi|digital|hacker', label: 'tech, sci-fi', terms: ['glitch', 'typewriter', 'anamorphic', 'skeleton'] },
+  { kind: 'style', words: 'hand[- ]drawn|sketch(?:y)?|doodle|organic|handmade|stop[- ]motion|paper', label: 'hand-drawn', terms: ['lineboil', 'drawon', 'twos'] },
+  { kind: 'style', words: 'cinematic|filmic|film look|movie', label: 'cinematic', terms: ['anamorphic', 'dof', 'rackfocus', 'tracking', 'establishing'] },
+  { kind: 'style', words: 'wes anderson|symmetrical|storybook|whimsical framing', label: 'symmetrical, storybook', terms: ['symmetry', 'birdseye', 'whip'] },
+  { kind: 'style', words: 'kinetic|typograph(?:y|ic)|lyric video|text[- ]heavy|captions?', label: 'type-driven', terms: ['kinetic', 'maskreveal', 'typewriter', 'stagger'] },
+  { kind: 'style', words: 'skate|street|music video|hip[- ]hop', label: 'street, music video', terms: ['fisheye', 'whip', 'jumpcut', 'handheld'] },
+  { kind: 'style', words: 'miniature|toy|diorama', label: 'miniature', terms: ['tiltshift', 'birdseye', 'macro'] },
+  { kind: 'style', words: 'product|commercial|ad|unboxing', label: 'product, commercial', terms: ['macro', 'dof', 'rackfocus', 'easing'] },
+  { kind: 'pace', words: 'fast[- ]paced|fast|energetic|high[- ]energy|quick cuts|hype|snappy', label: 'fast', terms: ['jumpcut', 'whip', 'smashcut', 'crashzoom', 'speedlines', 'kinetic'] },
+  { kind: 'pace', words: 'slow[- ]paced|slow|lingering|contemplative|relaxed|meditative', label: 'slow', terms: ['dissolve', 'establishing', 'easing', 'negative'] }
+];
+
+const MEDIA: Record<Medium, string> = {
+  game: 'game|gameplay|player|combat|level|sprite|unity|unreal|roblox|godot|rpg|platformer',
+  video: 'video|film|movie|trailer|music video|reel|tiktok|youtube|commercial|documentary|vlog|edit|footage',
+  ui: 'website|web|app|ui|ux|landing page|dashboard|interface|onboarding',
+  illustration: 'illustration|comic|manga|anime|cartoon|poster|drawing'
+};
+const GENERIC = /^(?:shot|lens|frame|camera|cross|linear|shape|screen|impact|ease|timing|animating|over|high|extreme|rule|infinite|staggered|draw|damage|crash|speed|match|jump|smash|hero|dutch|rack|tracking|wide|shallow|anamorphic|macro|leading|negative|symmetrical)$/;
+const AVOID = /\b(?:avoid|don'?t use|do not use|no|never|without|stay away from|not too)\b([^.!?\n;]*)/gi;
+/** An avoid clause ends where the brief turns back to what it wants ("..., but keep it calm"). */
+const clauseEnd = (c: string) => c.split(/,\s*(?:but|keep|use|make|we want|go for|instead)\b|\b(?:but|instead)\b/i)[0];
+const re = (s: string) => new RegExp('\\b(?:' + s + ')\\b', 'gi');
+function found(src: string, text: string): string[] {
+  const r = re(src), out = new Set<string>();
+  let m: RegExpExecArray | null;
+  while ((m = r.exec(text))) out.add(m[0].toLowerCase());
+  return [...out];
+}
+
+/** A project as handed over by a person, a file or Bin Goblin. Only brief or styleGuide is needed. */
+export interface Project {
+  name?: string;
+  source?: string;
+  brief?: string;
+  styleGuide?: string;
+  medium?: Medium[];
+  moods?: string[];
+  styles?: string[];
+  pace?: string | null;
+  avoid?: string[];
+  /** Parameter labels the person removed. */
+  removed?: string[];
+}
+
+export interface ParsedBrief {
+  medium: Medium[];
+  moods: string[];
+  styles: string[];
+  pace: string | null;
+  avoid: string[];
+  /** Parameter key -> the brief's own words that set it. */
+  evidence: Record<string, string[]>;
+}
+
+export interface ProjectContext extends ParsedBrief {
+  name: string;
+  source: string;
+  brief: string;
+  styleGuide: string;
+  removed: string[];
+}
+
+export interface ProjectPick { term: Term; pts: number; why: string[] }
+
+export function parseBrief(text: string, terms: Term[] = []): ParsedBrief {
+  const out: ParsedBrief = { medium: [], moods: [], styles: [], pace: null, avoid: [], evidence: {} };
+  if (!text || !text.trim()) return out;
+  for (const [k, src] of Object.entries(MEDIA) as [Medium, string][]) {
+    const w = found(src, text);
+    if (w.length) { out.medium.push(k); out.evidence['medium:' + k] = w; }
+  }
+  // Words inside "avoid" clauses don't count as wanted.
+  let wanted = text;
+  const avoidText: string[] = [];
+  AVOID.lastIndex = 0;
+  let m: RegExpExecArray | null;
+  while ((m = AVOID.exec(text))) {
+    const c = clauseEnd(m[1]);
+    avoidText.push(c);
+    wanted = wanted.replace(m[0].slice(0, m[0].length - m[1].length) + c, ' ');
+  }
+  for (const e of LEX) {
+    const w = found(e.words, wanted);
+    if (!w.length) continue;
+    out.evidence[e.kind + ':' + e.label] = w;
+    if (e.kind === 'mood') out.moods.push(e.label);
+    else if (e.kind === 'style') out.styles.push(e.label);
+    else if (!out.pace) out.pace = e.label;
+  }
+  const av = avoidText.join(' . ').toLowerCase();
+  for (const t of terms) {
+    const names = [t.name, ...t.aliases].map(n => n.toLowerCase().replace(/[^a-z0-9 ]/g, '').trim()).filter(n => n.length > 3);
+    const first = t.name.toLowerCase().split(/[^a-z]+/)[0];
+    if (first.length > 4 && !GENERIC.test(first)) names.push(first);
+    if (names.some(n => new RegExp('\\b' + n + '\\b').test(av))) out.avoid.push(t.id);
+  }
+  for (const e of LEX) {
+    const w = found(e.words, av);
+    if (!w.length) continue;
+    out.evidence['avoid:' + e.label] = w;
+    out.avoid.push(...e.terms);
+  }
+  return out;
+}
+
+const uniq = <T>(a: (T | null | undefined)[]) => [...new Set(a.filter((x): x is T => x != null && x !== ''))];
+
+/** Merge what the text says with what the project states directly. */
+export function buildContext(p: Project, terms: Term[]): ProjectContext {
+  const parsed = parseBrief([p.brief, p.styleGuide].filter(Boolean).join('\n\n'), terms);
+  return {
+    name: p.name || '', source: p.source || 'manual', brief: p.brief || '', styleGuide: p.styleGuide || '',
+    medium: uniq<Medium>([...(p.medium || []), ...parsed.medium]),
+    moods: uniq<string>([...(p.moods || []), ...parsed.moods]),
+    styles: uniq<string>([...(p.styles || []), ...parsed.styles]),
+    pace: p.pace || parsed.pace,
+    avoid: uniq<string>([...(p.avoid || []), ...parsed.avoid]),
+    evidence: parsed.evidence, removed: p.removed || []
+  };
+}
+
+/** Terms the project points to, best first, each with the brief's own words as the reason. */
+export function projectPicks(ctx: ProjectContext, terms: Term[]): ProjectPick[] {
+  const byId = new Map(terms.map(t => [t.id, t]));
+  const score = new Map<string, ProjectPick>();
+  const labels: [ParamKind, string][] = [
+    ...ctx.moods.map(l => ['mood', l] as [ParamKind, string]),
+    ...ctx.styles.map(l => ['style', l] as [ParamKind, string]),
+    ...(ctx.pace ? [['pace', ctx.pace] as [ParamKind, string]] : [])
+  ].filter(([, l]) => !ctx.removed.includes(l));
+  for (const [kind, label] of labels) {
+    const e = LEX.find(x => x.kind === kind && x.label === label);
+    if (!e) continue;
+    const words = ctx.evidence[kind + ':' + label] || [label];
+    e.terms.forEach((id, i) => {
+      const term = byId.get(id);
+      if (!term || ctx.avoid.includes(id)) return;
+      const s = score.get(id) || { term, pts: 0, why: [] };
+      s.pts += 3 - Math.min(i, 2) * 0.5;
+      s.why.push(kind + ' “' + words.slice(0, 2).join('”, “') + '”');
+      score.set(id, s);
+    });
+  }
+  return [...score.values()].sort((a, b) => b.pts - a.pts);
+}

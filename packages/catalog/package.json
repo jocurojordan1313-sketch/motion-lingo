@@ -1,0 +1,7 @@
+{
+  "name": "@motion-lingo/catalog",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "The Motion lingo term catalog: terms, triggers, recipes, guides and sources. Plain data, no framework.",
+  "exports": { ".": "./src/index.ts", "./demos.css": "./src/demos.css" }
+}

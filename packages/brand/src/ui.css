@@ -1,0 +1,152 @@
+/* Shared UI components for every app in the family. Uses only tokens from tokens.css,
+   so a change in tokens.json restyles everything. No framework: plain classes. */
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--color-bg); color: var(--color-ink);
+  font: var(--font-size-md)/var(--font-line-body) var(--font-body);
+  -webkit-font-smoothing: antialiased; overflow-x: clip;
+}
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: var(--font-line-tight); margin: 0; font-weight: var(--font-weight-bold); }
+h1 { font-size: var(--font-size-3xl); }
+h2 { font-size: var(--font-size-2xl); }
+h3 { font-size: var(--font-size-lg); }
+p { margin: 0 0 var(--space-3); }
+a { color: inherit; text-underline-offset: 3px; }
+button, input, textarea, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-sm); }
+.muted { color: var(--color-ink-soft); }
+.small { font-size: var(--font-size-sm); }
+.tiny { font-size: var(--font-size-xs); }
+.stack { display: grid; gap: var(--space-3); }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-inline: max(5vw, var(--space-4)); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- buttons: lift on hover, squash on press, spring back ---------- */
+.btn {
+  --btn-bg: transparent; --btn-ink: var(--color-ink); --btn-line: var(--color-ink);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: 44px; padding: 0 var(--space-4); border-radius: var(--radius-pill);
+  border: var(--border-width) solid var(--btn-line); background: var(--btn-bg); color: var(--btn-ink);
+  font-weight: var(--font-weight-medium); cursor: pointer; text-decoration: none; position: relative; overflow: hidden;
+  transition: transform var(--motion-duration-fast) var(--motion-ease-spring), box-shadow var(--motion-duration-fast) var(--motion-ease-standard), background-color var(--motion-duration-fast) var(--motion-ease-standard);
+}
+.btn:hover { transform: translateY(var(--motion-hover-lift)); box-shadow: var(--shadow-card); }
+.btn:active { transform: scale(var(--motion-press-scale)); box-shadow: none; transition-duration: var(--motion-duration-instant); }
+.btn[disabled] { opacity: .5; pointer-events: none; }
+.btn--primary { --btn-bg: var(--color-ink); --btn-ink: var(--color-bg); --btn-line: var(--color-ink); }
+.btn--brand { --btn-bg: var(--color-brand); --btn-ink: var(--color-brand-ink); --btn-line: var(--color-brand); }
+.btn--ghost { --btn-line: var(--color-line); }
+.btn--sm { min-height: 36px; padding: 0 var(--space-3); font-size: var(--font-size-sm); }
+/* Press ripple: set --x/--y on pointerdown (ui.ts does this). */
+.btn::after {
+  content: ''; position: absolute; left: var(--x, 50%); top: var(--y, 50%); width: 8px; height: 8px; margin: -4px;
+  border-radius: 50%; background: currentColor; opacity: 0; transform: scale(0); pointer-events: none;
+}
+.btn.is-rippling::after { animation: ripple var(--motion-duration-slow) var(--motion-ease-enter); }
+@keyframes ripple { from { opacity: .25; transform: scale(0); } to { opacity: 0; transform: scale(40); } }
+
+/* ---------- chips and segmented controls ---------- */
+.chip {
+  display: inline-flex; align-items: center; gap: var(--space-1); min-height: 36px; padding: 0 var(--space-3);
+  border-radius: var(--radius-pill); border: var(--border-width) solid var(--color-line); background: transparent;
+  font-size: var(--font-size-sm); font-weight: var(--font-weight-medium); cursor: pointer;
+  transition: background-color var(--motion-duration-fast) var(--motion-ease-standard), border-color var(--motion-duration-fast), transform var(--motion-duration-fast) var(--motion-ease-spring);
+}
+.chip:active { transform: scale(var(--motion-press-scale)); }
+.chip[aria-pressed=true] { background: var(--color-ink); color: var(--color-bg); border-color: var(--color-ink); }
+.chip--brand[aria-pressed=true] { background: var(--color-brand); color: var(--color-brand-ink); border-color: var(--color-brand); }
+.chip__x { border: 0; background: none; padding: 0 2px; cursor: pointer; font-size: 15px; line-height: 1; }
+
+/* ---------- cards: rise in with a stagger (set --i per card) ---------- */
+.card {
+  background: var(--color-surface); border: var(--border-width) solid var(--color-line); border-radius: var(--radius-md);
+  padding: var(--space-3); display: grid; gap: var(--space-2);
+  transition: transform var(--motion-duration-base) var(--motion-ease-standard), box-shadow var(--motion-duration-base) var(--motion-ease-standard), border-color var(--motion-duration-fast);
+}
+.card--hover:hover { transform: translateY(var(--motion-hover-lift)); box-shadow: var(--shadow-card); }
+.card.is-active { border-color: var(--color-brand); box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-brand) 30%, transparent); }
+.enter { animation: rise var(--motion-duration-slow) var(--motion-ease-enter) both; animation-delay: calc(var(--i, 0) * var(--motion-stagger)); }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+
+/* ---------- panels and bands ---------- */
+.band { background: var(--color-brand); color: var(--color-brand-ink); padding-block: clamp(24px, 4vw, 48px); }
+.panel { background: var(--color-surface); color: var(--color-ink); border-radius: var(--radius-lg); padding: var(--space-4); box-shadow: var(--shadow-card); }
+
+/* ---------- fields ---------- */
+.field {
+  width: 100%; padding: var(--space-3); border: var(--border-width) solid var(--color-line); border-radius: var(--radius-md);
+  background: var(--color-surface); transition: border-color var(--motion-duration-fast);
+}
+.field:hover { border-color: var(--color-ink-soft); }
+textarea.field { resize: vertical; min-height: 110px; }
+
+/* ---------- prompt highlights ---------- */
+mark.hl { color: transparent; border-radius: 3px; background: var(--color-hl-term); border-bottom: 2.5px solid var(--color-hl-term-line); transition: background-color var(--motion-duration-fast); }
+mark.hl--goal { background: var(--color-hl-goal); border-bottom: 2.5px dotted var(--color-hl-goal-line); }
+mark.hl--recipe { background: var(--color-hl-recipe); border-bottom: 3px solid var(--color-hl-recipe-line); }
+mark.hl--guide { background: var(--color-hl-guide); border-bottom: 2.5px dotted var(--color-hl-guide-line); }
+mark.hl--pair { background: var(--color-hl-pair); border-bottom: 2.5px dashed var(--color-hl-term-line); }
+mark.hl.is-active { background: color-mix(in srgb, var(--color-brand) 45%, transparent); }
+
+/* ---------- video slots: a labeled square wherever a demo video will play ----------
+   <div class="slot" data-term="hitstop"><span class="slot__label">Hit stop</span></div>
+   slots.ts swaps in <video> when the media manifest has a file for that term. */
+.slot {
+  position: relative; aspect-ratio: var(--slot-aspect); width: 100%; border-radius: var(--slot-radius); overflow: hidden;
+  background: var(--color-slot-bg); color: var(--color-slot-ink);
+  display: grid; place-items: center; text-align: center; padding: var(--space-3);
+  outline: 1.5px dashed var(--color-slot-line); outline-offset: -8px;
+}
+.slot__label { font-family: var(--font-display); font-weight: var(--font-weight-bold); font-size: var(--font-size-md); line-height: 1.15; }
+.slot__note { position: absolute; left: 0; right: 0; bottom: 10px; font-size: var(--font-size-xs); opacity: .7; }
+.slot__play { position: absolute; top: 10px; right: 10px; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid currentColor; opacity: .5; }
+.slot__play::before { content: ''; position: absolute; left: 8px; top: 5px; border: 5px solid transparent; border-left: 7px solid currentColor; border-right: 0; }
+.slot--sm .slot__label { font-size: var(--font-size-xs); }
+.slot--sm .slot__note, .slot--sm .slot__play { display: none; }
+.slot.has-video { outline: none; padding: 0; }
+.slot.has-video > video, .slot.has-video > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.slot.has-video > .slot__label, .slot.has-video > .slot__note, .slot.has-video > .slot__play { display: none; }
+
+/* ---------- tabs with a sliding underline ---------- */
+.tabs { display: flex; gap: var(--space-4); position: relative; border-bottom: 1px solid var(--color-line); }
+.tabs a, .tabs button { background: none; border: 0; padding: var(--space-3) 0; cursor: pointer; text-decoration: none; font-weight: var(--font-weight-medium); color: var(--color-ink-soft); transition: color var(--motion-duration-fast); }
+.tabs [aria-current=page] { color: var(--color-ink); }
+.tabs__bar { position: absolute; bottom: -1px; height: 3px; border-radius: 2px; background: var(--color-brand); left: var(--bar-x, 0); width: var(--bar-w, 0); transition: left var(--motion-duration-base) var(--motion-ease-spring), width var(--motion-duration-base) var(--motion-ease-spring); }
+
+/* ---------- page transitions (View Transitions API; ui.ts falls back to classes) ---------- */
+::view-transition-old(page), ::view-transition-new(page) { animation-duration: var(--motion-duration-page); animation-timing-function: var(--motion-ease-standard); }
+:root[data-transition=flip]::view-transition-old(page) { animation-name: flip-out; transform-origin: left center; }
+:root[data-transition=flip]::view-transition-new(page) { animation-name: flip-in; transform-origin: right center; }
+:root[data-transition=flip-back]::view-transition-old(page) { animation-name: flip-out-back; transform-origin: right center; }
+:root[data-transition=flip-back]::view-transition-new(page) { animation-name: flip-in-back; transform-origin: left center; }
+:root[data-transition=slide]::view-transition-old(page) { animation-name: slide-out; }
+:root[data-transition=slide]::view-transition-new(page) { animation-name: slide-in; }
+.page { view-transition-name: page; }
+@keyframes flip-out { to { transform: perspective(1400px) rotateY(-80deg); opacity: 0; } }
+@keyframes flip-in { from { transform: perspective(1400px) rotateY(80deg); opacity: 0; } }
+@keyframes flip-out-back { to { transform: perspective(1400px) rotateY(80deg); opacity: 0; } }
+@keyframes flip-in-back { from { transform: perspective(1400px) rotateY(-80deg); opacity: 0; } }
+@keyframes slide-out { to { transform: translateX(-24px); opacity: 0; } }
+@keyframes slide-in { from { transform: translateX(24px); opacity: 0; } }
+.page.is-entering { animation: flip-in var(--motion-duration-page) var(--motion-ease-standard) both; transform-origin: right center; }
+
+/* ---------- toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: var(--space-5); transform: translate(-50%, 140%); opacity: 0;
+  background: var(--color-ink); color: var(--color-bg); padding: var(--space-3) var(--space-4); border-radius: var(--radius-pill);
+  font-weight: var(--font-weight-medium); box-shadow: var(--shadow-pop); z-index: 50;
+  transition: transform var(--motion-duration-base) var(--motion-ease-spring), opacity var(--motion-duration-base);
+}
+.toast.is-shown { transform: translate(-50%, 0); opacity: 1; }
+
+/* ---------- loading shimmer ---------- */
+.skeleton { background: linear-gradient(90deg, var(--color-surface-alt) 0 40%, var(--color-line) 50%, var(--color-surface-alt) 60% 100%) 0 0 / 300% 100%; border-radius: var(--radius-sm); animation: shimmer 1.4s linear infinite; }
+@keyframes shimmer { to { background-position: -100% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .enter, .skeleton, .btn.is-rippling::after, .page.is-entering { animation: none !important; }
+}

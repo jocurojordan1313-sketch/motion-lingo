@@ -1,0 +1,23 @@
+{
+  "name": "motion-lingo",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "validate": "node --experimental-strip-types scripts/validate-catalog.ts",
+    "check": "npm run typecheck && npm run validate && npm test",
+    "dev": "npm run dev -w @motion-lingo/web",
+    "build": "npm run build -w @motion-lingo/web",
+    "tokens": "node --experimental-strip-types scripts/build-tokens.ts"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

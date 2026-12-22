@@ -1,0 +1,8 @@
+{
+  "name": "@motion-lingo/coach",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "The Motion lingo prompt coach: finds vague wording, goals, feelings and too-simple words in a prompt and suggests the right terms. Pure functions, no DOM.",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "@motion-lingo/catalog": "0.1.0" }
+}

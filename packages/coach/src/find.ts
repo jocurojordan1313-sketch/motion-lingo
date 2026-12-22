@@ -1,0 +1,216 @@
+/* The prompt coach's matcher.
+   Kinds of suggestion:
+   - 'term':   an exact vague phrase ("squishes when it lands") -> swap in the term.
+   - 'goal':   what the person wants it to feel like ("look powerful") -> add a shot, lens or technique.
+   - 'pair':   two loose ideas near each other ("the ball ... lands") -> add the term after the phrase.
+   - 'guide':  a too-simple word ("make it bold") -> a step-by-step guide (see guide.ts).
+   - 'recipe': a feeling with a full recipe of techniques ("make the hit feel hard").
+   Every candidate is scored from several signals: the phrase itself, context words anywhere in the prompt,
+   what the prompt is about (game, video, UI, illustration), the project brief, and words that rule it out.
+   The level sets how sure the coach must be before it speaks. */
+import type { Guide, Medium, Recipe, Term, TermTriggers, Triggers } from '@motion-lingo/catalog';
+import type { ProjectContext, ProjectPick } from './context.ts';
+
+export type Level = 'light' | 'balanced' | 'eager';
+export type HitKind = 'recipe' | 'term' | 'goal' | 'guide' | 'pair';
+
+export const LEVELS: Record<Level, { min: number; max: number; label: string }> = {
+  light: { min: 4, max: 1, label: 'Light: only when it is sure' },
+  balanced: { min: 3, max: 2, label: 'Balanced' },
+  eager: { min: 2, max: 3, label: 'Eager: every idea it has' }
+};
+const BASE: Record<HitKind, number> = { recipe: 4, term: 3, goal: 3, guide: 3, pair: 2 };
+const RANK: Record<HitKind, number> = { recipe: 0, term: 1, goal: 2, guide: 3, pair: 4 };
+const MEDIUM_LABEL: Record<Medium, string> = { ui: 'UI', game: 'game', video: 'video', illustration: 'illustration' };
+
+export interface Hit {
+  start: number;
+  end: number;
+  phrase: string;
+  kind: HitKind;
+  score: number;
+  /** Suggested terms, best first (empty for recipes and guides). */
+  terms: Term[];
+  /** One list of reasons per suggested term (or one for a recipe or guide). */
+  why: string[][];
+  recipe?: Recipe;
+  guide?: Guide;
+}
+
+export interface FindOptions {
+  level?: Level;
+  triggers?: Triggers;
+  recipes?: Recipe[];
+  guides?: Guide[];
+  project?: ProjectContext | null;
+  projectPicks?: ProjectPick[];
+}
+
+interface Cand { term?: Term; recipe?: Recipe; guide?: Guide; score: number; why: string[] }
+interface Span { start: number; end: number; phrase: string; kind: HitKind; cands: Cand[] }
+interface Prepared { term: RegExp[]; goal: RegExp[]; pairs: [RegExp, RegExp][]; ctx: RegExp[]; not: RegExp | null; medium?: Medium[]; known: RegExp | null }
+
+const re = (src: string) => new RegExp('\\b(?:' + src + ')\\b', 'gi');
+const compile = (list?: string[]) => (list || []).map(re);
+const anyRe = (list?: string[]) => (list && list.length ? re(list.join('|')) : null);
+function firstMatch(r: RegExp | null, s: string): string | null {
+  if (!r) return null;
+  r.lastIndex = 0;
+  const m = r.exec(s);
+  return m ? m[0].toLowerCase() : null;
+}
+function scan(text: string, r: RegExp, cb: (start: number, end: number, phrase: string) => void) {
+  r.lastIndex = 0;
+  let m: RegExpExecArray | null;
+  while ((m = r.exec(text))) {
+    if (!m[0]) { r.lastIndex++; continue; }
+    cb(m.index, m.index + m[0].length, m[0]);
+  }
+}
+
+const prepared = new WeakMap<object, Prepared>();
+const compiled = new WeakMap<object, RegExp[]>();
+function prep(term: Term, trig: TermTriggers = {}): Prepared {
+  let p = prepared.get(term);
+  if (!p) {
+    p = {
+      term: compile(term.cues), goal: compile(term.goals),
+      pairs: (trig.pairs || []).map(([a, b]) => [re(a.join('|')), re(b.join('|'))] as [RegExp, RegExp]),
+      ctx: (trig.ctx || []).map(re), not: anyRe(trig.not), medium: trig.medium,
+      known: knownRe(term)
+    };
+    prepared.set(term, p);
+  }
+  return p;
+}
+const escRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+/** The term's own name and synonyms: if the writer already used one, there is nothing to suggest. */
+function knownRe(term: Term): RegExp | null {
+  const words = [term.name.replace(/\s*\(.*\)$/, ''), ...term.aliases].map(w => w.trim().toLowerCase()).filter(w => w.length >= 4);
+  return words.length ? new RegExp('\\b(?:' + words.map(escRe).join('|') + ')\\b', 'i') : null;
+}
+function cues(obj: { cues: string[] }): RegExp[] {
+  let c = compiled.get(obj);
+  if (!c) { c = compile(obj.cues); compiled.set(obj, c); }
+  return c;
+}
+
+/** Which media the text is about. */
+export function detectMedia(text: string, media: Triggers['media']): Medium[] {
+  return (Object.entries(media) as [Medium, string[]][]).filter(([, words]) => firstMatch(anyRe(words), text)).map(([k]) => k);
+}
+
+/** The sentence around a span, so "not" words only count nearby. */
+function sentenceAt(text: string, start: number, end: number): string {
+  const a = Math.max(...['.', '!', '?', '\n'].map(c => text.lastIndexOf(c, start - 1))) + 1;
+  const rest = text.slice(end).search(/[.!?\n]/);
+  return text.slice(a, rest < 0 ? text.length : end + rest);
+}
+
+const EMPTY_TRIGGERS = { media: {}, catMedium: {}, terms: {} } as unknown as Triggers;
+
+export function find(text: string, terms: Term[], opts: FindOptions = {}): Hit[] {
+  const T = opts.triggers || EMPTY_TRIGGERS;
+  const level = LEVELS[opts.level || 'balanced'];
+  const project = opts.project || null;
+  let media = detectMedia(text, T.media), fromProject = false;
+  if (!media.length && project && project.medium.length) { media = project.medium; fromProject = true; }
+  const projPick = new Map((opts.projectPicks || []).map(p => [p.term.id, p.why]));
+  const avoid = new Set(project ? project.avoid : []);
+  const spans = new Map<string, Span>();
+  const add = (start: number, end: number, phrase: string, kind: HitKind, cand: Cand) => {
+    const key = start + ':' + end + ':' + kind;
+    const span = spans.get(key) || { start, end, phrase, kind, cands: [] };
+    if (!span.cands.some(c => c.term === cand.term && c.recipe === cand.recipe && c.guide === cand.guide)) span.cands.push(cand);
+    spans.set(key, span);
+  };
+
+  for (const r of opts.recipes || []) for (const rx of cues(r))
+    scan(text, rx, (s, e, ph) => add(s, e, ph, 'recipe', { recipe: r, score: BASE.recipe, why: ['the phrase “' + ph + '”'] }));
+
+  for (const g of opts.guides || []) for (const rx of cues(g))
+    scan(text, rx, (s, e, ph) => add(s, e, ph, 'guide', { guide: g, score: BASE.guide, why: ['“' + ph + '” could mean several things'] }));
+
+  for (const term of terms) {
+    const p = prep(term, T.terms[term.id]);
+    const ctxHits = p.ctx.map(r => firstMatch(r, text)).filter((w): w is string => !!w).slice(0, 2);
+    const tm = p.medium || T.catMedium[term.cat] || null;
+    let medBonus = 0, medWhy: string | null = null;
+    if (tm && media.length) {
+      const shared = tm.filter(m => media.includes(m));
+      if (shared.length) { medBonus = 1; medWhy = 'fits a ' + MEDIUM_LABEL[shared[0]] + (fromProject ? ' project' : ' prompt'); }
+      else medBonus = -1;
+    }
+    const score = (kind: HitKind, s: number, e: number, ph: string): Cand => {
+      let sc = BASE[kind] + ctxHits.length + medBonus;
+      const why = [kind === 'pair' ? '“' + ph + '” reads like it' : 'the phrase “' + ph + '”'];
+      if (ctxHits.length) why.push('context: ' + ctxHits.join(', '));
+      if (medWhy) why.push(medWhy);
+      const pw = projPick.get(term.id);
+      if (pw) { sc += 1; why.push('your brief: ' + pw.slice(0, 2).join(', ')); }
+      if (avoid.has(term.id)) { sc -= 5; why.push('your brief says to avoid it'); }
+      const nw = firstMatch(p.not, sentenceAt(text, s, e));
+      if (nw) { sc -= 3; why.push('but “' + nw + '” suggests something else'); }
+      return { term, score: sc, why };
+    };
+    const already = (ph: string) => !!p.known && p.known.test(ph);
+    for (const kind of ['term', 'goal'] as const) for (const rx of p[kind]) scan(text, rx, (s, e, ph) => { if (!already(ph)) add(s, e, ph, kind, score(kind, s, e, ph)); });
+    // Pairs: one word from each group, either order, same sentence, close together.
+    for (const [ra, rb] of p.pairs) {
+      const A: [number, number][] = [], B: [number, number][] = [];
+      scan(text, ra, (s, e) => A.push([s, e]));
+      if (!A.length) continue;
+      scan(text, rb, (s, e) => B.push([s, e]));
+      for (const a of A) for (const b of B) {
+        const s = Math.min(a[0], b[0]), e = Math.max(a[1], b[1]);
+        if (a[0] < b[1] && b[0] < a[1]) continue;
+        if (e - s > 60 || /[.!?\n]/.test(text.slice(s, e))) continue;
+        const ph = text.slice(s, e);
+        add(s, e, ph, 'pair', score('pair', s, e, ph));
+      }
+    }
+  }
+
+  const hits: Hit[] = [];
+  for (const h of spans.values()) {
+    const ok = h.cands.filter(c => c.score >= level.min).sort((a, b) => b.score - a.score)
+      .slice(0, h.kind === 'recipe' || h.kind === 'guide' ? 1 : level.max);
+    if (!ok.length) continue;
+    hits.push({ start: h.start, end: h.end, phrase: h.phrase, kind: h.kind, score: ok[0].score, recipe: ok[0].recipe, guide: ok[0].guide,
+      terms: ok.flatMap(c => (c.term ? [c.term] : [])), why: ok.map(c => c.why) });
+  }
+  // Overlaps: higher score wins; on a tie an exact phrase beats a loose pair, then the longer span wins,
+  // then recipe > term > goal > guide > pair.
+  const loose = (h: Hit) => (h.kind === 'pair' ? 1 : 0);
+  hits.sort((a, b) => b.score - a.score || loose(a) - loose(b) || (b.end - b.start) - (a.end - a.start) || RANK[a.kind] - RANK[b.kind] || a.start - b.start);
+  const kept: Hit[] = [];
+  for (const h of hits) if (!kept.some(k => h.start < k.end && k.start < h.end)) kept.push(h);
+  return kept.sort((a, b) => a.start - b.start);
+}
+
+/** What a pick adds to the prompt. */
+export function addition(hit: Hit, term: Term): string {
+  if (hit.kind === 'goal') return term.add || term.name.toLowerCase();
+  if (hit.kind === 'pair') return term.add || term.name.toLowerCase();
+  return term.swap;
+}
+
+/** The text with each pick applied. Recipes and guides are applied by their own helpers. */
+export function apply(text: string, picks: { hit: Hit; term: Term }[]): string {
+  let out = text;
+  for (const { hit, term } of [...picks].sort((a, b) => b.hit.start - a.hit.start)) {
+    const piece = hit.kind === 'term' ? term.swap : hit.phrase + ' (' + addition(hit, term) + ')';
+    out = out.slice(0, hit.start) + piece + out.slice(hit.end);
+  }
+  return out;
+}
+
+/** A recipe as one sentence for the prompt, using catalog names. */
+export function recipeSentence(recipe: Recipe, terms: Term[]): string {
+  const byId = new Map(terms.map(t => [t.id, t]));
+  const parts = recipe.phases.map(ph => {
+    const names = ph.items.flatMap(([id]) => (id && byId.has(id) ? [byId.get(id)!.name.toLowerCase()] : []));
+    return names.length ? ph.name.toLowerCase() + ': ' + names.join(', ') : null;
+  }).filter(Boolean);
+  return recipe.goal + ' with ' + parts.join('; ') + '.';
+}

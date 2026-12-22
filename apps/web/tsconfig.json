@@ -1,0 +1,6 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "rootDir": "src", "outDir": "dist", "resolveJsonModule": true, "types": ["vite/client"] },
+  "include": ["src"],
+  "references": [{ "path": "../../packages/catalog" }, { "path": "../../packages/coach" }, { "path": "../../packages/brand" }]
+}
