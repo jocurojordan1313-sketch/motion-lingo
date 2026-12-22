@@ -1,6 +1,6 @@
 // Shapes, lettering, characters and props shared by every loop.
 import { h, type Kid, type Node, type Num, type Props, type Str } from './engine.ts';
-import { rad, rep, type Fn } from './motion.ts';
+import { clamp, lerp, rad, rep, type Fn } from './motion.ts';
 import { C } from './palette.ts';
 import { letters } from './type.ts';
 
@@ -131,3 +131,43 @@ export const lamp = (fill: Str, p: Props = {}, beam: Num = 0): Node =>
   g(p, path('M10 -9L62 -30V30L10 9Z', C.yellow, { o: beam }), path('M-14 -10H4L12 -17V17L4 10H-14Z', fill));
 export const arrow = (len: number, color: Str, width = 7, p: Props = {}): Node =>
   g(p, line(`M0 0H${len}M${len - 13} -13L${len} 0L${len - 13} 13`, color, width));
+
+// ---------- drawing over time ----------
+export interface Trace { d: string; len: number; /** The point a fraction of the way along. */ at: (u: number) => [number, number] }
+/** A path through points that knows its own length, for lines that draw themselves. */
+export function trace(pts: [number, number][]): Trace {
+  const run = [0];
+  pts.forEach(([x, y], i) => { if (i) run.push(run[i - 1] + Math.hypot(x - pts[i - 1][0], y - pts[i - 1][1])); });
+  const len = run[run.length - 1];
+  return {
+    d: 'M' + pts.map(([x, y]) => `${n1(x)} ${n1(y)}`).join('L'), len,
+    at: u => { const s = clamp(u) * len, i = Math.max(1, run.findIndex(r => r >= s)), f = (s - run[i - 1]) / (run[i] - run[i - 1] || 1); return [lerp(pts[i - 1][0], pts[i][0], f), lerp(pts[i - 1][1], pts[i][1], f)]; },
+  };
+}
+/** The traced line, drawn up to `u`. */
+export const drawn = (t: Trace, u: Fn, stroke: Str, width: number, p: Props = {}): Node =>
+  line(t.d, stroke, width, { 'stroke-dasharray': `${n1(t.len)} ${n1(t.len + 20)}`, 'stroke-dashoffset': time => t.len * (1 - clamp(u(time))) + (u(time) <= 0 ? 10 : 0), ...p });
+/** Points of a curve given as a function of 0 to 1. */
+export const curve = (n: number, f: (u: number) => [number, number]): [number, number][] => rep(n + 1, i => f(i / n));
+
+// ---------- screens ----------
+/** A phone with its screen at 0,0 to 200,340. Kids are cut to the screen. */
+export const phone = (p: Props, screen: Str, ...kids: Kid[]): Node =>
+  g(p, box(224, 364, C.navy, { x: 100, y: 170, rx: 34 }), g({ clip: window_(0, 0, 200, 340, 22) }, rect(0, 0, 200, 340, screen), ...kids));
+/** A browser window with its page at 0,0 to w,ht. */
+export const browser = (w: number, ht: number, p: Props, page: Str, ...kids: Kid[]): Node =>
+  g(p, h('path', { d: roundRect(-8, -36, w + 16, ht + 44, 18), fill: C.navy }), ...[C.pink, C.yellow, C.teal].map((c, i) => circ(5.5, c, { x: 12 + i * 18, y: -17 })), g({ clip: window_(0, 0, w, ht, 10) }, rect(0, 0, w, ht, page), ...kids));
+/** Mouse pointer, tip at 0,0. */
+export const pointer = (p: Props = {}): Node => path('M0 0L0 44L11 34L19 53L29 49L21 30L36 29Z', C.white, { stroke: C.navy, 'stroke-width': 4, 'stroke-linejoin': 'round', ...p });
+/** A fingertip. `down` 0 to 1 presses it. */
+export const finger = (x: Num, y: Num, down: Fn, p: Props = {}): Node =>
+  g({ x, y, s: t => 1.25 - down(t) * 0.25, ...p }, circ(22, C.pink, { o: 0.9, stroke: C.white, 'stroke-width': 4 }));
+/** Lines of pretend text. */
+export const words = (x: number, y: number, widths: number[], fill: Str = C.navy, gap = 20, ht = 9): Node =>
+  g({ x, y }, ...widths.map((w, i) => rect(0, i * gap, w, ht, fill, { rx: ht / 2 })));
+/** Pretend photo: sun and hills, filling w by ht from 0,0. */
+export const photo = (w: number, ht: number, sky: Str = C.sky, hill: Str = C.teal, sun: Str = C.yellow, p: Props = {}): Node =>
+  g(p, g({ clip: window_(0, 0, w, ht, 12) }, rect(0, 0, w, ht, sky), circ(Math.min(w, ht) * 0.15, sun, { x: w * 0.72, y: ht * 0.3 }),
+    path(`M0 ${n1(ht)}V${n1(ht * 0.72)}Q${n1(w * 0.28)} ${n1(ht * 0.4)} ${n1(w * 0.55)} ${n1(ht * 0.7)}T${n1(w)} ${n1(ht * 0.62)}V${n1(ht)}Z`, hill)));
+export const HEART = 'M0 34C-60 -4 -34 -46 0 -20C34 -46 60 -4 0 34Z';
+export const tick = (color: Str, width = 10, p: Props = {}): Node => line('M-18 2L-5 15L20 -14', color, width, p);
