@@ -245,7 +245,7 @@ export function renderCoach(main: HTMLElement): () => void {
   function grow() { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; }
   function analyse() {
     grow();
-    matches = padOptions(find(ta.value, terms, { triggers, recipes, guides, level, project: pctx, projectPicks: ppicks, max: OPTIONS }), terms, OPTIONS, pctx?.avoid);
+    matches = padOptions(find(ta.value, terms, { triggers, recipes, guides, level, project: pctx, projectPicks: ppicks, max: OPTIONS }), terms, OPTIONS, pctx?.avoid, triggers, ta.value);
     if (active >= matches.length) active = -1;
     drawBackdrop(); drawSugs(); save('prompt', ta.value);
   }

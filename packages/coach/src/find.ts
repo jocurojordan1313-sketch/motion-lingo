@@ -206,30 +206,58 @@ export function find(text: string, terms: Term[], opts: FindOptions = {}): Hit[]
   const loose = (h: Hit) => (h.kind === 'pair' ? 1 : 0);
   hits.sort((a, b) => b.score - a.score || loose(a) - loose(b) || (b.end - b.start) - (a.end - a.start) || RANK[a.kind] - RANK[b.kind] || a.start - b.start);
   const kept: Hit[] = [];
-  for (const h of hits) if (!kept.some(k => h.start < k.end && k.start < h.end)) kept.push(h);
+  // When the caller asks for more options than the level's own limit, terms from a losing overlap become extra
+  // options on the winning phrase: they matched the same words, so they are things the writer could mean.
+  const room = (opts.max || level.max) > level.max ? opts.max! : 0;
+  for (const h of hits) {
+    const k = kept.find(k => h.start < k.end && k.start < h.end);
+    if (!k) { kept.push(h); continue; }
+    if (!room || k.kind === 'recipe' || k.kind === 'guide' || (h.kind !== 'term' && h.kind !== 'goal')) continue;
+    h.terms.forEach((t, j) => {
+      if (k.terms.length < room && !k.terms.some(x => x.id === t.id)) { k.terms.push(t); k.why.push(['also matches “' + h.phrase + '”', ...(h.why[j] || [])]); }
+    });
+  }
   return kept.sort((a, b) => a.start - b.start);
 }
 
-/** Pads each term, goal or loose-match hit up to `n` options, so the writer has a few to choose from:
-    first terms that come up for the same phrase below the cut, then ones often used with or mistaken for the top pick. */
-export function padOptions(hits: Hit[], terms: Term[], n: number, avoid: Iterable<string> = []): Hit[] {
-  const byId = new Map(terms.map(t => [t.id, t]));
+/** Adds other terms the writer could mean by the same phrase, up to `n` options: only terms whose own cues or
+    goal phrases match that phrase (never just a related term, which could be an opposite). Related terms and the
+    top pick's category come first. A phrase with fewer real matches shows fewer options. */
+export function padOptions(hits: Hit[], terms: Term[], n: number, avoid: Iterable<string> = [], triggers?: Triggers, text?: string): Hit[] {
   const skip = new Set(avoid);
+  const T = triggers || EMPTY_TRIGGERS;
+  /** Does any pattern match the phrase, or (with the full text) a stretch of its sentence that overlaps it? */
+  const matches = (rxs: (RegExp | null)[], h: Hit) => rxs.some(r => {
+    if (!r) return false;
+    if (!text) { r.lastIndex = 0; return r.test(h.phrase); }
+    let s0 = h.start, s1 = h.end;
+    while (s0 > 0 && !/[.!?\n]/.test(text[s0 - 1]!)) s0--;
+    while (s1 < text.length && !/[.!?\n]/.test(text[s1]!)) s1++;
+    const g = new RegExp(r.source, r.flags.includes('g') ? r.flags : r.flags + 'g');
+    for (const m of text.slice(s0, s1).matchAll(g)) { const a = s0 + m.index!, b = a + m[0].length; if (a < h.end && h.start < b && m[0]) return true; }
+    return false;
+  });
   return hits.map(h => {
     if (h.kind === 'recipe' || h.kind === 'guide' || !h.terms.length || h.terms.length >= n) return h;
-    const top = h.terms[0]!, have = new Set(h.terms.map(t => t.id)), extra: Term[] = [];
-    const push = (id: string) => {
-      const t = byId.get(id);
-      if (t && !have.has(id) && !skip.has(id) && h.terms.length + extra.length < n) { have.add(id); extra.push(t); }
-    };
-    const rel = h.terms.flatMap(t => t.related || []);
-    rel.filter(id => byId.get(id)?.cat === top.cat).forEach(push);
-    for (const t of terms) if (t.cat === top.cat && t.related?.includes(top.id)) push(t.id);
-    rel.forEach(push);
+    const top = h.terms[0]!, have = new Set(h.terms.map(t => t.id));
+    const rel = new Set(h.terms.flatMap(t => t.related || []));
+    const found: [Term, number, string][] = [];
+    for (const t of terms) {
+      if (have.has(t.id) || skip.has(t.id)) continue;
+      const p = prep(t, T.terms[t.id]);
+      const asTerm = matches(p.term, h) || (!!t.alt && matches(altCues(t), h)), asGoal = !asTerm && matches(p.goal, h);
+      if (!asTerm && !asGoal) continue;
+      if (p.not && matches([p.not], h)) continue;
+      found.push([t, (rel.has(t.id) || t.related?.includes(top.id) ? 2 : 0) + (t.cat === top.cat ? 1 : 0), asTerm ? 'also fits “' + h.phrase + '”' : 'also helps you “' + h.phrase + '”']);
+    }
+    found.sort((a, b) => b[1] - a[1]);
+    const extra = found.slice(0, n - h.terms.length);
     if (!extra.length) return h;
-    return { ...h, terms: [...h.terms, ...extra], why: [...h.why, ...extra.map(() => ['often used with, or mixed up with, ' + top.name.toLowerCase()])] };
+    return { ...h, terms: [...h.terms, ...extra.map(x => x[0])], why: [...h.why, ...extra.map(x => [x[2]])] };
   });
 }
+const altCompiled = new WeakMap<Term, RegExp[]>();
+function altCues(t: Term): RegExp[] { let c = altCompiled.get(t); if (!c) { c = compile(t.alt); altCompiled.set(t, c); } return c; }
 
 /** What a pick adds to the prompt. */
 export function addition(hit: Hit, term: Term): string {

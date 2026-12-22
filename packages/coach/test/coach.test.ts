@@ -112,13 +112,22 @@ describe('recipes tied to a phrase', () => {
 });
 
 describe('options per phrase', () => {
-  it('pads a phrase to several choices without repeats', async () => {
+  const opts = async (text: string) => {
     const { padOptions } = await import('../src/index.ts');
-    const h = padOptions(run('The letters show up one by one.', 'balanced', { max: 4 }), terms, 4);
+    return padOptions(run(text, 'balanced', { max: 4 }), terms, 4, [], triggers, text);
+  };
+  it('offers other real readings of the phrase without changing the top pick', async () => {
+    const h = await opts('The letters show up one by one.');
     const t = h[0]!.terms.map(x => x.id);
     expect(t[0]).toBe('stagger');
-    expect(t.length).toBeGreaterThan(1);
+    expect(t).toContain('typewriter');
     expect(new Set(t).size).toBe(t.length);
     expect(h[0]!.why.length).toBe(t.length);
+  });
+  it('never offers an opposite or a mere neighbour', async () => {
+    const t = (await opts('The title slows down at the end.')).flatMap(h => h.terms.map(x => x.id));
+    expect(t).toContain('easing');
+    expect(t).not.toContain('linear');
+    expect((await opts('Cards show up one by one.'))[0]!.terms.map(x => x.id)).toEqual(['stagger']);
   });
 });

@@ -26,6 +26,8 @@ export interface Term {
   cues: Pattern[];
   /** Goal phrases ("look powerful") this term helps achieve. */
   goals?: Pattern[];
+  /** Everyday phrasings that make this term one of the options for a phrase, without ever being the top pick. */
+  alt?: Pattern[];
   /** What gets added after a goal phrase. */
   add?: string;
   /** Prototype-only CSS demo HTML (styles in demos.css). The apps show a video slot instead. */
