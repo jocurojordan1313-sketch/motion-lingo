@@ -1,5 +1,0 @@
-# Cloudflare Workers config for the Chamotion Lingo connector. Deploy: npm run deploy -w @motion-lingo/connector
-name = "chamotion-lingo"
-main = "src/worker.ts"
-compatibility_date = "2026-12-01"
-compatibility_flags = ["nodejs_compat"]
