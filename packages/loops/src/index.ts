@@ -32,7 +32,9 @@ import lenses2 from './loops/lenses2.ts';
 import lenses3 from './loops/lenses3.ts';
 import composition2 from './loops/composition2.ts';
 import composition3 from './loops/composition3.ts';
+import lighting2 from './loops/lighting2.ts';
+import lighting3 from './loops/lighting3.ts';
 import vfx from './loops/vfx.ts';
 
 export { compile, still, type Loop } from './engine.ts';
-export const loops: Loop[] = [essentials, ui, ui2, ui3, animation, animation2, animation3, editing, editing2, editing3, kinetic, kinetic2, kinetic3, illustration, illustration2, illustration3, game, game2, game3, camera, camera2, camera3, lenses2, lenses3, composition2, composition3, lenses, composition, lighting, color, vfx, sound, music].flat();
+export const loops: Loop[] = [essentials, ui, ui2, ui3, animation, animation2, animation3, editing, editing2, editing3, kinetic, kinetic2, kinetic3, illustration, illustration2, illustration3, game, game2, game3, camera, camera2, camera3, lenses2, lenses3, composition2, composition3, lighting2, lighting3, lenses, composition, lighting, color, vfx, sound, music].flat();
