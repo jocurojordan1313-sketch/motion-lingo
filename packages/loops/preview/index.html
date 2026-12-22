@@ -36,38 +36,39 @@ dialog::backdrop{background:rgb(10 15 45/.72)}
 </style></head><body>
 <header><h1>Every term, in motion</h1><p>{{done}} of {{total}} terms have a loop so far. Tap one to see it large.</p><div class="bar"><i id="fill"></i></div></header>
 <nav aria-label="Category" id="cats"></nav>
-<main id="grid"></main>
+<main id="grid"><p>Loading loops…</p></main>
 <dialog id="box" aria-labelledby="name"><div id="big"></div><div class="txt"><h2 id="name"></h2><p id="desc"></p><div class="row"><button id="play" type="button">Play sound</button><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button><button id="close" type="button">Close</button></div></div></dialog>
 <script>{
 const DATA=/*DATA*/[];
 const $=id=>document.getElementById(id),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('fill').style.width=100*DATA.length/Number('{{total}}'.replace(/,/g,''))+'%';
-let shown=DATA,now=0,audio=null;
+let ART={},shown=DATA,now=0,audio=null;
 // Only loops on screen move, which spares the battery.
-const watch=new IntersectionObserver(es=>{for(const e of es){const id=e.target.dataset.id,want='media/'+id+(e.isIntersecting&&!calm?'.svg':'.still.svg');if(e.target.getAttribute('src')!==want)e.target.src=want}},{rootMargin:'60px'});
+const watch=new IntersectionObserver(es=>{for(const e of es){const want=url(e.target.dataset.id,e.isIntersecting&&!calm?0:1);if(e.target.getAttribute('src')!==want)e.target.src=want}},{rootMargin:'60px'});
+const urls={},url=(id,k)=>urls[id+k]??=URL.createObjectURL(new Blob([ART[id][k]],{type:'image/svg+xml'}));
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n};
 function draw(cat){
   shown=cat?DATA.filter(d=>d.cat===cat):DATA;watch.disconnect();
   $('grid').replaceChildren(...shown.map((d,i)=>{
-    const b=el('button','card'),pic=el('span','pic'),img=el('img');b.type='button';img.alt='';img.dataset.id=d.id;img.src='media/'+d.id+'.still.svg';pic.append(img);if(d.sound)pic.append(el('b','','Sound'));
+    const b=el('button','card'),pic=el('span','pic'),img=el('img');b.type='button';img.alt='';img.dataset.id=d.id;img.src=url(d.id,1);pic.append(img);if(d.sound)pic.append(el('b','','Sound'));
     b.append(pic,el('strong','',d.name),el('small','',d.cat));b.onclick=()=>open(i);watch.observe(img);return b}));
   for(const c of $('cats').children)c.setAttribute('aria-pressed',String((c.dataset.cat||'')===cat));
 }
 function hush(){if(audio){audio.onended=null;audio.pause();audio=null}$('play').textContent='Play sound'}
-async function open(i){
+function open(i){
   hush();now=(i+shown.length)%shown.length;const d=shown[now];
   $('name').textContent=d.name;$('desc').textContent=d.desc;$('play').hidden=!d.sound;if(!$('box').open)$('box').showModal();
-  const text=await(await fetch('media/'+d.id+(calm?'.still.svg':'.svg'))).text();if(shown[now]!==d)return;
+  const text=ART[d.id][calm?1:0];
   $('big').replaceChildren(document.importNode(new DOMParser().parseFromString(text,'image/svg+xml').documentElement,true));
 }
 $('play').onclick=()=>{
   if(audio)return hush();
-  const a=audio=new Audio('media/'+shown[now].id+'.mp3'),go=()=>{a.currentTime=0;a.play().then(()=>$('big').firstElementChild.setCurrentTime(0)).catch(hush)};
+  const a=audio=new Audio(shown[now].id+'.mp3'),go=()=>{a.currentTime=0;a.play().then(()=>$('big').firstElementChild.setCurrentTime(0)).catch(hush)};
   a.onended=go;$('play').textContent='Stop sound';go();
 };
 $('prev').onclick=()=>open(now-1);$('next').onclick=()=>open(now+1);$('close').onclick=()=>$('box').close();
 $('box').addEventListener('close',()=>{hush();$('big').replaceChildren()});$('box').onclick=e=>{if(e.target===$('box'))$('box').close()};
 addEventListener('keydown',e=>{if($('box').open){if(e.key==='ArrowRight')open(now+1);if(e.key==='ArrowLeft')open(now-1)}});
 for(const c of['',...new Set(DATA.map(d=>d.cat))]){const b=el('button','',c||'All');b.type='button';b.dataset.cat=c;b.onclick=()=>{draw(c);scrollTo(0,0)};$('cats').append(b)}
-draw('');
+fetch('loops.json').then(r=>r.json()).then(a=>{ART=a;draw('')}).catch(()=>{$('grid').textContent='The loops did not load. Reload the page to try again.'});
 }</script></body></html>
