@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chamotion Lingo coach inside a host app</title>
+<link rel="stylesheet" href="../dist/coach-ui.css">
+<style>
+  /* Stand-in for a host app such as Bin Wizard: shared navy and cream, its own violet. */
+  :root { --cl-accent: #5B3FD9; --cl-on-accent: #fff; --cl-ink: #14215C; --cl-surface: #FFF4D6; --cl-surface-alt: #ece6ff; --cl-line: #d9d0f5; }
+  body { margin: 0; font-family: system-ui, sans-serif; background: #14215C; color: #FFF4D6; }
+  .app { display: grid; grid-template-columns: 1fr 380px; gap: 16px; padding: 16px; min-height: 100vh; box-sizing: border-box; }
+  .timeline { background: #1d2c73; border-radius: 12px; padding: 16px; }
+  textarea { width: 100%; min-height: 140px; box-sizing: border-box; font: 16px/1.6 system-ui, sans-serif; padding: 12px; border-radius: 10px; border: 2px solid #5B3FD9; background: #FFF4D6; color: #14215C; resize: vertical; }
+  aside { overflow: auto; max-height: calc(100vh - 32px); }
+</style></head>
+<body><div class="app">
+  <main class="timeline"><h2>Bin Wizard: generate a clip</h2>
+    <textarea id="prompt">The camera slides away really fast to the next shot, the ball squishes when it lands, and when the hero punches the robot I want the hit to feel hard. The ending should feel a little dreamy.</textarea>
+    <p><button id="all">Apply all picks</button></p></main>
+  <aside id="panel"></aside>
+</div>
+<script type="module">
+  import { attachCoach } from '../dist/chamotion-coach.js';
+  const coach = attachCoach(document.getElementById('prompt'), {
+    panel: document.getElementById('panel'),
+    project: { name: 'Rust Knight trailer', brief: 'A gritty, fast-paced action trailer. Avoid glitch effects.' },
+    termUrl: t => 'https://claude.ai/artifact/6ZZBJ9T9Cv9MQ2TKtvg7zE#/term/' + t.id,
+    onChange: text => console.log('prompt now:', text)
+  });
+  document.getElementById('all').onclick = () => coach.applyAll();
+  window.coach = coach;
+</script></body></html>

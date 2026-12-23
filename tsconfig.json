@@ -1,1 +1,1 @@
-{"files":[],"references":[{"path":"packages/catalog"},{"path":"packages/coach"},{"path":"packages/brand"},{"path":"apps/web"},{"path":"apps/connector"}]}
+{"files": [], "references": [{"path": "packages/catalog"}, {"path": "packages/coach"}, {"path": "packages/coach-ui"}, {"path": "packages/brand"}, {"path": "apps/web"}, {"path": "apps/connector"}]}
