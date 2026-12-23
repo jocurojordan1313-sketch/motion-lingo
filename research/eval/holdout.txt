@@ -1,0 +1,176 @@
+# Held-out prompts: written before tuning and NOT used to pick cues. Same format as cases.txt.
+# Score on these is the honest number for how the coach does on prompts it has never seen.
+
+## Animation
+The frog gets ready to leap by bending its legs first. | anticipation
+When the dog stops, its ears keep flopping for a moment. | overlapping action/follow-through
+The bouncy rubber ball flattens on impact. | squash and stretch
+He swings his arm back before throwing. | anticipation
+The robot moves stiffly with no easing at all. | linear/ease in / ease out
+The cat's tail keeps waving after it sits down. | follow-through/overlapping action/secondary action
+The jump goes up in a nice curve and comes down. | arcs
+The animation should go back and forth forever without a jump. | loop/seamless loop/ping-pong loop
+The character pauses in a strong pose before the next move. | hold/moving hold/pose to pose
+The door creaks open slowly then slams shut fast. | timing/ease in/slow in and slow out
+
+## Kinetic type
+The subtitle letters pop on one by one. | stagger/typewriter/character offset
+The heading wipes in from left to right. | wipe/mask reveal/text reveal/linear wipe
+The price ticks up quickly to $99. | number ticker
+The text shakes like it's scared. | shake/jitter/wiggle
+Each line of the poem slides in after the last. | stagger
+The big word punches in and shakes the screen. | screen shake/punch in/impact
+The letters look like they're being typed on an old typewriter. | typewriter
+
+## UI motion
+The dropdown opens smoothly when you click it. | dropdown/expand/accordion/ease out
+A little loading bar fills up across the top. | progress bar/loading bar
+The card flips over to show the back. | card flip/flip
+The new message slides in at the bottom of the chat. | slide in/enter animation/stagger
+The icon morphs from a hamburger into an X. | icon morph/morph/shape morph
+The tooltip fades in when you hover. | tooltip/hover state/fade
+The like button gets bigger for a second when tapped. | scale on tap/micro-interaction/pulse/press state
+Elements gently float up as you scroll the page. | scroll reveal/scroll-triggered animation/parallax
+The cards fan out when you open the deck. | stagger/fan out/spread
+The modal zooms in from the button you clicked. | container transform/shared element transition/scale up
+
+## Editing
+Cut between the runner and the finish line to build tension. | cross-cutting/intercutting/parallel editing
+The scene flashes white between shots. | flash transition/white flash/dip to white
+Quick montage of the city waking up. | montage
+We go from her eye to the moon, same shape. | match cut/graphic match
+Show the same event from three cameras one after another. | multicam/coverage/overlapping action
+The cut jumps a little in time while he's talking to the camera. | jump cut
+Slowly blend between the old photo and the new one. | cross dissolve/dissolve/morph
+The edit speeds up as the song gets faster. | pacing/rhythm/beat sync
+
+## Camera
+The camera circles the car slowly. | orbit shot/arc shot
+The camera starts close on the ring and pulls back to show the wedding. | pull out/reveal/dolly out
+We see the street from the window of a moving car. | POV shot/car mount/tracking shot
+The camera flies up and away from the house. | crane shot/drone shot/pull out/aerial shot
+The camera looks straight up at the trees. | worm's eye view/low angle
+Get really close on the hands typing. | close-up/extreme close-up/insert shot
+The camera walks backward in front of her as she walks. | leading shot/tracking shot/reverse tracking
+The camera is locked and doesn't move at all. | locked-off shot/static shot/tripod
+A slow zoom in on the painting. | slow zoom/push in/zoom in
+The view swings quickly from one person to the other. | whip pan
+The horizon is crooked to make it feel off. | dutch angle
+
+## Lenses
+Only the front flower is sharp and the rest is a soft blur. | shallow depth of field/bokeh
+The street lights in the back become blurry dots. | bokeh
+Shift the focus from the background to the face. | rack focus
+The whole picture is warped and round at the edges. | fisheye
+Blue horizontal streaks when the car headlights hit the camera. | anamorphic flare/lens flare/anamorphic
+Make everything look miniature. | tilt-shift
+
+## Composition
+Lots of sky and a tiny person at the bottom. | negative space/extreme wide shot
+Put the subject off center to one side. | rule of thirds
+The fence leads your eye into the picture. | leading lines
+Both sides of the hallway mirror each other. | symmetry
+Shoot her through the branches in the front. | foreground framing/frame within a frame/layering/foreground interest
+
+## Lighting
+Only the top of his head and shoulders glow from the light behind. | rim light/backlight
+Shadowy, mostly dark scene with one bright spot. | low key lighting/chiaroscuro/spotlight
+The sun is low and everything is golden. | golden hour
+Beams of light come through the trees in the fog. | god rays/volumetric light
+Blue and pink neon glow on her face. | neon lighting/neon
+Bright white clean studio look. | high key lighting
+The fire lights her face with a flickering orange glow. | firelight/flicker/motivated lighting
+
+## Color and grade
+Give it that faded 70s photo look. | faded look/vintage/retro grade/film emulation
+Make the colors less bright and more grey. | desaturated
+Only the yellow umbrella keeps its color. | color isolation/selective color/color pop
+Push it to a cool blue moody look. | cool grade/teal and orange/color temperature
+Give it that scratchy old movie feel. | film grain/film damage/film emulation
+Make it all one color, different shades of green. | monochromatic
+The darkest parts are pure black with no detail. | crushed blacks
+
+## Illustration
+Draw it like a newspaper comic with dots. | halftone/comic style
+Super simple shapes and solid colors, no gradients. | flat design/flat illustration
+Make it look like it's made of blocks of pixels. | pixel art
+Like it was drawn with crayons by a kid. | crayon/hand-drawn/childlike
+Soft painted look with colors bleeding together. | watercolor/wet on wet
+Thick black lines and bold colors like a cartoon. | line art/cartoon/bold outlines
+
+## Game animation
+The whole camera jolts when the boss stomps. | screen shake/camera shake
+The game pauses for a tiny moment on a critical hit. | hit-stop
+The player flashes red when they take damage. | damage flash/hit flash
+Gold coins fly toward the score counter. | collect effect/magnet/attraction
+The jump feels better if you can press jump slightly before landing. | jump buffer/input buffer
+The health bar drains slowly after you get hit. | health bar/damage trail/delayed health bar
+A glowing ring expands when the power-up is picked up. | shockwave/ring burst/pickup
+Little stars spin around his head when he's stunned. | stun effect/dizzy stars
+
+## VFX
+Snow falls gently over the town. | snow/particles/weather effects
+Lightning strikes the tower. | lightning
+The portal swirls with purple energy. | portal/vortex/swirl
+The ground cracks open. | destruction/ground crack/fracture
+Erase the logo from his shirt. | object removal/paint out/clean plate
+The building explodes into dust. | explosion/destruction/debris
+Water splashes everywhere when he jumps in. | water simulation/splash/fluid simulation
+Replace the sky with a sunset. | sky replacement
+
+## Sound
+A swoosh as the camera whips around. | whoosh/swish
+A big impact sound when the title lands. | impact/hit/boom
+Soft background music that gets louder for the ending. | swell/crescendo/fade in
+The voices sound like they're coming through a phone. | telephone effect/band-pass filter/EQ
+The crowd noise drops away and it goes silent. | silence/dropout/sound drop
+Add a deep bass hit when the logo appears. | sub drop/boom/bass hit/impact
+Spooky low hum in the background. | drone/ambience/room tone
+Add the sound of birds and wind outside. | ambience/nature sounds
+
+## Music and rhythm
+Match the edits to the drum hits. | beat sync/cutting on the beat
+The beat drops when the product appears. | drop/bass drop
+The music slowly speeds up. | tempo/accelerando
+
+## Mixed and context
+For my game trailer, every punch should hit really hard. | make a hit feel hard/hit-stop/impact frame/anticipation
+For the app, the cards should appear in a nice cascade. | stagger
+The music video needs fast cuts and flashes on every beat. | beat sync/flash transition/cutting on the beat
+A dreamy wedding video with soft glowing light. | diffusion/soft focus/bloom/golden hour/halation
+A tense thriller scene where the camera slowly creeps closer. | slow push/push in/dolly in
+The explainer video's icons pop in one after another with a bounce. | stagger/overshoot/pop-in
+
+## Plain sentences (should get nothing)
+The deadline moved to next Tuesday. | -
+Use the font from our brand guide. | -
+We need English and Spanish versions. | -
+The product is a reusable water bottle. | -
+Thanks, this looks great so far. | -
+She is a teacher at the local school. | -
+Please make the logo a bit larger on the end card. | -
+Our audience is mostly college students. | -
+Upload it to the shared folder. | -
+I want people to sign up after watching. | -
+The man reads a book on the train. | -
+Two friends cook dinner together. | -
+We filmed the interview last week. | -
+It needs to be under two minutes. | -
+I'll send the voiceover script tonight. | -
+
+## Negatives (wrong-medium or wrong-reading traps)
+Don't add any screen shake. | - | !screen shake
+No slow motion in this one. | - | !slow motion
+The audio should fade out slowly at the end. | fade out/audio fade | !fade to black
+I hate lens flares, keep it clean. | - | !lens flare
+
+## Notes and brainstorm (looser writing)
+idea - logo spins in and lands with a thud sound | spin/rotation/impact/thud
+shot list: wide of the house, then close on the doorbell, then her face | establishing shot/wide shot ; close-up/insert shot
+fix: the cut at 0:32 feels jumpy | jump cut
+what if the photos slowly zoom like a documentary? | Ken Burns effect/slow zoom/slow push
+vibe = 90s home video, grainy, a bit shaky | VHS effect/film grain/handheld
+notes from the client: they love the color, want it shorter | -
+send invoice to Mark | -
+reminder: back up the drive tonight | -
+dentist thursday 4pm | -

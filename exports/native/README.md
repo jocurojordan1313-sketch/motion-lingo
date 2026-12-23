@@ -10,10 +10,25 @@ Made for Bin Wizard (Rust + egui), usable by any app. Regenerate with `npm run e
 | `recipes.json` | Effect recipes: goal, cues, phases with steps (term id + note), and the 5 intensity words |
 | `guides.json` | Guided picks for vague words like "bold": options, strength, areas |
 | `rules.json` | The matching rules as data: every pattern per term (cues, goals, alt, pairs, ctx, not, medium), media words, category media, levels, scores, tie order, rewrite templates, project brief words (project_lex), and the scoring steps in plain words |
-| `examples.json` | 25 prompts with the exact suggestions this engine gives (spans, kinds, scores, term options, rewrite) and what Spice it up offers for each. Use as a conformance test |
+| `examples.json` | 25 prompts with the exact suggestions this engine gives (spans, kinds, scores, term options, rewrite, subject, detail, compact form). Use as a conformance test |
 | `spice.json` | "Spice it up": 28 pairs of effects, the actions they suit, the wording to insert, how the shop is ranked, and how many extras count as a recipe |
 | `saved-words.json` | Saved words (Pro): the shape to store, the matching steps, and worked examples |
 | `patterns.txt` | Every pattern once, one per line, for a regex compile check |
+
+## Matching by meaning, negation and explain
+`rules.json` -> `meaning` holds the stop words, synonyms, IDF weights and each term's word bag, so a port can find
+terms from how they are described ("the edges of the frame get darker" -> Vignette) exactly like this engine. These
+matches only fill gaps; a cue match always wins. Clauses that say not to ("no lens flares") are scored down or
+dropped (see `scoring`). `rules.json` -> `glossary` describes the optional "explain each term" lines added under a
+copied prompt, for small or local models. Test prompts and scores: `research/eval/`.
+
+## Compact form (Pro)
+A second way to copy a prompt, for handing it to another AI agent: each effect is attached to what it applies to,
+`title(anticipation > ease-in: up + mask-reveal)`. `:` adds a detail, `+` means at the same time, `>` means then,
+`@strong` is a recipe's intensity. The copy starts with a one-line key so an agent that has never seen the format can
+read it, then the writer's prompt, then one line per subject. The subject is a guess (rules in `rules.json` ->
+`compact`), so the writer can change it, and a detail can be typed or come from a term's follow-up answers.
+Pro only, with 1 free copy per week on the free plan. Not in the public Claude connector.
 
 ## Regex in Rust
 All 3,464 patterns compile with the `regex` crate (no lookaround, no backreferences; the export refuses any that

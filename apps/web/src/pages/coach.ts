@@ -1,6 +1,7 @@
-import { INTENSITY, LEVELS, addDetails, apply, padOptions, buildContext, buildGuide, detailText, find, guideAreas, leadWording, namedTerms, parseHandoff, projectPicks, questionsForHit, recipeClause, weave, weaveRecipe, type Answers, type Hit, type Level, type NamedTerm, type Project, type ProjectContext, type ProjectPick, type RecipeChoice } from '@motion-lingo/coach';
+import { INTENSITY, LEVELS, addDetails, apply, compact, withGlossary, guessDetail, guessSubject, padOptions, buildContext, buildGuide, detailText, find, guideAreas, leadWording, namedTerms, parseHandoff, projectPicks, questionsForHit, recipeClause, weave, weaveRecipe, type Answers, type Hit, type Level, type NamedTerm, type Project, type ProjectContext, type ProjectPick, type RecipeChoice } from '@motion-lingo/coach';
 import { followUpsHTML, wireFollowUps } from '@motion-lingo/coach-ui/followups';
 import type { Recipe, Term } from '@motion-lingo/catalog';
+import { access } from '../access.ts';
 import { sprint, startSprint, toast } from '@motion-lingo/brand';
 import { mountSpice } from '../spice.ts';
 import { mountSaved } from '../saved.ts';
@@ -67,9 +68,18 @@ export function renderCoach(main: HTMLElement): () => void {
         <div class="row">
           <button class="btn btn--primary" id="applyAll" type="button">Apply all picks</button>
           <button class="btn" id="copyPrompt" type="button">Copy prompt</button>
+          <button class="btn" id="copyCompact" type="button">Copy compact <span class="pro">Pro</span></button>
           <button class="btn btn--ghost" id="sample" type="button">Load sample</button>
         </div>
+        <label class="explain small"><input type="checkbox" id="explain"> Explain each term in the copy (helps small or local AI models that may not know them)</label>
         <div class="row"><b>How picky</b><div class="seg" role="group" aria-label="How picky the coach is" id="lvl">${(Object.keys(LEVELS) as Level[]).map(l => `<button class="chip" type="button" data-l="${l}">${LEVELS[l].label}</button>`).join('')}</div><span class="muted small" id="lvlNote"></span></div>
+        <details class="handoff compact" id="compact">
+          <summary>Compact for another AI agent <span class="pro">Pro</span></summary>
+          <p class="muted small">Every effect is attached to the thing it applies to, so an agent can't miss it. Use this instead of Apply all picks. Check each subject, because it is a guess, and add a detail where it helps.</p>
+          <div class="crows" id="crows"></div>
+          <pre class="cout" id="cout"></pre>
+          <p class="muted small" id="cnote"></p>
+        </details>
       </div>
       <div class="coach__side panel">
         <div class="row" style="justify-content:space-between;margin-bottom:var(--space-3)"><h2 id="sgTitle">Suggestions</h2></div>
@@ -96,6 +106,8 @@ export function renderCoach(main: HTMLElement): () => void {
   const rstate = new Map<string, RecipeChoice & { skip: string[]; extra: string[]; intensity: number }>();
   const rget = (m: Hit) => { const k = hkey(m); if (!rstate.has(k)) rstate.set(k, { skip: [], extra: [], intensity: 3 }); return rstate.get(k)!; };
   const picked = (m: Hit) => m.terms[Math.min(choice.get(hkey(m)) || 0, m.terms.length - 1)]!;
+  /** The writer's own subject and detail for a phrase in the Compact form. */
+  const cstate = new Map<string, { subject?: string; detail?: string }>();
   /** Follow-up answers per phrase and term, and terms whose questions are dealt with (answered, or passed over). */
   const answers = new Map<string, Answers>();
   const aget = (key: string) => { if (!answers.has(key)) answers.set(key, {}); return answers.get(key)!; };
@@ -273,6 +285,34 @@ export function renderCoach(main: HTMLElement): () => void {
     const card = tmp.firstElementChild as HTMLElement;
     if (wasOpen) card.querySelector('.sug__more')?.setAttribute('open', '');
     old.replaceWith(card);
+    if ($<HTMLDetailsElement>('compact').open) drawCompactOut();
+  }
+
+  /** The picks as the Compact form uses them: each phrase's chosen term or recipe, its subject and its detail. */
+  function compactPicks() {
+    return matches.filter(m => m.kind !== 'guide').map(m => {
+      const c = cstate.get(hkey(m)) || {}, term = m.kind === 'recipe' ? undefined : picked(m);
+      return { hit: m, term, recipe: m.kind === 'recipe' ? rget(m) : undefined, subject: c.subject?.trim() || guessSubject(ta.value, m), detail: c.detail ?? (term ? details(m, term) || guessDetail(m, ta.value, term) || '' : '') };
+    });
+  }
+  function compactText() { return compact(ta.value, compactPicks(), terms, { explain: $<HTMLInputElement>('explain').checked }); }
+  /** Terms the writer added to the prompt this session, still named in it, for the explain option. */
+  const used: Term[] = [];
+  const stillUsed = () => used.filter((t, i) => used.indexOf(t) === i && ta.value.toLowerCase().includes(t.name.replace(/\s*\(.*?\)\s*$/, '').toLowerCase()));
+  function drawCompact() {
+    const ps = compactPicks();
+    $('crows').innerHTML = ps.length ? ps.map((p, i) => `<div class="crow"><input aria-label="What “${esc(short(p.hit.phrase))}” applies to" data-csub="${i}" value="${esc(p.subject)}"><span class="crow__t">( ${esc(p.term ? p.term.name : p.hit.recipe!.goal)}${p.term ? '' : ' recipe'}</span>${p.term ? `<input class="crow__d" aria-label="Detail for ${esc(p.term.name)}" placeholder="detail, optional" data-cdet="${i}" value="${esc(p.detail || '')}">` : ''}<span class="crow__t">)</span><span class="muted small">from “${esc(short(p.hit.phrase))}”</span></div>`).join('')
+      : '<p class="muted small">Write a prompt above to see its compact form.</p>';
+    drawCompactOut();
+  }
+  function drawCompactOut() {
+    $('cout').textContent = matches.some(m => m.kind !== 'guide') ? compactText() : '';
+    $('cnote').textContent = access.isPro() ? '' : access.canCompact() ? 'Free plan: 1 compact copy a week. This week’s is still free.' : 'Free plan: this week’s compact copy is used. Pro has unlimited copies.';
+  }
+  function copyCompact() {
+    if (!matches.some(m => m.kind !== 'guide')) return toast('Nothing to make compact yet');
+    if (!access.canCompact()) { $<HTMLDetailsElement>('compact').open = true; drawCompactOut(); return toast('This week’s free compact copy is used. Pro has unlimited copies.'); }
+    copy(compactText(), 'Compact prompt'); access.useCompact(); drawCompactOut();
   }
 
   const saved = mountSaved($('saved'), { ta, changed: ids => { settle(ids); active = -1; analyse(); } });
@@ -292,7 +332,7 @@ export function renderCoach(main: HTMLElement): () => void {
     for (const id of asked) { const t = byId.get(id); if (!t || ![t.name.replace(/\s*\(.*\)$/, ''), ...t.aliases].some(x => low.includes(x.toLowerCase()))) asked.delete(id); }
     spots = namedTerms(ta.value, terms, questions, { ctx: pctx, skip: asked, taken: matches }).slice(0, NAMED);
     if (active >= matches.length) active = -1;
-    drawBackdrop(); drawSugs(); save('prompt', ta.value);
+    drawBackdrop(); drawSugs(); if ($<HTMLDetailsElement>('compact').open) drawCompact(); save('prompt', ta.value);
   }
   function setActive(i: number, scroll: boolean) {
     if (i === active) return;
@@ -306,8 +346,10 @@ export function renderCoach(main: HTMLElement): () => void {
     setActive(matches.findIndex(m => p >= m.start && p <= m.end), true);
   }
   const recipeIds = (m: Hit) => [...m.recipe!.phases.flatMap(p => p.items.flatMap(([id]) => (id ? [id] : []))), ...rget(m).extra];
+  const recipeTerms = (m: Hit) => { const st = rget(m); return recipeIds(m).flatMap(id => { const t = !st.skip.includes(id) ? byId.get(id) : undefined; return t ? [t] : []; }); };
   function addRecipe(i: number) {
     const m = matches[i]!;
+    used.push(...recipeTerms(m));
     ta.value = weaveRecipe(ta.value, m, terms, rget(m)); settle(recipeIds(m));
     active = -1; analyse(); toast('Recipe added to “' + short(m.phrase) + '”');
   }
@@ -325,7 +367,7 @@ export function renderCoach(main: HTMLElement): () => void {
     while (s1 > s0 && /\s/.test(v[s1 - 1]!)) s1--;
     const phrase = v.slice(s0, s1);
     const hit = { kind: 'goal', phrase, start: s0, end: s1, terms: [t], why: [] } as unknown as Hit;
-    ta.value = apply(v, [{ hit, term: t }]);
+    used.push(t); ta.value = apply(v, [{ hit, term: t }]);
     cancelPending(); lastSel = [0, 0]; active = -1; analyse(); toast(t.name + ' added to “' + short(phrase) + '”');
   }
   function cancelPending() { pending = null; $('pending').hidden = true; }
@@ -374,7 +416,7 @@ export function renderCoach(main: HTMLElement): () => void {
       ta.value = ta.value.slice(0, m.start) + m.phrase + ' (' + r.text + ')' + ta.value.slice(m.end);
       settle(r.terms.map(t => t.id)); gstate.delete(gkey(m)); active = -1; analyse(); toast('Prompt updated'); return;
     }
-    if (d.pick != null) { choice.set(hkey(matches[+d.pick]!), +d.j!); active = +d.pick; drawCard(+d.pick); return; }
+    if (d.pick != null) { choice.set(hkey(matches[+d.pick]!), +d.j!); active = +d.pick; drawCard(+d.pick); if ($<HTMLDetailsElement>('compact').open) drawCompact(); return; }
     if (d.nadd != null || d.nskip != null) {
       const s = spots[+(d.nadd ?? d.nskip)!]!;
       if (d.nadd != null) { ta.value = addDetails(ta.value, s, detailText(s.asks, aget('named:' + s.term.id))); toast('Detail added to ' + s.term.name.toLowerCase()); }
@@ -389,7 +431,7 @@ export function renderCoach(main: HTMLElement): () => void {
     if (d.act === 'saveword') { const m = matches[+d.i!]!; saved.ask(m.kind === 'recipe' ? { terms: [], recipe: { id: m.recipe!.id, ...rget(m) } } : { terms: [picked(m).id] }, m.phrase); return; }
     if (d.act !== 'swap' && d.act !== 'snip') return;
     const hit = matches[+d.i!]!, term = hit.terms[+d.j!]!;
-    if (d.act === 'swap') { ta.value = apply(ta.value, [{ hit, term, details: details(hit, term) }]); settle([term.id]); answers.delete(akey(hit, term)); active = -1; analyse(); toast(term.name + ' added to “' + short(hit.phrase) + '”'); }
+    if (d.act === 'swap') { used.push(term); ta.value = apply(ta.value, [{ hit, term, details: details(hit, term) }]); settle([term.id]); answers.delete(akey(hit, term)); active = -1; analyse(); toast(term.name + ' added to “' + short(hit.phrase) + '”'); }
     else copy(term.snippet, 'Example');
   });
   const unwire = wireFollowUps($('sugs'), key => {
@@ -422,6 +464,7 @@ export function renderCoach(main: HTMLElement): () => void {
     const card = el.closest<HTMLElement>('.card')!, word = INTENSITY[st.intensity - 1]!;
     card.querySelector('.rint label span')!.textContent = word; el.setAttribute('aria-valuetext', word);
     card.querySelector('.gres q')!.textContent = m.phrase + ' (' + recipeClause(m.recipe!, terms, st) + ')';
+    if ($<HTMLDetailsElement>('compact').open) drawCompactOut();
   });
   $('sugs').addEventListener('pointerover', e => { const s = (e.target as HTMLElement).closest<HTMLElement>('.sugs > .card[data-i]'); if (s) setActive(+s.dataset.i!, false); });
   $('applyAll').addEventListener('click', () => {
@@ -430,12 +473,23 @@ export function renderCoach(main: HTMLElement): () => void {
     // Work out every detail first: it is read from the prompt as the writer left it.
     const todo = [...matches].sort((a, b) => b.start - a.start).map(h => ({ h, d: h.terms.length ? details(h, picked(h)) : '' }));
     for (const { h, d } of todo) {
-      if (h.kind === 'recipe') { ta.value = weaveRecipe(ta.value, h, terms, rget(h)); settle(recipeIds(h)); }
-      else if (h.kind !== 'guide') { ta.value = apply(ta.value, [{ hit: h, term: picked(h), details: d }]); if (d) settle([picked(h).id]); }
+      if (h.kind === 'recipe') { used.push(...recipeTerms(h)); ta.value = weaveRecipe(ta.value, h, terms, rget(h)); settle(recipeIds(h)); }
+      else if (h.kind !== 'guide') { used.push(picked(h)); ta.value = apply(ta.value, [{ hit: h, term: picked(h), details: d }]); if (d) settle([picked(h).id]); }
     }
     active = -1; analyse(); toast(`${n} suggestion${n > 1 ? 's' : ''} applied`);
   });
-  $('copyPrompt').addEventListener('click', () => copy(ta.value, 'Prompt'));
+  $('copyPrompt').addEventListener('click', () => copy($<HTMLInputElement>('explain').checked ? withGlossary(ta.value, stillUsed()) : ta.value, 'Prompt'));
+  $<HTMLInputElement>('explain').checked = load<boolean>('explain', false);
+  $('explain').addEventListener('change', () => { save('explain', $<HTMLInputElement>('explain').checked); if ($<HTMLDetailsElement>('compact').open) drawCompactOut(); });
+  $('copyCompact').addEventListener('click', copyCompact);
+  $('compact').addEventListener('toggle', () => { if ($<HTMLDetailsElement>('compact').open) drawCompact(); });
+  $('crows').addEventListener('input', e => {
+    const el = e.target as HTMLInputElement, i = el.dataset.csub ?? el.dataset.cdet;
+    if (i == null) return;
+    const m = matches.filter(x => x.kind !== 'guide')[+i]!, k = hkey(m), c = { ...(cstate.get(k) || {}) };
+    if (el.dataset.csub != null) c.subject = el.value; else c.detail = el.value;
+    cstate.set(k, c); drawCompactOut();
+  });
   $('sample').addEventListener('click', () => { ta.value = SAMPLE; active = -1; analyse(); saved.fresh(); });
   $('lvl').addEventListener('click', e => { const b = (e.target as HTMLElement).closest<HTMLElement>('button'); if (!b) return; level = b.dataset.l as Level; save('level', level); drawLevel(); active = -1; analyse(); });
 

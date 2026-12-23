@@ -3,7 +3,7 @@
 // against this one. Run: npm run export:native  ->  exports/native/
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { areas, guides, questions, recipes, spiceLimit, spiceMoods, spiceNegations, spiceStops, spices, strength, terms, triggers } from '../packages/catalog/src/index.ts';
-import { LEVELS, applySaved, find, findSaved, leadWording, padOptions, spiced, spiceShop, weave, recipeClause, type Hit, type SavedWord } from '../packages/coach/src/index.ts';
+import { COMPACT_KEY, GLOSSARY_HEAD, LEVELS, compact, meaningExport, guessDetail, guessSubject, applySaved, find, findSaved, leadWording, padOptions, spiced, spiceShop, weave, recipeClause, type Hit, type SavedWord } from '../packages/coach/src/index.ts';
 import { LEX } from '../packages/coach/src/context.ts';
 
 const OUT = 'exports/native';
@@ -92,6 +92,8 @@ write('rules.json', {
     'Medium bonus: the prompt\'s media are the keys of "media" whose words occur in the prompt (or, if none, the project\'s medium). The term\'s media are its own "medium" or else category_medium[category] (null = any). Shared medium: +1. No shared medium while both are known: -1. Otherwise 0.',
     'Project: +1 if the term is among the project picks (lex below), -5 if the project says to avoid it.',
     '"not" words in the same sentence as the match (split on . ! ? and newline): -3.',
+    'Negation: if the clause before a match (back to the last . ! ? ; , or newline; after a "but", only the part after it) has no/not/don\'t/do not/never/without/avoid/hate/stop/skip/less/nothing: terms -4, and recipe and guide matches are dropped.',
+    'By meaning (see "meaning"): for each sentence, every term sharing at least 2 stems with it (2 of them from its core words) and scoring at least 7 becomes a kind "pair" span from the first to the last shared word, top 3 per sentence. Score = 2 + ctx + medium + project + not + negation as above, +1 if the meaning score is 12 or more, +2 if 14 or more. These spans never replace or block a cue span: they are only kept where nothing else overlaps.',
     'Pairs: for each [sideA, sideB] of a term, every A match and B match in the same sentence, not overlapping, at most 60 characters apart end to end, make a span covering both, kind "pair". The same skip applies: not when the span already contains the term\'s own name or synonym.',
     'Recipes: each recipe cue match is a span of kind "recipe" with score 4. Guides: each cue match is kind "guide", score 3.',
     'Group candidates by (start, end, kind). Keep candidates with score >= levels[level].min, best first; keep 1 for recipe and guide spans, else up to the max asked for (levels[level].max by default).',
@@ -104,6 +106,16 @@ write('rules.json', {
     goal_or_pair: 'PHRASE (adds_after_goal, or the term name in lowercase)',
     recipe: 'PHRASE (INTENSITY intensity; phase: step names, ...; also extra steps)',
     guide: 'PHRASE (built from the chosen option, strength and area; see guides.json)'
+  },
+  compact: {
+    plan: 'Pro feature; free plan gets 1 compact copy per week. Offered beside the normal rewrite, for handing a prompt to another AI agent (chat and coding agents). Image and video generators should get the normal rewrite.',
+    key: COMPACT_KEY,
+    output: 'Line 1: key. Line 2: the writer\'s prompt unchanged. Then one line per subject, in prompt order: SUBJECT(STEP STEP ...)[@INTENSITY].',
+    step: 'term-slug or term-slug: detail. A recipe adds its phases: each phase is its kept step slugs joined with " + ", phases joined with " > ", extra steps as a last phase. @INTENSITY (subtle|light|clear|strong|extreme) is the recipe slider value.',
+    join: 'Two picks on one subject are joined with " > " when the text between their phrases has then/after/next/before/followed by/until/finally or a . or ;, else " + ".',
+    slug: 'Term name, drop "(...)", drop apostrophes, lowercase, " / " -> "-", any run of other characters -> "-", trim "-". Subjects: spaces -> "-".',
+    subject: 'A guess the writer can edit. Nouns are the word after the/a/an/my/our/your/this/that/these/those/his/her/their/its, skipping small adjectives and -ing words. Order: last noun in the phrase\'s own clause up to the phrase start (clauses split on , and but then while when so, and which/who start a clause) > first noun after the phrase in the same clause > last noun before it in the sentence > first noun after it in the sentence > "camera" if the sentence says camera > "shot". Pronouns it/them/they/he/she/him point to the first noun of the sentence holding the last earlier noun; which/who point to the noun just before. See packages/coach/src/compact.ts.',
+    detail: 'Optional. The writer\'s follow-up answer if any; else "from the left/right/top/bottom/side/center" right after the phrase; else a direction word in the phrase (up, down, left, right, in, out, away, ...) ignoring phrasal verbs such as slows down or shows up, and dropped when the term name already has it.'
   },
   category_medium: triggers.catMedium,
   media: Object.fromEntries(Object.entries(triggers.media).map(([k, v]) => [k, pats('media:' + k, v as string[])])),
@@ -119,6 +131,11 @@ write('rules.json', {
       medium: tr.medium || null
     }];
   })),
+  meaning: {
+    how: 'Tokens: words of 3+ letters split on hyphens, lowercased, minus stop_words; stem: synonyms first, then strip one suffix (ies->y if len>4; ing if len>5; ed, er, ly if len>4; est if len>5; es after sh/ch/ss/x/z; s unless ss), then a doubled last consonant, then a final e, then synonyms again; drop stems under 3 letters or in stop_words. Term score = sum over shared stems of idf[stem] * words[stem] (1.5 for name and other-name words, else 1). Exact code: packages/coach/src/meaning.ts.',
+    min_words: 2, min_core_words: 2, min_score: 7, per_sentence: 3, ...meaningExport(terms)
+  },
+  glossary: { head: GLOSSARY_HEAD, line: '- TERM NAME (without trailing "(...)"): description', note: 'Optional, off by default: added under the copied prompt (written or Compact) for small or local models that may not know a term. Lists each term the writer added, once, in order.' },
   project_lex: LEX.map(e => ({ kind: e.kind, label: e.label, words: pat('lex:' + e.label, e.words), terms: e.terms }))
 });
 
@@ -153,7 +170,7 @@ const EXAMPLES = [
 write('examples.json', {
   version: VERSION,
   level: 'balanced', options: 4,
-  note: 'Generated by this engine (packages/coach). start and end are UTF-16 offsets (the same as bytes for these ASCII prompts). A port matches when it finds the same spans, kinds and first term, and the same option set.',
+  note: 'Generated by this engine (packages/coach). compact is the Pro compact form (without its key line), using the first term per phrase and recipes at intensity 3. start and end are UTF-16 offsets (the same as bytes for these ASCII prompts). A port matches when it finds the same spans, kinds and first term, and the same option set.',
   examples: EXAMPLES.map(prompt => {
     const hits = padOptions(find(prompt, terms, { triggers, recipes, guides, level: 'balanced', max: 4 }), terms, 4, [], triggers, prompt);
     const shopFor = (h: Hit) => {
@@ -168,8 +185,11 @@ write('examples.json', {
         terms: h.terms.map(t => t.id), recipe: h.recipe?.id || null, guide: h.guide?.id || null,
         rewrite: h.kind === 'recipe' ? h.phrase + ' (' + recipeClause(h.recipe!, terms, { intensity: 3 }) + ')'
           : h.kind === 'guide' ? null : weave(h.phrase, h, h.terms[0]!),
-        spice: h.terms.length ? shopFor(h) : null
-      }))
+        subject: h.kind === 'guide' ? null : guessSubject(prompt, h),
+        detail: h.kind === 'guide' || h.kind === 'recipe' ? null : guessDetail(h, prompt, h.terms[0]) || null,
+        spice: h.terms.length ? shopFor(h) : null,
+      })),
+      compact: compact(prompt, hits.filter(h => h.kind !== 'guide').map(h => ({ hit: h, term: h.kind === 'recipe' ? undefined : h.terms[0], recipe: h.kind === 'recipe' ? { intensity: 3 } : undefined })), terms, { key: false })
     };
   })
 });
