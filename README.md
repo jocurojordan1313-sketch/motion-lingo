@@ -6,6 +6,7 @@ A searchable library of motion, film, animation and design terms, plus a prompt 
 
 | Folder | What it is |
 | --- | --- |
+| `packages/coach-ui` | Drop-in coach for any app's prompt box (Bin Wizard, extension): highlights + suggestion cards, themed by the host's CSS variables. |
 | `packages/brand` | Design tokens shared with Bin Wizard. **Edit `src/tokens.json`**, then `npm run tokens`. Also `ui.css` (buttons, cards, page flips, video slots) and small UI helpers. |
 | `packages/catalog` | Every term. Core terms in `src/terms.ts`, the rest in `src/library/<category>.ts` (one compact entry per term: synonyms, cues, context, related terms). |
 | `packages/coach` | The matcher: finds vague phrases, scores them with context, project briefs and the "how picky" level. No UI, no network. |

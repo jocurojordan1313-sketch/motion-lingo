@@ -1,0 +1,68 @@
+/* Chamotion Lingo coach UI. Every color and font is a variable, so the host app's tokens decide the look.
+   Set these on .cl-panel (or any ancestor) to theme it. Each falls back to the Bin Suite tokens, then to the Swing values.
+   --cl-accent       highlight fill, chosen chip, primary button        (Bin Wizard: its violet)
+   --cl-on-accent    text on the accent
+   --cl-ink          text                                               (shared navy)
+   --cl-soft         secondary text
+   --cl-surface      card background                                    (shared cream)
+   --cl-surface-alt  preview box and media background
+   --cl-line         borders
+   --cl-radius       card corners
+   --cl-font-display titles                                             (Shrikhand)
+   --cl-font-body    everything else                                    (Figtree) */
+.cl-panel {
+  --_accent: var(--cl-accent, var(--color-brand, #FFDD00));
+  --_on-accent: var(--cl-on-accent, var(--color-on-brand, #14215C));
+  --_ink: var(--cl-ink, var(--color-ink, #14215C));
+  --_soft: var(--cl-soft, var(--color-ink-soft, #4a5383));
+  --_surface: var(--cl-surface, var(--color-surface, #FFF4D6));
+  --_alt: var(--cl-surface-alt, var(--color-surface-alt, #fde9b4));
+  --_line: var(--cl-line, var(--color-line, #e3d3a6));
+  --_radius: var(--cl-radius, var(--radius-md, 16px));
+  --_display: var(--cl-font-display, var(--font-display, 'Shrikhand', Georgia, serif));
+  --_body: var(--cl-font-body, var(--font-body, 'Figtree', system-ui, sans-serif));
+  display: grid; gap: 12px; font-family: var(--_body); color: var(--_ink); font-size: 15px; line-height: 1.45;
+}
+.cl-card { display: grid; gap: 10px; padding: 14px; border: 1.5px solid var(--_line); border-radius: var(--_radius); background: var(--_surface); }
+.cl-card--goal, .cl-card--pair { border-style: dashed; }
+.cl-card q { font-style: italic; color: var(--_soft); }
+.cl-lead { font-size: 13px; }
+.cl-alts { display: flex; flex-wrap: wrap; gap: 6px; }
+.cl-chip { font: inherit; font-size: 13px; font-weight: 600; min-height: 34px; padding: 4px 12px; border-radius: 999px; border: 1.5px solid var(--_line); background: transparent; color: var(--_ink); cursor: pointer; }
+.cl-chip[aria-pressed=true] { background: var(--_accent); border-color: var(--_accent); color: var(--_on-accent); }
+.cl-media { aspect-ratio: 16 / 9; border-radius: calc(var(--_radius) - 4px); background: var(--_ink); color: var(--_surface); display: grid; place-items: center; font-family: var(--_display); font-size: 20px; text-align: center; padding: 12px; overflow: hidden; }
+.cl-media > video, .cl-media > img { width: 100%; height: 100%; object-fit: cover; }
+.cl-title { font-family: var(--_display); font-size: 28px; line-height: 1.05; color: var(--_ink); text-decoration: none; }
+a.cl-title:hover { text-decoration: underline; }
+.cl-more { border-top: 1px solid var(--_line); border-bottom: 1px solid var(--_line); }
+.cl-more > summary { cursor: pointer; min-height: 40px; display: flex; align-items: center; justify-content: space-between; font-weight: 600; list-style: none; }
+.cl-more > summary::-webkit-details-marker { display: none; }
+.cl-more > summary::after { content: '+'; font-size: 18px; transition: transform .2s; }
+.cl-more[open] > summary::after { transform: rotate(45deg); }
+.cl-more > :not(summary) { margin: 0 0 10px; }
+.cl-small { font-size: 13px; color: var(--_soft); }
+.cl-small b { color: var(--_ink); }
+.cl-res { display: grid; gap: 10px; padding: 12px; border-radius: calc(var(--_radius) - 4px); background: var(--_alt); }
+.cl-btn { font: inherit; font-weight: 600; justify-self: start; min-height: 38px; padding: 6px 16px; border-radius: 999px; border: 0; background: var(--_ink); color: var(--_surface); cursor: pointer; }
+.cl-btn--ghost { background: transparent; color: var(--_ink); border: 1.5px solid var(--_line); }
+.cl-phase__name { font-family: var(--_display); font-size: 16px; margin: 4px 0; }
+.cl-step { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; font-size: 13px; padding: 4px 0; }
+.cl-step.is-off > div { opacity: .45; text-decoration: line-through; }
+.cl-x { font: inherit; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--_line); background: var(--_surface); color: var(--_ink); cursor: pointer; font-size: 16px; line-height: 1; }
+.cl-add { display: flex; gap: 6px; margin-top: 4px; }
+.cl-input { flex: 1; min-width: 0; font: inherit; min-height: 38px; padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--_line); background: var(--_surface); color: var(--_ink); }
+.cl-int { display: grid; gap: 4px; }
+.cl-int > span { display: flex; justify-content: space-between; }
+.cl-int i { font-style: normal; font-weight: 600; text-transform: capitalize; }
+.cl-int input { width: 100%; accent-color: var(--_accent); }
+.cl-btn:focus-visible, .cl-chip:focus-visible, .cl-x:focus-visible, .cl-input:focus-visible { outline: 2px solid var(--_accent); outline-offset: 2px; }
+.cl-empty { padding: 16px; text-align: center; color: var(--_soft); border: 1.5px dashed var(--_line); border-radius: var(--_radius); }
+
+/* highlights behind the host's own textarea */
+.cl-wrap { position: relative; }
+.cl-bd { position: absolute; left: 0; top: 0; overflow: hidden; white-space: pre-wrap; overflow-wrap: break-word; color: transparent; pointer-events: none; margin: 0; }
+.cl-wrap > .cl-ta { position: relative; }
+.cl-hl { color: transparent; border-radius: 3px; background: color-mix(in srgb, var(--cl-accent, var(--color-brand, #FFDD00)) 35%, transparent); box-shadow: 0 2px 0 var(--cl-accent, var(--color-brand, #FFDD00)); }
+.cl-hl--goal, .cl-hl--pair { background: transparent; box-shadow: 0 2px 0 var(--cl-accent, var(--color-brand, #FFDD00)); }
+.cl-hl--recipe { background: color-mix(in srgb, var(--cl-recipe, #FF8038) 30%, transparent); box-shadow: 0 2px 0 var(--cl-recipe, #FF8038); }
+.cl-hl--guide { background: transparent; box-shadow: 0 2px 0 var(--cl-guide, #FF6FA8); }
