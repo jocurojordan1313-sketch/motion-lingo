@@ -4,3 +4,5 @@ export { parseBrief, buildContext, projectPicks, parseHandoff, LEX } from './con
 export type { Project, ProjectContext, ProjectPick, ParsedBrief, ParamKind, Handoff } from './context.ts';
 export { buildGuide, guideAreas } from './guide.ts';
 export type { GuidePicks, GuideResult } from './guide.ts';
+export { findSpice, applySpice, splitPicks, isMeal, outsideSpice } from './spice.ts';
+export type { SpiceHit, SpicePick, SpiceOptions, RecipeAccess } from './spice.ts';

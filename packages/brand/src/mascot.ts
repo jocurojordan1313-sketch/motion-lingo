@@ -28,6 +28,34 @@ export const mascot = () => `<svg class="mascot" viewBox="20 10 440 310" aria-hi
 <g>${leg('mascot__leg--a', 186, 224)}${leg('mascot__leg--b', 300, 216)}</g>
 </svg>`;
 
+const puffs = (x: number, y: number, turn: number, flip: number) =>
+  `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${flip} 1)">${[0, 1, 2, 3, 4].map(i =>
+    `<g class="fuming__puff" style="--n:${i}"><path d="M-6 14C-24 14 -26 -6 -11 -9C-9 -25 14 -27 19 -13C36 -15 41 8 25 14Z"/></g>`).join('')}</g>`;
+const stand = (x: number, y: number) => `<path class="mascot__leg" d="M${x} ${y}q-16 30 -6 60l24 8"/>`;
+/** The red, overheated chameleon from "Spice it up": a chili on its tongue and steam jetting out both ears.
+    Decorative; CSS in ui.css, "fuming". */
+export const fuming = () => `<svg class="fuming" viewBox="10 -40 500 360" aria-hidden="true">
+<g class="mascot__far">${stand(214, 232)}${stand(330, 222)}</g>
+<g class="fuming__body">
+${puffs(392, 62, -12, 1)}
+<path class="mascot__tail" d="M142 214C92 222 52 196 56 150C60 104 124 98 132 140C138 172 96 180 94 152"/>
+<path class="mascot__skin" d="${BODY}"/>
+<clipPath id="fuming-body"><path d="${BODY}"/></clipPath>
+<g clip-path="url(#fuming-body)"><path d="M110 262C190 214 280 252 350 186L440 178V300H110Z" fill="var(--color-orange)"/>
+<path d="M176 98C160 130 162 160 176 186M216 82C200 118 202 154 218 186M256 76C242 114 244 152 260 182" fill="none" stroke="var(--color-yellow)" stroke-width="15" stroke-linecap="round"/></g>
+<path d="M430 148C410 160 378 162 340 150C346 190 372 206 398 200C420 194 432 174 430 148Z" fill="var(--color-navy)" stroke="var(--color-navy)" stroke-width="5" stroke-linejoin="round"/>
+<path d="M426 154C406 164 376 166 347 157L351 168C378 176 406 174 424 164Z" fill="var(--color-cream)"/>
+<g class="fuming__tongue"><path d="M392 188C404 206 400 232 418 240S446 236 452 246" fill="none" stroke="var(--color-pink)" stroke-width="13" stroke-linecap="round"/>
+<path d="M440 246C456 232 476 240 482 262C486 282 480 298 462 312C464 290 440 274 440 246Z" fill="var(--color-red)" stroke="var(--color-navy)" stroke-width="5" stroke-linejoin="round"/><path d="M458 240C456 230 460 222 470 218" fill="none" stroke="var(--color-teal)" stroke-width="9" stroke-linecap="round"/></g>
+<circle cx="352" cy="106" r="36" fill="var(--color-cream)" stroke="var(--color-navy)" stroke-width="5"/>
+<g class="fuming__pupil"><circle cx="362" cy="112" r="13" fill="var(--color-navy)"/><circle cx="367" cy="107" r="4.5" fill="var(--color-cream)"/></g>
+<path d="M308 82C324 56 372 58 398 112C372 98 344 90 314 98Z" fill="var(--skin)" stroke="var(--color-navy)" stroke-width="5" stroke-linejoin="round"/>
+<ellipse cx="296" cy="112" rx="8" ry="13" transform="rotate(-14 296 112)" fill="var(--color-navy)"/>
+${puffs(290, 104, 24, -1)}
+</g>
+<g>${stand(186, 236)}${stand(300, 228)}</g>
+</svg>`;
+
 /** The whole sprint scene. Fills its positioned parent; decorative, so hidden from screen readers. */
 export const sprint = () => `<div class="sprint" aria-hidden="true">
 <div class="sprint__blur"></div>

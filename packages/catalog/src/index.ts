@@ -22,3 +22,5 @@ export { coreTerms };
 export { recipes } from './recipes.ts';
 export { guides, strength, areas } from './guides.ts';
 export { sources } from './sources.ts';
+export { spices, spiceLimit, spiceShown, spiceMoods, spiceNegations, spiceStops } from './spice.ts';
+export type { SpicePair, SpiceEffect } from './spice.ts';
