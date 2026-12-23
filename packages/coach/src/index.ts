@@ -5,7 +5,9 @@ export { byMeaning, meaningIndex, meaningExport, stem, tokens } from './meaning.
 export { negated } from './find.ts';
 export { compact, guessSubject, guessDetail, slugName, COMPACT_KEY } from './compact.ts';
 export type { CompactPick } from './compact.ts';
-export { parseBrief, buildContext, projectPicks, parseHandoff, LEX } from './context.ts';
-export type { Project, ProjectContext, ProjectPick, ParsedBrief, ParamKind, Handoff } from './context.ts';
+export { parseBrief, projectFacts, buildContext, projectPicks, parseHandoff, LEX } from './context.ts';
+export type { Project, ProjectContext, ProjectPick, ProjectFacts, ParsedBrief, ParamKind, Handoff } from './context.ts';
+export { questionsFor, questionsForHit, detailText, answerText, answerFor, namedTerms, addDetails, sentenceAround } from './followups.ts';
+export type { Ask, Answer, Answers, NamedTerm } from './followups.ts';
 export { buildGuide, guideAreas } from './guide.ts';
 export type { GuidePicks, GuideResult } from './guide.ts';

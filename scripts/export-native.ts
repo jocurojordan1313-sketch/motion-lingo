@@ -2,7 +2,7 @@
 // the matching rules, and example prompts with the suggestions our engine makes, so a port can be checked
 // against this one. Run: npm run export:native  ->  exports/native/
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { areas, guides, recipes, strength, terms, triggers } from '../packages/catalog/src/index.ts';
+import { areas, guides, questions, recipes, strength, terms, triggers } from '../packages/catalog/src/index.ts';
 import { COMPACT_KEY, GLOSSARY_HEAD, LEVELS, compact, meaningExport, find, guessDetail, guessSubject, padOptions, weave, recipeClause } from '../packages/coach/src/index.ts';
 import { LEX } from '../packages/coach/src/context.ts';
 
@@ -21,6 +21,9 @@ const pat = (where: string, src: string) => {
 };
 const pats = (where: string, list?: string[]) => (list || []).map(s => pat(where, s));
 
+/** Follow-up patterns are complete already, so they stay out of patterns.txt, which gets wrapped in \b. */
+const whole = (where: string, src: string) => { pat(where, src); checked.pop(); return src; };
+
 write('terms.json', {
   version: VERSION,
   count: terms.length,
@@ -35,7 +38,26 @@ write('terms.json', {
     adds_after_goal: t.add || null,
     tools: t.tools,
     related: (t.related || []).filter(id => terms.some(x => x.id === id)),
-    learn_url: t.learn
+    learn_url: t.learn,
+    follow_ups: t.asks || [],
+    name_only_when_detailed: !!t.plainAdd
+  }))
+});
+
+write('followups.json', {
+  version: VERSION,
+  how: [
+    'Each term in terms.json lists the ids of its questions in follow_ups, most important first. Every question is optional.',
+    'Skip a question when any "already_said" pattern matches the sentence holding the phrase (plus adds_after_goal for goal and pair matches, unless name_only_when_detailed). These patterns are complete: do not wrap them in \\b. Match case-insensitively.',
+    'Fill {x}, or {a} and {b}, in "say" with the option value or the typed answer. A typed answer is welcome when "placeholder" is set. Trim it, drop closing punctuation, and drop a repeat of the word before the blank ("in teal" under "in {x}" becomes "teal").',
+    'If only one half of a "from {a} to {b}" question is answered, use only that half. "between {a} and {b}" needs both.',
+    'Join the answers with ", " and put them right after the term, before any closing bracket: "PHRASE, using shape morph from a circle to a star, in teal and pink". For goal and pair matches use the plain term name instead of adds_after_goal when name_only_when_detailed is true.',
+    '"project" names the project fact that can answer it: colors (up to three, joined), color (offer each one), fonts (the first), bpm or ratio (when the project states exactly one).'
+  ],
+  questions: Object.values(questions).map(q => ({
+    id: q.id, ask: q.ask, say: q.say, options: q.options,
+    placeholder: q.placeholder || null, placeholder2: q.placeholder2 || null,
+    already_said: (q.have || []).map(p => whole('followup:' + q.id, p)), project: q.project || null
   }))
 });
 
@@ -65,7 +87,7 @@ write('rules.json', {
   base_score: { recipe: 4, term: 3, goal: 3, guide: 3, pair: 2 },
   tie_rank: ['recipe', 'term', 'goal', 'guide', 'pair'],
   scoring: [
-    'Each term pattern (cues -> kind "term", goals -> kind "goal") is scanned over the whole prompt. Skip a match if the matched text already contains the term\'s own name or a synonym of 4+ letters (also_called).',
+    'Each term pattern (cues -> kind "term", goals -> kind "goal") is scanned over the whole prompt. Skip a match if it overlaps the term\'s own name or a synonym of 4+ letters (also_called) in the prompt.',
     'Score = base_score[kind] + number of the term\'s "ctx" patterns found anywhere in the prompt (at most 2) + medium bonus.',
     'Medium bonus: the prompt\'s media are the keys of "media" whose words occur in the prompt (or, if none, the project\'s medium). The term\'s media are its own "medium" or else category_medium[category] (null = any). Shared medium: +1. No shared medium while both are known: -1. Otherwise 0.',
     'Project: +1 if the term is among the project picks (lex below), -5 if the project says to avoid it.',
@@ -76,6 +98,7 @@ write('rules.json', {
     'Recipes: each recipe cue match is a span of kind "recipe" with score 4. Guides: each cue match is kind "guide", score 3.',
     'Group candidates by (start, end, kind). Keep candidates with score >= levels[level].min, best first; keep 1 for recipe and guide spans, else up to the max asked for (levels[level].max by default).',
     'Overlapping spans: sort by score desc, then exact phrase before pair, then longer span, then tie_rank, then earlier start; keep a span unless it overlaps one already kept. If more options than the level max are wanted, terms of a losing term or goal span are added as extra options to the span that beat it.',
+    'Wording the coach already added is left alone: drop any match that overlaps ", using TERM NAME" plus its follow-up details, or a bracket that starts with a term name, an adds_after_goal, a guide phrase or "INTENSITY intensity", and any match that ends right where such wording starts.',
     'Options: a term or goal span with fewer options than wanted may also offer any other term whose cues, goals or "alt" patterns match the phrase or a stretch of its sentence overlapping it, unless that term\'s "not" words match. Related terms of the top pick and its category come first. Never offer a term only because it is related.'
   ],
   rewrite: {

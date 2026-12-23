@@ -3,10 +3,10 @@
 // Claude or ChatGPT account does the thinking, this server only supplies the vocabulary.
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
-import { terms, triggers, recipes, guides, sources, CATEGORIES } from '@motion-lingo/catalog';
-import type { Term, Recipe } from '@motion-lingo/catalog';
-import { find, warm, apply, recipeSentence, LEVELS } from '@motion-lingo/coach';
-import type { Level } from '@motion-lingo/coach';
+import { questions, terms, triggers, recipes, guides, sources, CATEGORIES } from '@motion-lingo/catalog';
+import type { FollowUp, Term, Recipe } from '@motion-lingo/catalog';
+import { find, warm, apply, namedTerms, questionsForHit, recipeSentence, LEVELS } from '@motion-lingo/coach';
+import type { Hit, Level } from '@motion-lingo/coach';
 
 /** Where each term's looping demo lives. Override with CHAMOTION_APP_URL once the app has a home. */
 export const APP_URL = process.env.CHAMOTION_APP_URL || 'https://claude.ai/artifact/6ZZBJ9T9Cv9MQ2TKtvg7zE';
@@ -21,6 +21,11 @@ export function brief(t: Term) {
   return { id: t.id, name: t.name, category: t.cat, description: t.desc, prompt_wording: t.snippet };
 }
 
+/** Optional questions that pin a term down, with how to word the answer. */
+export function followUps(qs: FollowUp[]) {
+  return qs.map(q => ({ ask: q.ask, options: q.options.map(o => o.label), example: q.options.length ? undefined : [q.placeholder, q.placeholder2].filter(Boolean).join(' / '), wording: q.say }));
+}
+
 /** Everything about one term, with its related terms resolved to names. */
 export function detail(t: Term) {
   return {
@@ -28,6 +33,7 @@ export function detail(t: Term) {
     also_called: t.aliases,
     tools: t.tools,
     replaces_vague_wording: t.swap,
+    follow_up_questions: t.asks ? followUps(t.asks.map(id => questions[id]!)) : undefined,
     related: (t.related || []).map(id => byId.get(id)).filter((r): r is Term => !!r).map(r => ({ id: r.id, name: r.name })),
     demo: `${APP_URL}#/term/${t.id}`,
     learn: t.learn,
@@ -63,14 +69,18 @@ export function search(query: string, category?: string, limit = 10): Term[] {
 export function coach(text: string, level: Level = 'balanced') {
   const hits = find(text, terms, { triggers, recipes, guides, level });
   const picks = hits.filter(h => h.terms.length && h.kind !== 'recipe' && h.kind !== 'guide').map(h => ({ hit: h, term: h.terms[0] }));
+  const open = (h: Hit) => (h.terms[0] ? questionsForHit(text, h, h.terms[0], questions).map(a => a.q) : []);
+  const named = namedTerms(text, terms, questions, { taken: hits }).slice(0, 3);
   return {
     suggestions: hits.map(h => ({
       phrase: h.phrase,
       kind: h.kind,
       terms: h.terms.slice(0, 3).map((t, i) => ({ ...brief(t), why: h.why[i] || [], demo: `${APP_URL}#/term/${t.id}` })),
+      follow_up_questions: open(h).length ? followUps(open(h)) : undefined,
       recipe: h.recipe ? { id: h.recipe.id, goal: h.recipe.goal, sentence: recipeSentence(h.recipe, terms) } : undefined,
       choices: h.guide ? h.guide.options.map(o => ({ label: o.label, hint: o.hint, wording: o.phrase })) : undefined,
     })),
+    terms_already_used: named.length ? named.map(n => ({ id: n.term.id, name: n.term.name, follow_up_questions: followUps(n.asks.map(a => a.q)) })) : undefined,
     improved_prompt: picks.length ? apply(text, picks) : text,
   };
 }
@@ -88,12 +98,12 @@ const readOnly = { readOnlyHint: true, openWorldHint: false };
 export function createServer() {
   const server = new McpServer(
     { name: 'chamotion-lingo', version: '0.1.0' },
-    { instructions: 'Chamotion Lingo knows the names of motion, animation, editing, camera, lighting, colour, VFX and sound techniques. When someone plans or prompts for an animation, edit, shot, effect or sound, call coach_prompt on their wording first and offer the suggested terms (with the demo links) before running the prompt. Use search_terms or get_term when they ask what something is called or what a term means, and find_recipe when they describe an effect goal like "make a hit feel heavy".' },
+    { instructions: 'Chamotion Lingo knows the names of motion, animation, editing, camera, lighting, colour, VFX and sound techniques. When someone plans or prompts for an animation, edit, shot, effect or sound, call coach_prompt on their wording first and offer the suggested terms (with the demo links) before running the prompt. Use search_terms or get_term when they ask what something is called or what a term means, and find_recipe when they describe an effect goal like "make a hit feel heavy". Results can carry follow_up_questions, short optional questions that make a term precise ("What shape to what shape?"). First answer them yourself from what you already know about the project, such as brand colours, fonts or a brief. Ask the person only what is still open and would change the result, at most three questions in one message, and say they can skip them. Put each answer straight after its term in the prompt using the given wording, never at the end of the prompt.' },
   );
 
   server.registerTool('coach_prompt', {
     title: 'Coach a prompt',
-    description: 'Find vague wording, goals and feelings in a creative prompt and suggest the precise motion and design terms, with reasons, demo links, effect recipes and an improved prompt.',
+    description: 'Find vague wording, goals and feelings in a creative prompt and suggest the precise motion and design terms, with reasons, demo links, effect recipes, optional follow-up questions for terms that need more detail, and an improved prompt.',
     inputSchema: {
       prompt: z.string().min(1).max(8000).describe('The prompt or brief to check.'),
       pickiness: z.enum(['light', 'balanced', 'eager']).optional().describe('light = only strong matches, eager = more ideas. Default balanced.'),
@@ -114,7 +124,7 @@ export function createServer() {
 
   server.registerTool('get_term', {
     title: 'Get a term',
-    description: 'Full entry for one term by id, name or another name for it: description, prompt wording, tools, related terms and a link to its looping demo.',
+    description: 'Full entry for one term by id, name or another name for it: description, prompt wording, follow-up questions, tools, related terms and a link to its looping demo.',
     inputSchema: { term: z.string().min(1).max(120) },
     annotations: readOnly,
   }, async ({ term }) => {

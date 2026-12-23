@@ -232,6 +232,7 @@ export const triggers: Triggers = {
             "icons?",
             "buttons?",
             "blobs?",
+            "circles?|squares?|triangles?|stars?|hearts?|dots?",
             "logo"
           ],
           [

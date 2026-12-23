@@ -48,11 +48,14 @@ section + section { margin-top: var(--space-6); }
 .legend mark { color: inherit; width: 22px; height: 12px; display: inline-block; }
 .seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: var(--radius-pill); background: var(--color-surface-alt); }
 .seg .chip { border-color: transparent; min-height: 32px; }
-.sugs { display: grid; gap: var(--space-4); max-height: min(78vh, 900px); overflow: auto; padding: 2px; }
+.sugs { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); max-height: min(78vh, 900px); overflow: auto; padding: 2px; }
 /* One card per phrase: options on top, the demo across the top third, then a big title and "More details". */
-.sug { display: grid; gap: var(--space-3); align-content: start; }
+.sug { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); align-content: start; }
 .sug--goal { border-style: dashed; }
 .sug--pair { border-style: dashed; }
+.sug--named { border-style: dotted; }
+.sug--named .fu__head { display: none; }
+.chip--fact { cursor: default; }
 .sug q, .gcard q, .rcard q { font-style: italic; color: var(--color-ink-soft); }
 .sug__lead { line-height: 1.4; }
 .alts { display: flex; flex-wrap: wrap; gap: var(--space-2); }

@@ -58,9 +58,15 @@ export interface Project {
   styles?: string[];
   pace?: string | null;
   avoid?: string[];
+  /** Project colours and fonts, e.g. ["navy #14215C", "yellow"] and ["Shrikhand"]. Left out, they are read from the text. */
+  colors?: string[];
+  fonts?: string[];
   /** Parameter labels the person removed. */
   removed?: string[];
 }
+
+/** Plain facts in the brief that can answer a follow-up question. */
+export interface ProjectFacts { colors: string[]; fonts: string[]; bpm: string[]; ratios: string[] }
 
 export interface ParsedBrief {
   medium: Medium[];
@@ -70,6 +76,7 @@ export interface ParsedBrief {
   avoid: string[];
   /** Parameter key -> the brief's own words that set it. */
   evidence: Record<string, string[]>;
+  facts: ProjectFacts;
 }
 
 export interface ProjectContext extends ParsedBrief {
@@ -82,8 +89,45 @@ export interface ProjectContext extends ParsedBrief {
 
 export interface ProjectPick { term: Term; pts: number; why: string[] }
 
+const HUE = '(?:(?:dark|light|deep|bright|warm|cool|soft|pale|hot|electric|neon|muted|dusty|burnt|royal|sky|navy|forest|lime|off)[ -])?(?:red|orange|yellow|green|teal|cyan|blue|navy|purple|violet|pink|magenta|gold|silver|black|white|gr[ae]y|brown|beige|cream|turquoise|coral|crimson|amber|lavender|mint|charcoal|ivory|burgundy|olive|peach|maroon|indigo)';
+const FONT = "[A-Z][A-Za-z0-9'-]*(?: (?:[A-Z][A-Za-z0-9'-]*|[0-9]+))*";
+const uniqCI = (xs: string[]) => xs.filter((x, i) => xs.findIndex(y => y.toLowerCase() === x.toLowerCase()) === i);
+
+/** Colours, fonts, tempo and frame shape a brief states outright. Colour names count only where the brief is talking
+    about colour, so "a red car chase" is not a palette. */
+export function projectFacts(text: string): ProjectFacts {
+  const colors: string[] = [], fonts: string[] = [];
+  let topic = false;
+  for (const line of text.split(/\n/)) {
+    // A "Colors" heading covers the lines under it until the next blank line.
+    if (!line.trim()) { topic = false; continue; }
+    const heading = /^[#*\s]*(?:(?:brand|main|project|our|the)\s+)?(?:colou?rs?|palette|colou?r palette)[*:\s]*$/i.test(line);
+    if (heading) { topic = true; continue; }
+    for (const s of line.split(/[!?;]|\.(?:\s|$)/)) {
+      const about = topic || /\b(?:colou?rs?|palettes?)\b/i.test(s);
+      const r = new RegExp('(?:\\b(' + HUE + ')\\b)?[\\s:=(`\\-–]*(#(?:[0-9a-f]{6}|[0-9a-f]{3})\\b)|\\b(' + HUE + ')\\b', 'gi');
+      for (const m of s.matchAll(r)) {
+        if (m[2]) colors.push(m[1] ? m[1].toLowerCase() + ' ' + m[2] : m[2]);
+        else if (about && m[3]) colors.push(m[3].toLowerCase());
+      }
+    }
+    for (const s of line.split(/;|\.(?:\s|$)/)) {
+      const m = /\b(?:fonts?|typefaces?|typography)\b\**\s*(?:is|are|:|=|-|–)\**\s*(.+)$/i.exec(s);
+      if (m) for (const part of m[1]!.split(/,|\/|\band\b|&|\+/)) {
+        const f = new RegExp('^\\W*(?:(?:[Tt]itles?|[Hh]ead(?:ing|line)s?|[Bb]ody|[Tt]ext)\\s*[:=]?\\s*)?(' + FONT + ')').exec(part.trim());
+        if (f) fonts.push(f[1]!);
+      }
+      for (const x of s.matchAll(new RegExp('\\b(' + FONT + ') (?:font|typeface|for (?:the )?(?:titles?|headings?|headlines?|body|text))\\b', 'g'))) fonts.push(x[1]!.replace(/^(?:Use|Set|The|A|Fonts?|Our)\s+/, ''));
+    }
+  }
+  const bpm = [...text.matchAll(/\b([0-9]{2,3})\s*bpm\b/gi)].map(m => m[1] + ' BPM');
+  const ratios = [...text.matchAll(/\b(9:16|16:9|1:1|4:5|4:3|21:9|2\.39:1|2\.35:1|1\.85:1)(?![0-9])/g)].map(m => m[1]!);
+  if (!ratios.length && /\bvertical (?:video|format|frame)\b/i.test(text)) ratios.push('9:16');
+  return { colors: uniqCI(colors).slice(0, 6), fonts: uniqCI(fonts).slice(0, 4), bpm: uniqCI(bpm), ratios: uniqCI(ratios) };
+}
+
 export function parseBrief(text: string, terms: Term[] = []): ParsedBrief {
-  const out: ParsedBrief = { medium: [], moods: [], styles: [], pace: null, avoid: [], evidence: {} };
+  const out: ParsedBrief = { medium: [], moods: [], styles: [], pace: null, avoid: [], evidence: {}, facts: { colors: [], fonts: [], bpm: [], ratios: [] } };
   if (!text || !text.trim()) return out;
   for (const [k, src] of Object.entries(MEDIA) as [Medium, string][]) {
     const w = found(src, text);
@@ -99,6 +143,7 @@ export function parseBrief(text: string, terms: Term[] = []): ParsedBrief {
     avoidText.push(c);
     wanted = wanted.replace(m[0].slice(0, m[0].length - m[1].length) + c, ' ');
   }
+  out.facts = projectFacts(wanted);
   for (const e of LEX) {
     const w = found(e.words, wanted);
     if (!w.length) continue;
@@ -135,7 +180,8 @@ export function buildContext(p: Project, terms: Term[]): ProjectContext {
     styles: uniq<string>([...(p.styles || []), ...parsed.styles]),
     pace: p.pace || parsed.pace,
     avoid: uniq<string>([...(p.avoid || []), ...parsed.avoid]),
-    evidence: parsed.evidence, removed: p.removed || []
+    evidence: parsed.evidence, removed: p.removed || [],
+    facts: { ...parsed.facts, colors: p.colors?.length ? p.colors : parsed.facts.colors, fonts: p.fonts?.length ? p.fonts : parsed.facts.fonts }
   };
 }
 
@@ -168,7 +214,7 @@ export function projectPicks(ctx: ProjectContext, terms: Term[]): ProjectPick[] 
     contributes: its title and the parts that describe the creative work. Set-up, code and file lists are dropped. */
 export interface Handoff { name: string; text: string; kept: string[]; dropped: string[] }
 
-const KEEP = /goal|aim|purpose|overview|summary|brief|context|background|vision|concept|story|script|audience|tone|mood|style|look|feel|brand|visual|design|motion|animation|music|sound|deliverable|requirement|constraint|avoid|don'?t|decision|direction|reference|scope|creative|shot|scene|edit/i;
+const KEEP = /goal|aim|purpose|overview|summary|brief|context|background|vision|concept|story|script|audience|tone|mood|style|look|feel|brand|visual|design|motion|animation|music|sound|deliverable|requirement|constraint|avoid|don'?t|decision|colou?r|palette|typograph|font|direction|reference|scope|creative|shot|scene|edit/i;
 const DROP = /setup|set-up|install|environment|dependenc|code|file|folder|repo|command|api|test|bug|todo|log|changelog|credential|secret|token/i;
 
 export function parseHandoff(raw: string, fallbackName = 'Agent handoff'): Handoff {
@@ -181,7 +227,7 @@ export function parseHandoff(raw: string, fallbackName = 'Agent handoff'): Hando
       return { name, text: pick.map(([, v]) => v as string).join('\n\n'), kept: pick.map(([k]) => k), dropped: Object.keys(j).filter(k => !pick.some(([p]) => p === k)) };
     } catch { /* not JSON after all: read it as text */ }
   }
-  const noCode = text.replace(/```[\s\S]*?```/g, '').replace(/`[^`]*`/g, '');
+  const noCode = text.replace(/```[\s\S]*?```/g, '').replace(/`([^`]*)`/g, (_, c: string) => (/^#[0-9a-f]{3,8}$/i.test(c) ? c : ''));
   const lines = noCode.split('\n');
   const title = lines.find(l => /^#\s+\S/.test(l))?.replace(/^#\s+/, '').trim();
   const sections: { head: string; body: string[] }[] = [{ head: '', body: [] }];
