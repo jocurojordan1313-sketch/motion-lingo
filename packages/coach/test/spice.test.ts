@@ -64,9 +64,9 @@ describe('the wording', () => {
     const lead = 'I want them to look powerful', text = lead + spiced(leadWording(T('hero'), true), ['a deep impact hit', 'a short screen shake', 'a slow push in']) + '.';
     expect(find(text, terms, { triggers, recipes, guides, level: 'eager' })).toEqual([]);
   });
-  it('is a recipe from the 4th extra', () => {
-    expect(isMeal([1, 2, 3])).toBe(false);
-    expect(isMeal([1, 2, 3, 4])).toBe(true);
+  it('is a recipe after 3 pairs, from the 7th extra', () => {
+    expect(isMeal([1, 2, 3, 4, 5, 6])).toBe(false);
+    expect(isMeal([1, 2, 3, 4, 5, 6, 7])).toBe(true);
   });
 });
 
