@@ -14,9 +14,13 @@
     "dev": "npm run dev -w @motion-lingo/web",
     "build": "npm run build -w @motion-lingo/web",
     "source-check": "node --experimental-strip-types scripts/source-check.ts",
+    "loops": "node --experimental-strip-types scripts/build-loops.ts",
+    "loops:preview": "node --experimental-strip-types scripts/build-loop-preview.ts",
+    "sounds": "node --experimental-strip-types scripts/build-sounds.ts",
     "tokens": "node --experimental-strip-types scripts/build-tokens.ts"
   },
   "devDependencies": {
+    "@types/node": "^26.6.12",
     "typescript": "^7.1.2",
     "vite": "^8.4.5",
     "vitest": "^5.1.2"
