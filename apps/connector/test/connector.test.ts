@@ -30,6 +30,14 @@ describe('connector over MCP', () => {
     expect(out.improved_prompt).not.toBe('');
   });
 
+  it('sends follow-up questions with terms that need detail', async () => {
+    const out = parse(await client.callTool({ name: 'coach_prompt', arguments: { prompt: 'open on a shape morph, then the letters show up one by one' } }));
+    expect(out.terms_already_used[0].follow_up_questions[0]).toMatchObject({ ask: 'What shape to what shape?', wording: 'from {a} to {b}' });
+    expect(out.suggestions[0].follow_up_questions.length).toBeGreaterThan(0);
+    const term = parse(await client.callTool({ name: 'get_term', arguments: { term: 'shape morph' } }));
+    expect(term.follow_up_questions.length).toBe(3);
+  });
+
   it('gets a term by another name', async () => {
     const out = parse(await client.callTool({ name: 'get_term', arguments: { term: 'American night' } }));
     expect(out.id).toBe('dayfornight');

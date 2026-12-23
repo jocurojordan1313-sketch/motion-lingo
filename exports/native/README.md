@@ -6,6 +6,7 @@ Made for Bin Wizard (Rust + egui), usable by any app. Regenerate with `npm run e
 | File | What it holds |
 | --- | --- |
 | `terms.json` | 1,318 terms: id, name, category, description, prompt_wording, also_called, replaces_vague_wording, adds_after_goal, tools, related, learn_url |
+| `followups.json` | Optional follow-up questions ("What shape to what shape?"): wording, ready answers, patterns that mean it was already said, and how to place the answer. Terms point to them with `follow_ups` |
 | `recipes.json` | Effect recipes: goal, cues, phases with steps (term id + note), and the 5 intensity words |
 | `guides.json` | Guided picks for vague words like "bold": options, strength, areas |
 | `rules.json` | The matching rules as data: every pattern per term (cues, goals, alt, pairs, ctx, not, medium), media words, category media, levels, scores, tie order, rewrite templates, project brief words (project_lex), and the scoring steps in plain words |

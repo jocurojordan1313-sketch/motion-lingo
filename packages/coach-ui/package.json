@@ -2,8 +2,8 @@
   "name": "@motion-lingo/coach-ui",
   "version": "0.1.0",
   "type": "module",
-  "description": "Drop-in Chamotion Lingo coach for any prompt box: highlights vague wording, shows term options, recipes with steps and intensity, and rewrites the prompt around the writer's own words. No framework; colors come from the host app's CSS variables.",
-  "exports": { ".": "./src/index.ts", "./coach-ui.css": "./src/coach-ui.css" },
-  "scripts": { "bundle": "esbuild src/index.ts --bundle --format=esm --minify --outfile=dist/chamotion-coach.js && cp src/coach-ui.css dist/" },
+  "description": "Drop-in Chamotion Lingo coach for any prompt box: highlights vague wording, shows term options, optional follow-up questions, recipes with steps and intensity, and rewrites the prompt around the writer's own words. No framework; colors come from the host app's CSS variables.",
+  "exports": { ".": "./src/index.ts", "./coach-ui.css": "./src/coach-ui.css", "./followups": "./src/followups.ts", "./followups.css": "./src/followups.css" },
+  "scripts": { "bundle": "esbuild src/index.ts --bundle --format=esm --minify --outfile=dist/chamotion-coach.js && cat src/coach-ui.css src/followups.css > dist/coach-ui.css" },
   "dependencies": { "@motion-lingo/catalog": "0.1.0", "@motion-lingo/coach": "0.1.0" }
 }

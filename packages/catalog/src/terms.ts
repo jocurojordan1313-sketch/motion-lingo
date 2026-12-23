@@ -126,6 +126,9 @@ export const terms: Term[] = [
     "cues": [
       "(?:turns|changes|transforms) into (?:a |another )?shape",
       "blobby",
+      "morphs?(?: into| to)?",
+      "(?:circle|square|triangle|blob|dot|shape)s? (?:turns?|changes?|transforms?) into",
+      "changes? (?:its )?shapes?",
       "melts? into"
     ],
     "demo": "<div class=\"mo\"><b></b></div>",

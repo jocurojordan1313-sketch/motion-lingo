@@ -1,4 +1,4 @@
-/* Chamotion Lingo coach UI. Every color and font is a variable, so the host app's tokens decide the look.
+/* Chamotion Lingo coach UI. Load followups.css too (dist/coach-ui.css has both). Every color and font is a variable, so the host app's tokens decide the look.
    Set these on .cl-panel (or any ancestor) to theme it. Each falls back to the Bin Suite tokens, then to the Swing values.
    --cl-accent       highlight fill, chosen chip, primary button        (Bin Wizard: its violet)
    --cl-on-accent    text on the accent
@@ -23,7 +23,7 @@
   --_body: var(--cl-font-body, var(--font-body, 'Figtree', system-ui, sans-serif));
   display: grid; gap: 12px; font-family: var(--_body); color: var(--_ink); font-size: 15px; line-height: 1.45;
 }
-.cl-card { display: grid; gap: 10px; padding: 14px; border: 1.5px solid var(--_line); border-radius: var(--_radius); background: var(--_surface); }
+.cl-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 14px; border: 1.5px solid var(--_line); border-radius: var(--_radius); background: var(--_surface); }
 .cl-card--goal, .cl-card--pair { border-style: dashed; }
 .cl-card q { font-style: italic; color: var(--_soft); }
 .cl-lead { font-size: 13px; }

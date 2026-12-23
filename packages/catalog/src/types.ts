@@ -36,6 +36,31 @@ export interface Term {
   related?: string[];
   /** Link to an explainer video search. */
   learn: string;
+  /** Ids of follow-up questions worth asking once this term is chosen, most important first (see followups.ts). */
+  asks?: string[];
+  /** Use the term's name instead of `add` once follow-up answers give the detail. */
+  plainAdd?: boolean;
+}
+
+/** Something a project's brief or style guide can answer. */
+export type ProjectFact = 'colors' | 'color' | 'fonts' | 'bpm' | 'ratio';
+
+/** A short, optional question that pins a term down ("What shape to what shape?"). */
+export interface FollowUp {
+  id: string;
+  ask: string;
+  /** Wording added right after the term. {x} is the answer; a from/to question uses {a} and {b} instead. */
+  say: string;
+  /** Ready answers: `value` is what goes into `say`. */
+  options: { label: string; value: string }[];
+  /** Set when a typed answer is welcome: an example answer. */
+  placeholder?: string;
+  /** Example for the second half of a from/to question. */
+  placeholder2?: string;
+  /** Complete patterns (case-insensitive) that mean the sentence already answers it. */
+  have?: Pattern[];
+  /** What the project context can answer it with. */
+  project?: ProjectFact;
 }
 
 export interface TermTriggers {
