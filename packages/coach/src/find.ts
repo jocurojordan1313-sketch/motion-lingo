@@ -44,6 +44,8 @@ export interface FindOptions {
   guides?: Guide[];
   project?: ProjectContext | null;
   projectPicks?: ProjectPick[];
+  /** Most terms to offer per phrase (default: the level's own limit). */
+  max?: number;
 }
 
 interface Cand { term?: Term; recipe?: Recipe; guide?: Guide; score: number; why: string[] }
@@ -194,7 +196,7 @@ export function find(text: string, terms: Term[], opts: FindOptions = {}): Hit[]
   const hits: Hit[] = [];
   for (const h of spans.values()) {
     const ok = h.cands.filter(c => c.score >= level.min).sort((a, b) => b.score - a.score)
-      .slice(0, h.kind === 'recipe' || h.kind === 'guide' ? 1 : level.max);
+      .slice(0, h.kind === 'recipe' || h.kind === 'guide' ? 1 : opts.max || level.max);
     if (!ok.length) continue;
     hits.push({ start: h.start, end: h.end, phrase: h.phrase, kind: h.kind, score: ok[0].score, recipe: ok[0].recipe, guide: ok[0].guide,
       terms: ok.flatMap(c => (c.term ? [c.term] : [])), why: ok.map(c => c.why) });
@@ -204,33 +206,104 @@ export function find(text: string, terms: Term[], opts: FindOptions = {}): Hit[]
   const loose = (h: Hit) => (h.kind === 'pair' ? 1 : 0);
   hits.sort((a, b) => b.score - a.score || loose(a) - loose(b) || (b.end - b.start) - (a.end - a.start) || RANK[a.kind] - RANK[b.kind] || a.start - b.start);
   const kept: Hit[] = [];
-  for (const h of hits) if (!kept.some(k => h.start < k.end && k.start < h.end)) kept.push(h);
+  // When the caller asks for more options than the level's own limit, terms from a losing overlap become extra
+  // options on the winning phrase: they matched the same words, so they are things the writer could mean.
+  const room = (opts.max || level.max) > level.max ? opts.max! : 0;
+  for (const h of hits) {
+    const k = kept.find(k => h.start < k.end && k.start < h.end);
+    if (!k) { kept.push(h); continue; }
+    if (!room || k.kind === 'recipe' || k.kind === 'guide' || (h.kind !== 'term' && h.kind !== 'goal')) continue;
+    h.terms.forEach((t, j) => {
+      if (k.terms.length < room && !k.terms.some(x => x.id === t.id)) { k.terms.push(t); k.why.push(['also matches “' + h.phrase + '”', ...(h.why[j] || [])]); }
+    });
+  }
   return kept.sort((a, b) => a.start - b.start);
 }
 
+/** Adds other terms the writer could mean by the same phrase, up to `n` options: only terms whose own cues or
+    goal phrases match that phrase (never just a related term, which could be an opposite). Related terms and the
+    top pick's category come first. A phrase with fewer real matches shows fewer options. */
+export function padOptions(hits: Hit[], terms: Term[], n: number, avoid: Iterable<string> = [], triggers?: Triggers, text?: string): Hit[] {
+  const skip = new Set(avoid);
+  const T = triggers || EMPTY_TRIGGERS;
+  /** Does any pattern match the phrase, or (with the full text) a stretch of its sentence that overlaps it? */
+  const matches = (rxs: (RegExp | null)[], h: Hit) => rxs.some(r => {
+    if (!r) return false;
+    if (!text) { r.lastIndex = 0; return r.test(h.phrase); }
+    let s0 = h.start, s1 = h.end;
+    while (s0 > 0 && !/[.!?\n]/.test(text[s0 - 1]!)) s0--;
+    while (s1 < text.length && !/[.!?\n]/.test(text[s1]!)) s1++;
+    const g = new RegExp(r.source, r.flags.includes('g') ? r.flags : r.flags + 'g');
+    for (const m of text.slice(s0, s1).matchAll(g)) { const a = s0 + m.index!, b = a + m[0].length; if (a < h.end && h.start < b && m[0]) return true; }
+    return false;
+  });
+  return hits.map(h => {
+    if (h.kind === 'recipe' || h.kind === 'guide' || !h.terms.length || h.terms.length >= n) return h;
+    const top = h.terms[0]!, have = new Set(h.terms.map(t => t.id));
+    const rel = new Set(h.terms.flatMap(t => t.related || []));
+    const found: [Term, number, string][] = [];
+    for (const t of terms) {
+      if (have.has(t.id) || skip.has(t.id)) continue;
+      const p = prep(t, T.terms[t.id]);
+      const asTerm = matches(p.term, h) || (!!t.alt && matches(altCues(t), h)), asGoal = !asTerm && matches(p.goal, h);
+      if (!asTerm && !asGoal) continue;
+      if (p.not && matches([p.not], h)) continue;
+      found.push([t, (rel.has(t.id) || t.related?.includes(top.id) ? 2 : 0) + (t.cat === top.cat ? 1 : 0), asTerm ? 'also fits “' + h.phrase + '”' : 'also helps you “' + h.phrase + '”']);
+    }
+    found.sort((a, b) => b[1] - a[1]);
+    const extra = found.slice(0, n - h.terms.length);
+    if (!extra.length) return h;
+    return { ...h, terms: [...h.terms, ...extra.map(x => x[0])], why: [...h.why, ...extra.map(x => [x[2]])] };
+  });
+}
+const altCompiled = new WeakMap<Term, RegExp[]>();
+function altCues(t: Term): RegExp[] { let c = altCompiled.get(t); if (!c) { c = compile(t.alt); altCompiled.set(t, c); } return c; }
+
 /** What a pick adds to the prompt. */
 export function addition(hit: Hit, term: Term): string {
-  if (hit.kind === 'goal') return term.add || term.name.toLowerCase();
-  if (hit.kind === 'pair') return term.add || term.name.toLowerCase();
-  return term.swap;
+  if (hit.kind === 'term') return 'using ' + term.name.replace(/\s*\(.*\)$/, '').toLowerCase();
+  return term.add || term.name.toLowerCase();
 }
 
-/** The text with each pick applied. Recipes and guides are applied by their own helpers. */
+/** The writer's phrase with the term tied to it, so their own words stay in the prompt. */
+export function weave(phrase: string, hit: Hit, term: Term): string {
+  return hit.kind === 'term' ? phrase + ', ' + addition(hit, term) : phrase + ' (' + addition(hit, term) + ')';
+}
+
+/** The text with each pick applied next to the phrase it belongs to. Recipes and guides have their own helpers. */
 export function apply(text: string, picks: { hit: Hit; term: Term }[]): string {
   let out = text;
-  for (const { hit, term } of [...picks].sort((a, b) => b.hit.start - a.hit.start)) {
-    const piece = hit.kind === 'term' ? term.swap : hit.phrase + ' (' + addition(hit, term) + ')';
-    out = out.slice(0, hit.start) + piece + out.slice(hit.end);
-  }
+  for (const { hit, term } of [...picks].sort((a, b) => b.hit.start - a.hit.start))
+    out = out.slice(0, hit.start) + weave(hit.phrase, hit, term) + out.slice(hit.end);
   return out;
 }
 
-/** A recipe as one sentence for the prompt, using catalog names. */
-export function recipeSentence(recipe: Recipe, terms: Term[]): string {
+/** How hard a recipe is pushed, 1 (subtle) to 5 (extreme). */
+export const INTENSITY = ['subtle', 'light', 'clear', 'strong', 'extreme'] as const;
+
+export interface RecipeChoice { skip?: string[]; extra?: string[]; intensity?: number }
+
+/** A recipe's steps as a clause, using catalog names: "strong intensity; wind-up: anticipation, smear; impact: hit stop".
+    `skip` drops steps by term id, `extra` adds terms, `intensity` (1-5) sets how aggressive it reads. */
+export function recipeClause(recipe: Recipe, terms: Term[], o: RecipeChoice = {}): string {
   const byId = new Map(terms.map(t => [t.id, t]));
+  const skip = new Set(o.skip || []);
   const parts = recipe.phases.map(ph => {
-    const names = ph.items.flatMap(([id]) => (id && byId.has(id) ? [byId.get(id)!.name.toLowerCase()] : []));
+    const names = ph.items.flatMap(([id]) => (id && byId.has(id) && !skip.has(id) ? [byId.get(id)!.name.toLowerCase()] : []));
     return names.length ? ph.name.toLowerCase() + ': ' + names.join(', ') : null;
-  }).filter(Boolean);
-  return recipe.goal + ' with ' + parts.join('; ') + '.';
+  }).filter((x): x is string => !!x);
+  const extra = (o.extra || []).flatMap(id => (byId.has(id) && !skip.has(id) ? [byId.get(id)!.name.toLowerCase()] : []));
+  if (extra.length) parts.push('also ' + extra.join(', '));
+  if (o.intensity) parts.unshift(INTENSITY[Math.min(5, Math.max(1, Math.round(o.intensity))) - 1] + ' intensity');
+  return parts.join('; ');
+}
+
+/** A recipe as one sentence for the prompt. */
+export function recipeSentence(recipe: Recipe, terms: Term[], o: RecipeChoice = {}): string {
+  return recipe.goal + ' with ' + recipeClause(recipe, terms, o) + '.';
+}
+
+/** The writer's phrase with a recipe tied to it: "the hit to feel hard (strong intensity; wind-up: anticipation, ...)". */
+export function weaveRecipe(text: string, hit: Hit, terms: Term[], o: RecipeChoice = {}): string {
+  return text.slice(0, hit.start) + hit.phrase + ' (' + recipeClause(hit.recipe!, terms, o) + ')' + text.slice(hit.end);
 }

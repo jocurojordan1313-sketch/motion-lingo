@@ -1,0 +1,8 @@
+# Cloudflare Workers config for the Chamotion Lingo connector (the code is in apps/connector).
+# It sits at the repo root so Cloudflare's GitHub builds can install the whole workspace with npm ci.
+# Cloudflare dashboard: Worker name must be "motion-lingo" (what the Cloudflare project is called), root directory blank, deploy command "npx wrangler deploy".
+# By hand: npm run deploy -w @motion-lingo/connector
+name = "motion-lingo"
+main = "apps/connector/src/worker.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]

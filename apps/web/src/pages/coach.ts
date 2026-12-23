@@ -1,5 +1,5 @@
-import { LEVELS, addition, apply, buildContext, buildGuide, find, guideAreas, projectPicks, recipeSentence, type Hit, type Level, type Project, type ProjectContext, type ProjectPick } from '@motion-lingo/coach';
-import type { Recipe } from '@motion-lingo/catalog';
+import { INTENSITY, LEVELS, apply, padOptions, buildContext, buildGuide, find, guideAreas, parseHandoff, projectPicks, recipeClause, weave, weaveRecipe, type Hit, type Level, type Project, type ProjectContext, type ProjectPick, type RecipeChoice } from '@motion-lingo/coach';
+import type { Recipe, Term } from '@motion-lingo/catalog';
 import { sprint, startSprint, toast } from '@motion-lingo/brand';
 import { areas, byId, copy, esc, guides, load, recipes, save, slot, strength, terms, termLink, triggers } from '../lib.ts';
 
@@ -7,8 +7,14 @@ const SAMPLE = 'Logo intro for my channel. I want it to be bold. The letters sho
 const SAMPLE_BRIEF = 'Rust Knight launch trailer. A gritty, fast-paced action trailer for our indie game, 60 seconds, for YouTube and TikTok. Combat should feel heavy and impactful. Style guide: dark palette, cinematic lighting, anime-inspired impact frames on the biggest hits. Avoid glitch effects and fisheye lenses, but keep it punchy. No cute bouncy stuff.';
 const LVL_NOTE: Record<Level, string> = { light: 'Only speaks up when it is sure.', balanced: 'Strong matches, plus loose ones that fit your project.', eager: 'Every idea, including loose guesses.' };
 
-interface ProjState { name: string; brief: string; source: string; removed: string[]; unavoid: string[]; extra: Partial<Project> | null }
-const blankProject = (): ProjState => ({ name: '', brief: '', source: 'manual', removed: [], unavoid: [], extra: null });
+/** A context document added to the project, such as a handoff document from an AI agent project. */
+interface ProjDoc { name: string; source: string; text: string; kept: string[]; dropped: string[] }
+interface ProjState { name: string; brief: string; source: string; removed: string[]; unavoid: string[]; extra: Partial<Project> | null; docs: ProjDoc[] }
+const blankProject = (): ProjState => ({ name: '', brief: '', source: 'manual', removed: [], unavoid: [], extra: null, docs: [] });
+const HANDOFF_ASK = 'Write a handoff document for this project that I can give to a creative prompt tool. Include: a title, the goal, the audience, tone and mood, visual style, references, deliverables, and anything to avoid. Leave out code, set-up steps and file lists.';
+/** How many terms each phrase offers to choose from. */
+const OPTIONS = 4;
+const SEL_NOTE = 'Select or click the word in your prompt that it belongs to.';
 type GuideState = { option?: number; strength?: number; area?: number };
 
 export function renderCoach(main: HTMLElement): () => void {
@@ -27,19 +33,30 @@ export function renderCoach(main: HTMLElement): () => void {
             <input class="field" type="text" id="projName" placeholder="Project name" aria-label="Project name">
             <textarea class="field" id="projText" spellcheck="false" placeholder="Paste a project brief or style guide: what it is, who it's for, the mood and style you're after, and anything to avoid." aria-label="Project brief or style guide"></textarea>
             <div class="row">
-              <button class="btn btn--ghost btn--sm" type="button" id="projFileBtn">Upload brief or Bin Goblin project</button>
+              <button class="btn btn--ghost btn--sm" type="button" id="projFileBtn">Upload brief or Bin Wizard project</button>
               <input type="file" id="projFile" accept=".txt,.md,.json,text/plain,text/markdown,application/json" hidden>
               <button class="btn btn--ghost btn--sm" type="button" id="projSample">Sample brief</button>
               <button class="btn btn--ghost btn--sm" type="button" id="projClear">Clear</button>
             </div>
+            <details class="handoff" id="handoff">
+              <summary>Handoff document from AI agent</summary>
+              <div class="stack" style="margin-top:var(--space-2)">
+                <p class="small muted">Working on this in a Claude, ChatGPT, Cursor or Claude Code project? Ask that agent for a handoff document, then drop it here. The coach keeps the goal, mood, style and things to avoid, and skips code and set-up.</p>
+                <div class="row"><button class="btn btn--ghost btn--sm" type="button" id="askCopy">Copy the ask for your agent</button><button class="btn btn--ghost btn--sm" type="button" id="hoFileBtn">Upload handoff file</button><input type="file" id="hoFile" accept=".txt,.md,.markdown,.json,text/plain,text/markdown,application/json" multiple hidden></div>
+                <textarea class="field" id="hoText" spellcheck="false" placeholder="Or paste the handoff document here" aria-label="Paste a handoff document from an AI agent"></textarea>
+                <div class="row"><button class="btn btn--sm" type="button" id="hoAdd">Add to project</button></div>
+              </div>
+            </details>
+            <div class="docs" id="docs"></div>
             <div class="params" id="params"></div>
             <div id="picksWrap" hidden><div style="font-weight:var(--font-weight-medium);margin-bottom:var(--space-2)">Picked for this project</div><div class="picks" id="picks"></div></div>
           </div>
         </details>
+        <div class="pending" id="pending" role="status" hidden><span id="pendingText"></span><button class="btn btn--ghost btn--sm" type="button" id="pendingX">Cancel</button></div>
         <div class="editor"><div class="editor__bd" id="bd" aria-hidden="true"></div><textarea class="editor__ta" id="prompt" spellcheck="false" aria-label="Your prompt"></textarea></div>
         <div class="legend"><span><mark class="hl"></mark>Term</span><span><mark class="hl hl--goal"></mark>Goal</span><span><mark class="hl hl--recipe"></mark>Recipe</span><span><mark class="hl hl--guide"></mark>Too vague</span><span><mark class="hl hl--pair"></mark>Loose match</span></div>
         <div class="row">
-          <button class="btn btn--primary" id="applyAll" type="button">Apply all terms</button>
+          <button class="btn btn--primary" id="applyAll" type="button">Apply all picks</button>
           <button class="btn" id="copyPrompt" type="button">Copy prompt</button>
           <button class="btn btn--ghost" id="sample" type="button">Load sample</button>
         </div>
@@ -48,6 +65,7 @@ export function renderCoach(main: HTMLElement): () => void {
       <div class="coach__side panel">
         <div class="row" style="justify-content:space-between;margin-bottom:var(--space-3)"><h2 id="sgTitle">Suggestions</h2></div>
         <div class="sugs" id="sugs" aria-live="polite"></div>
+        <datalist id="termNames">${terms.map(t => `<option value="${esc(t.name)}">`).join('')}</datalist>
       </div>
     </div>
   </div>`;
@@ -59,13 +77,24 @@ export function renderCoach(main: HTMLElement): () => void {
   let level: Level = load<Level>('level', 'balanced');
   if (!LEVELS[level]) level = 'balanced';
   let project: ProjState = { ...blankProject(), ...load<Partial<ProjState>>('project', {}) };
+  if (!Array.isArray(project.docs)) project.docs = [];
   let pctx: ProjectContext | null = null, ppicks: ProjectPick[] = [];
   const gstate = new Map<string, GuideState>();
   const gkey = (m: Hit) => m.guide!.id + '@' + m.start;
+  /** Which option the writer picked for a phrase, and how they changed a recipe. Keyed by the phrase so edits elsewhere keep them. */
+  const hkey = (m: Hit) => m.kind + ':' + m.phrase.toLowerCase();
+  const choice = new Map<string, number>();
+  const rstate = new Map<string, RecipeChoice & { skip: string[]; extra: string[]; intensity: number }>();
+  const rget = (m: Hit) => { const k = hkey(m); if (!rstate.has(k)) rstate.set(k, { skip: [], extra: [], intensity: 3 }); return rstate.get(k)!; };
+  const picked = (m: Hit) => m.terms[Math.min(choice.get(hkey(m)) || 0, m.terms.length - 1)]!;
+  /** A term waiting for the writer to point at the phrase it belongs to. */
+  let pending: Term | null = null;
+  let lastSel: [number, number] = [0, 0];
 
   function rebuildProject() {
     const x = project.extra || {};
-    const base = buildContext({ name: project.name, brief: project.brief, source: project.source, medium: x.medium, moods: x.moods, styles: x.styles, pace: x.pace, avoid: x.avoid, removed: project.removed }, terms);
+    const brief = [project.brief, ...project.docs.map(d => d.text)].filter(x => x.trim()).join('\n\n');
+    const base = buildContext({ name: project.name, brief, source: project.source, medium: x.medium, moods: x.moods, styles: x.styles, pace: x.pace, avoid: x.avoid, removed: project.removed }, terms);
     base.medium = base.medium.filter(m => !project.removed.includes('medium:' + m));
     base.avoid = base.avoid.filter(id => !project.unavoid.includes(id));
     const has = base.brief.trim() || base.medium.length || base.moods.length || base.styles.length || base.avoid.length;
@@ -76,6 +105,7 @@ export function renderCoach(main: HTMLElement): () => void {
   }
   function drawProject() {
     $<HTMLInputElement>('projName').value = project.name;
+    $('docs').innerHTML = project.docs.map((d, i) => `<div class="doc"><div><b>${esc(d.name)}</b><span class="small muted">${esc(d.source === 'agent-handoff' ? 'Handoff from AI agent' : d.source === 'bin-wizard' ? 'Bin Wizard project' : 'Context document')}${d.kept.length ? ' · used ' + esc(d.kept.join(', ')) : ''}${d.dropped.length ? ' · skipped ' + esc(d.dropped.join(', ')) : ''}</span></div><button class="chip__x" type="button" data-doc="${i}" aria-label="Remove ${esc(d.name)}">×</button></div>`).join('');
     if (document.activeElement !== $('projText')) $<HTMLTextAreaElement>('projText').value = project.brief;
     if (!pctx) { $('params').innerHTML = ''; $('picksWrap').hidden = true; $('projSum').textContent = 'Add a brief or style guide so suggestions fit your project'; return; }
     const chip = (label: string, key: string, cls = '') => `<span class="chip ${cls}">${esc(label)}<button class="chip__x" type="button" data-rm="${esc(key)}" aria-label="Remove ${esc(label)}">×</button></span>`;
@@ -98,12 +128,20 @@ export function renderCoach(main: HTMLElement): () => void {
     if (t.startsWith('{')) {
       try {
         const j = JSON.parse(t);
-        project = { name: j.name || name || '', brief: [j.brief, j.styleGuide].filter(Boolean).join('\n\n'), source: j.source || 'bin-goblin', removed: [], unavoid: [], extra: { medium: j.medium, moods: j.moods, styles: j.styles, pace: j.pace, avoid: j.avoid } };
+        project = { name: j.name || name || '', brief: [j.brief, j.styleGuide].filter(Boolean).join('\n\n'), source: j.source || 'bin-wizard', removed: [], unavoid: [], docs: project.docs, extra: { medium: j.medium, moods: j.moods, styles: j.styles, pace: j.pace, avoid: j.avoid } };
         rebuildProject(); analyse(); toast('Project loaded' + (j.source ? ' from ' + j.source : '')); return;
       } catch { toast("That JSON file couldn't be read"); return; }
     }
     project = { ...project, name: project.name || name || '', brief: t, source: 'upload', removed: [], unavoid: [] };
     rebuildProject(); analyse(); toast('Brief loaded');
+  }
+  function addHandoff(text: string, name?: string) {
+    if (!text.trim()) return toast('Paste or upload a handoff document first');
+    const h = parseHandoff(text, name || 'Agent handoff');
+    if (!h.text.trim()) return toast("Couldn't find any creative direction in that document");
+    project.docs = [...project.docs.filter(d => d.name !== h.name), { name: h.name, source: 'agent-handoff', text: h.text, kept: h.kept, dropped: h.dropped }];
+    if (!project.name) project.name = h.name;
+    rebuildProject(); analyse(); toast('Handoff added: ' + h.name);
   }
 
   function drawLevel() {
@@ -121,12 +159,49 @@ export function renderCoach(main: HTMLElement): () => void {
     bd.scrollTop = ta.scrollTop;
   }
 
-  const recipeItem = ([id, note]: [string | null, string]) => {
+  const recipeItem = (m: Hit, [id, note]: [string | null, string]) => {
     const t = id ? byId.get(id) : undefined;
     const [title, ...rest] = note.split(':');
-    return `<div class="ritem">${t ? slot(t, 'sm') : '<div class="nodemo">no term yet</div>'}<div>${t ? `<a href="${termLink(t)}"><b>${esc(t.name)}</b></a>${esc(note)}` : `<b>${esc(title)}</b>${esc(rest.join(':').trim() || note)}`}</div></div>`;
+    const off = !!t && rget(m).skip.includes(t.id);
+    const ctl = t ? `<button class="ritem__x" type="button" data-rtoggle="${esc(t.id)}" aria-pressed="${!off}" aria-label="${off ? 'Add back' : 'Remove'} ${esc(t.name)}">${off ? '+' : '×'}</button>` : '';
+    return `<div class="ritem${off ? ' is-off' : ''}">${t ? slot(t, 'sm') : '<div class="nodemo">no term yet</div>'}<div>${t ? `<a href="${termLink(t)}"><b>${esc(t.name)}</b></a>${esc(note)}` : `<b>${esc(title)}</b>${esc(rest.join(':').trim() || note)}`}</div>${ctl}</div>`;
   };
-  const recipeHTML = (r: Recipe, i: number) => `<div class="stack"><div>A recipe for <q>${esc(matches[i]!.phrase)}</q></div><h3>${esc(r.goal)}</h3><div class="muted small">${esc(r.medium)}</div>${r.phases.map(ph => `<div class="rphase"><h4>${esc(ph.name)}</h4><div class="ritems">${ph.items.map(recipeItem).join('')}</div></div>`).join('')}<div class="row"><button class="btn btn--primary btn--sm" type="button" data-act="recipe" data-r="${esc(r.id)}">Add recipe to prompt</button></div></div>`;
+  function recipeHTML(m: Hit, i: number) {
+    const r: Recipe = m.recipe!, st = rget(m);
+    const extra = st.extra.map(id => byId.get(id)).filter((t): t is Term => !!t);
+    const clause = recipeClause(r, terms, st);
+    return `<div class="stack"><div class="small">A recipe for <q>${esc(m.phrase)}</q></div><h3>${esc(r.goal)}</h3><div class="muted small">${esc(r.medium)}. Remove any step you don't want, or add your own.</div>
+      ${r.phases.map(ph => `<div class="rphase"><h4>${esc(ph.name)}</h4><div class="ritems">${ph.items.map(it => recipeItem(m, it)).join('')}</div></div>`).join('')}
+      <div class="rphase"><h4>Your additions</h4><div class="ritems">${extra.map(t => `<div class="ritem">${slot(t, 'sm')}<div><a href="${termLink(t)}"><b>${esc(t.name)}</b></a>${esc(t.desc)}</div><button class="ritem__x" type="button" data-rdrop="${esc(t.id)}" aria-label="Remove ${esc(t.name)}">×</button></div>`).join('')}</div>
+        <div class="radd"><input class="field" type="text" list="termNames" data-radd="${i}" placeholder="Add a step: type a term, like dutch angle" aria-label="Add a step to this recipe"><button class="btn btn--ghost btn--sm" type="button" data-raddgo="${i}">Add</button></div></div>
+      <div class="rint"><label for="rint${i}"><b>Intensity</b> <span>${esc(INTENSITY[st.intensity - 1]!)}</span></label><input type="range" id="rint${i}" min="1" max="5" step="1" value="${st.intensity}" data-rint="${i}" aria-valuetext="${esc(INTENSITY[st.intensity - 1]!)}"><div class="rint__ends small muted"><span>Subtle</span><span>Extreme</span></div></div>
+      <div class="gres"><div>Your prompt would say: <q>${esc(m.phrase)} (${esc(clause)})</q></div>
+      <div class="row"><button class="btn btn--primary btn--sm" type="button" data-act="recipe" data-i="${i}">Add to “${esc(short(m.phrase))}”</button></div></div></div>`;
+  }
+  const short = (p: string) => (p.length > 28 ? p.slice(0, 26).trimEnd() + '…' : p);
+  const lead = (m: Hit) => (m.kind === 'goal' ? `To <q>${esc(m.phrase)}</q>, try` : m.kind === 'pair' ? `<q>${esc(m.phrase)}</q> sounds like` : `<q>${esc(m.phrase)}</q> could be`);
+  function termHTML(m: Hit, i: number, k: number) {
+    const j = Math.min(choice.get(hkey(m)) || 0, m.terms.length - 1), t = m.terms[j]!;
+    const alts = m.terms.length > 1 ? `<div class="alts" role="group" aria-label="Options for ${esc(m.phrase)}">${m.terms.map((x, n) => `<button class="chip chip--brand" type="button" data-pick="${i}" data-j="${n}" aria-pressed="${n === j}">${esc(x.name)}</button>`).join('')}</div>` : '';
+    const rel = (t.related || []).map(id => byId.get(id)).filter((x): x is Term => !!x).slice(0, 5);
+    return `<div class="card sug sug--${m.kind} enter${i === active ? ' is-active' : ''}" data-i="${i}" style="--i:${k}">
+      <div class="small sug__lead">${lead(m)}${m.terms.length > 1 ? ` <span class="muted">· ${m.terms.length} options</span>` : ''}</div>
+      ${alts}
+      <div class="sug__media">${slot(t)}</div>
+      <a class="sug__term" href="${termLink(t)}">${esc(t.name)}</a>
+      <details class="sug__more"><summary>More details</summary>
+        <p>${esc(t.desc)}</p>
+        <div class="why"><b>Why it fits:</b> ${esc((m.why[j] || []).join(' · ') || 'It matches your wording.')}</div>
+        ${t.aliases.length ? `<div class="small"><b>Also called:</b> ${esc(t.aliases.slice(0, 6).join(', '))}</div>` : ''}
+        ${t.tools.length ? `<div class="small"><b>Where you'll find it:</b> ${esc(t.tools.join(', '))}</div>` : ''}
+        ${rel.length ? `<div class="small"><b>Goes with:</b> ${rel.map(x => `<a href="${termLink(x)}">${esc(x.name)}</a>`).join(', ')}</div>` : ''}
+        <div class="small"><b>Example prompt:</b> ${esc(t.snippet)}</div>
+        <div class="row"><a class="btn btn--ghost btn--sm" href="${termLink(t)}">Open the full page</a><button class="btn btn--ghost btn--sm" type="button" data-act="snip" data-i="${i}" data-j="${j}">Copy example</button></div>
+      </details>
+      <div class="gres"><div>Your prompt would say: <q>${esc(weave(m.phrase, m, t))}</q></div>
+      <div class="row"><button class="btn btn--primary btn--sm" type="button" data-act="swap" data-i="${i}" data-j="${j}">Add to “${esc(short(m.phrase))}”</button></div></div>
+    </div>`;
+  }
 
   function guideHTML(m: Hit, i: number) {
     const g = m.guide!, st = gstate.get(gkey(m)) || {};
@@ -146,29 +221,31 @@ export function renderCoach(main: HTMLElement): () => void {
   }
 
   function drawSugs() {
-    const n = matches.reduce((a, m) => a + (m.kind === 'recipe' || m.kind === 'guide' ? 1 : m.terms.length), 0);
-    $('sgTitle').textContent = n ? `${n} suggestion${n > 1 ? 's' : ''}` : 'Suggestions';
-    let k = 0;
+    const n = matches.length;
+    $('sgTitle').textContent = n ? `${n} phrase${n > 1 ? 's' : ''} to sharpen` : 'Suggestions';
+    const open = new Set([...main.querySelectorAll<HTMLDetailsElement>('.sug__more[open]')].map(d => d.closest<HTMLElement>('.card')!.dataset.i));
     $('sugs').innerHTML = n ? matches.map((m, i) => m.kind === 'guide' ? guideHTML(m, i)
-      : m.kind === 'recipe' ? `<div class="card rcard enter${i === active ? ' is-active' : ''}" data-i="${i}" style="--i:${k++}">${recipeHTML(m.recipe!, i)}</div>`
-      : m.terms.map((t, j) => `
-      <div class="card sug sug--${m.kind} enter${i === active ? ' is-active' : ''}" data-i="${i}" style="--i:${k++}">
-        ${slot(t, 'sm')}
-        <div>
-          <div class="small">${m.kind === 'goal' ? `To <q>${esc(m.phrase)}</q>, try` : m.kind === 'pair' ? `<q>${esc(m.phrase)}</q> sounds like` : `<q>${esc(m.phrase)}</q> could be`}</div>
-          <a class="sug__term" href="${termLink(t)}">${esc(t.name)}</a>
-          <p>${esc(t.desc)}</p>
-          <div class="why"><b>Why:</b> ${esc((m.why[j] || []).join(' · '))}</div>
-          <div class="row"><button class="btn btn--primary btn--sm" type="button" data-act="swap" data-i="${i}" data-j="${j}">${m.kind === 'term' ? `Use “${esc(t.swap)}”` : `Add “${esc(addition(m, t))}”`}</button><button class="btn btn--ghost btn--sm" type="button" data-act="snip" data-i="${i}" data-j="${j}">Copy snippet</button></div>
-        </div>
-      </div>`).join('')).join('')
+      : m.kind === 'recipe' ? `<div class="card rcard enter${i === active ? ' is-active' : ''}" data-i="${i}" style="--i:${i}">${recipeHTML(m, i)}</div>`
+      : termHTML(m, i, i)).join('')
       : '<div class="empty">No vague motion phrases or goals found yet. Try words like bounces, fades into, look powerful, feel lonely or show how huge.</div>';
+    for (const i of open) main.querySelector<HTMLDetailsElement>(`.sugs > [data-i="${i}"] .sug__more`)?.setAttribute('open', '');
+  }
+  /** Redraw one card in place (keeps the list from jumping while the writer picks options). */
+  function drawCard(i: number) {
+    const m = matches[i]!, old = main.querySelector<HTMLElement>(`.sugs > [data-i="${i}"]`);
+    if (!old) return drawSugs();
+    const wasOpen = !!old.querySelector('.sug__more[open]');
+    const tmp = document.createElement('div');
+    tmp.innerHTML = m.kind === 'recipe' ? `<div class="card rcard${i === active ? ' is-active' : ''}" data-i="${i}">${recipeHTML(m, i)}</div>` : termHTML(m, i, 0).replace(' enter', '');
+    const card = tmp.firstElementChild as HTMLElement;
+    if (wasOpen) card.querySelector('.sug__more')?.setAttribute('open', '');
+    old.replaceWith(card);
   }
 
   function grow() { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; }
   function analyse() {
     grow();
-    matches = find(ta.value, terms, { triggers, recipes, guides, level, project: pctx, projectPicks: ppicks });
+    matches = padOptions(find(ta.value, terms, { triggers, recipes, guides, level, project: pctx, projectPicks: ppicks, max: OPTIONS }), terms, OPTIONS, pctx?.avoid, triggers, ta.value);
     if (active >= matches.length) active = -1;
     drawBackdrop(); drawSugs(); save('prompt', ta.value);
   }
@@ -183,16 +260,51 @@ export function renderCoach(main: HTMLElement): () => void {
     const p = ta.selectionStart;
     setActive(matches.findIndex(m => p >= m.start && p <= m.end), true);
   }
-  function addRecipe(id: string) {
-    const r = recipes.find(x => x.id === id)!;
-    ta.value = ta.value.trimEnd() + '\n\n' + recipeSentence(r, terms);
-    active = -1; analyse(); toast('Recipe added: ' + r.goal);
+  function addRecipe(i: number) {
+    const m = matches[i]!;
+    ta.value = weaveRecipe(ta.value, m, terms, rget(m));
+    active = -1; analyse(); toast('Recipe added to “' + short(m.phrase) + '”');
+  }
+  /** Tie a term to the phrase the writer points at, or ask them to point at one. */
+  function attach(t: Term) {
+    const [s0, s1] = lastSel;
+    if (s1 > s0 && ta.value.slice(s0, s1).trim()) return attachAt(t, s0, s1);
+    pending = t;
+    $('pendingText').innerHTML = `<b>${esc(t.name)}</b>: ${SEL_NOTE}`;
+    $('pending').hidden = false; ta.focus();
+  }
+  function attachAt(t: Term, s0: number, s1: number) {
+    const v = ta.value;
+    while (s0 < s1 && /\s/.test(v[s0]!)) s0++;
+    while (s1 > s0 && /\s/.test(v[s1 - 1]!)) s1--;
+    const phrase = v.slice(s0, s1);
+    const hit = { kind: 'goal', phrase, start: s0, end: s1, terms: [t], why: [] } as unknown as Hit;
+    ta.value = apply(v, [{ hit, term: t }]);
+    cancelPending(); lastSel = [0, 0]; active = -1; analyse(); toast(t.name + ' added to “' + short(phrase) + '”');
+  }
+  function cancelPending() { pending = null; $('pending').hidden = true; }
+  /** The word under the caret, for a click with no selection. */
+  function wordAt(p: number): [number, number] {
+    const v = ta.value; let a = p, b = p;
+    while (a > 0 && /[\w'’-]/.test(v[a - 1]!)) a--;
+    while (b < v.length && /[\w'’-]/.test(v[b]!)) b++;
+    return [a, b];
+  }
+  function onSelect() {
+    lastSel = [ta.selectionStart, ta.selectionEnd];
+    if (!pending) return;
+    let [a, b] = lastSel;
+    if (a === b) [a, b] = wordAt(a);
+    if (b > a) attachAt(pending, a, b);
   }
 
   ta.addEventListener('input', analyse);
   ta.addEventListener('scroll', () => { bd.scrollTop = ta.scrollTop; });
   ta.addEventListener('click', caretCheck);
   ta.addEventListener('keyup', caretCheck);
+  ta.addEventListener('mouseup', onSelect);
+  ta.addEventListener('keyup', e => { if (e.shiftKey || !pending) lastSel = [ta.selectionStart, ta.selectionEnd]; if (pending && e.key === 'Enter') onSelect(); if (e.key === 'Escape') cancelPending(); });
+  $('pendingX').addEventListener('click', cancelPending);
   const ro = new ResizeObserver(() => { bd.style.height = ta.offsetHeight + 'px'; });
   ro.observe(ta);
   const onResize = () => grow();
@@ -216,17 +328,46 @@ export function renderCoach(main: HTMLElement): () => void {
       ta.value = ta.value.slice(0, m.start) + m.phrase + ' (' + r.text + ')' + ta.value.slice(m.end);
       gstate.delete(gkey(m)); active = -1; analyse(); toast('Prompt updated'); return;
     }
-    if (d.act === 'recipe') { addRecipe(d.r!); return; }
+    if (d.pick != null) { choice.set(hkey(matches[+d.pick]!), +d.j!); active = +d.pick; drawCard(+d.pick); return; }
+    const card = b.closest<HTMLElement>('.sugs > .card'), ci = card ? +card.dataset.i! : -1;
+    if (d.rtoggle != null) { const st = rget(matches[ci]!); st.skip = st.skip.includes(d.rtoggle) ? st.skip.filter(x => x !== d.rtoggle) : [...st.skip, d.rtoggle]; drawCard(ci); return; }
+    if (d.rdrop != null) { const st = rget(matches[ci]!); st.extra = st.extra.filter(x => x !== d.rdrop); drawCard(ci); return; }
+    if (d.raddgo != null) { addStep(+d.raddgo); return; }
+    if (d.act === 'recipe') { addRecipe(+d.i!); return; }
+    if (d.act !== 'swap' && d.act !== 'snip') return;
     const hit = matches[+d.i!]!, term = hit.terms[+d.j!]!;
-    if (d.act === 'swap') { ta.value = apply(ta.value, [{ hit, term }]); active = -1; analyse(); toast('Added ' + term.name); }
-    else copy(term.snippet, 'Snippet');
+    if (d.act === 'swap') { ta.value = apply(ta.value, [{ hit, term }]); active = -1; analyse(); toast(term.name + ' added to “' + short(hit.phrase) + '”'); }
+    else copy(term.snippet, 'Example');
+  });
+  const byName = new Map<string, Term>();
+  for (const t of terms) { byName.set(t.name.toLowerCase(), t); for (const a of t.aliases) if (!byName.has(a.toLowerCase())) byName.set(a.toLowerCase(), t); }
+  function addStep(i: number) {
+    const input = main.querySelector<HTMLInputElement>(`[data-radd="${i}"]`); if (!input) return;
+    const q = input.value.trim().toLowerCase();
+    const t = byName.get(q) || terms.find(x => x.name.toLowerCase().startsWith(q)) || terms.find(x => x.name.toLowerCase().includes(q));
+    if (!q || !t) return toast(q ? 'No term called “' + input.value.trim() + '”' : 'Type a term to add');
+    const st = rget(matches[i]!);
+    if (!st.extra.includes(t.id)) st.extra.push(t.id);
+    st.skip = st.skip.filter(x => x !== t.id);
+    drawCard(i); main.querySelector<HTMLInputElement>(`[data-radd="${i}"]`)?.focus();
+  }
+  $('sugs').addEventListener('keydown', e => { const el = e.target as HTMLElement; if (el.dataset.radd != null && e.key === 'Enter') { e.preventDefault(); addStep(+el.dataset.radd); } });
+  $('sugs').addEventListener('input', e => {
+    const el = e.target as HTMLInputElement; if (el.dataset.rint == null) return;
+    const i = +el.dataset.rint, m = matches[i]!, st = rget(m);
+    st.intensity = +el.value;
+    const card = el.closest<HTMLElement>('.card')!, word = INTENSITY[st.intensity - 1]!;
+    card.querySelector('.rint label span')!.textContent = word; el.setAttribute('aria-valuetext', word);
+    card.querySelector('.gres q')!.textContent = m.phrase + ' (' + recipeClause(m.recipe!, terms, st) + ')';
   });
   $('sugs').addEventListener('pointerover', e => { const s = (e.target as HTMLElement).closest<HTMLElement>('.sugs > .card'); if (s) setActive(+s.dataset.i!, false); });
   $('applyAll').addEventListener('click', () => {
     if (!matches.length) return toast('Nothing to apply');
     const n = matches.length;
-    ta.value = apply(ta.value, matches.filter(h => h.kind !== 'recipe' && h.kind !== 'guide').map(hit => ({ hit, term: hit.terms[0]! })));
-    for (const h of matches.filter(h => h.kind === 'recipe')) ta.value = ta.value.trimEnd() + '\n\n' + recipeSentence(h.recipe!, terms);
+    for (const h of [...matches].sort((a, b) => b.start - a.start)) {
+      if (h.kind === 'recipe') ta.value = weaveRecipe(ta.value, h, terms, rget(h));
+      else if (h.kind !== 'guide') ta.value = apply(ta.value, [{ hit: h, term: picked(h) }]);
+    }
     active = -1; analyse(); toast(`${n} suggestion${n > 1 ? 's' : ''} applied`);
   });
   $('copyPrompt').addEventListener('click', () => copy(ta.value, 'Prompt'));
@@ -253,11 +394,27 @@ export function renderCoach(main: HTMLElement): () => void {
   });
   $('picks').addEventListener('click', e => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('button[data-add]'); if (!b) return;
-    const t = byId.get(b.dataset.add!)!;
-    ta.value = ta.value.trimEnd() + (ta.value.trim() ? ' ' : '') + t.snippet; active = -1; analyse(); toast('Added ' + t.name);
+    attach(byId.get(b.dataset.add!)!);
   });
-  // Bin Goblin (or any host page) can hand over a project: postMessage({type: 'motion-lingo:project', project: {...}})
-  const onMsg = (e: MessageEvent) => { const d = e.data; if (d && d.type === 'motion-lingo:project' && d.project && typeof d.project === 'object') loadProjectText(JSON.stringify({ source: 'bin-goblin', ...d.project })); };
+  $('docs').addEventListener('click', e => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('button[data-doc]'); if (!b) return;
+    project.docs.splice(+b.dataset.doc!, 1); rebuildProject(); analyse();
+  });
+  $('askCopy').addEventListener('click', () => copy(HANDOFF_ASK, 'The ask'));
+  $('hoAdd').addEventListener('click', () => { const el = $<HTMLTextAreaElement>('hoText'); addHandoff(el.value); if (project.docs.length) el.value = ''; });
+  $('hoFileBtn').addEventListener('click', () => $('hoFile').click());
+  $('hoFile').addEventListener('change', async e => {
+    const input = e.target as HTMLInputElement;
+    for (const f of input.files || []) { if (f.size > 2e6) { toast(f.name + ' is too big. Paste the parts that matter instead.'); continue; } addHandoff(await f.text(), f.name.replace(/\.[^.]+$/, '')); }
+    input.value = '';
+  });
+  // Bin Wizard (or any host page) can hand over a project: postMessage({type: 'motion-lingo:project', project: {...}}),
+  // or an AI agent's handoff document: postMessage({type: 'motion-lingo:handoff', name, text})
+  const onMsg = (e: MessageEvent) => {
+    const d = e.data; if (!d || typeof d !== 'object') return;
+    if (d.type === 'motion-lingo:project' && d.project && typeof d.project === 'object') loadProjectText(JSON.stringify({ source: 'bin-wizard', ...d.project }));
+    if (d.type === 'motion-lingo:handoff' && typeof d.text === 'string') addHandoff(d.text, typeof d.name === 'string' ? d.name : undefined);
+  };
   addEventListener('message', onMsg);
 
   ta.value = load('prompt', SAMPLE);

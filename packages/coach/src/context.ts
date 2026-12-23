@@ -1,5 +1,5 @@
 /* Project context: reads a project brief or style guide and turns it into parameters the coach uses.
-   The project format is also what Bin Goblin hands over (see docs/project-context.md). */
+   The project format is also what Bin Wizard hands over (see docs/project-context.md). */
 import type { Medium, Term } from '@motion-lingo/catalog';
 
 export type ParamKind = 'mood' | 'style' | 'pace';
@@ -47,7 +47,7 @@ function found(src: string, text: string): string[] {
   return [...out];
 }
 
-/** A project as handed over by a person, a file or Bin Goblin. Only brief or styleGuide is needed. */
+/** A project as handed over by a person, a file, an AI agent handoff or Bin Wizard. Only brief or styleGuide is needed. */
 export interface Project {
   name?: string;
   source?: string;
@@ -162,4 +162,41 @@ export function projectPicks(ctx: ProjectContext, terms: Term[]): ProjectPick[] 
     });
   }
   return [...score.values()].sort((a, b) => b.pts - a.pts);
+}
+
+/** What a handoff document from an AI agent project (Claude Projects, Claude Code, ChatGPT, Cursor and so on)
+    contributes: its title and the parts that describe the creative work. Set-up, code and file lists are dropped. */
+export interface Handoff { name: string; text: string; kept: string[]; dropped: string[] }
+
+const KEEP = /goal|aim|purpose|overview|summary|brief|context|background|vision|concept|story|script|audience|tone|mood|style|look|feel|brand|visual|design|motion|animation|music|sound|deliverable|requirement|constraint|avoid|don'?t|decision|direction|reference|scope|creative|shot|scene|edit/i;
+const DROP = /setup|set-up|install|environment|dependenc|code|file|folder|repo|command|api|test|bug|todo|log|changelog|credential|secret|token/i;
+
+export function parseHandoff(raw: string, fallbackName = 'Agent handoff'): Handoff {
+  const text = raw.replace(/\r\n?/g, '\n').trim();
+  if (text.startsWith('{')) {
+    try {
+      const j = JSON.parse(text) as Record<string, unknown>;
+      const pick = Object.entries(j).filter(([k, v]) => typeof v === 'string' && KEEP.test(k) && !DROP.test(k));
+      const name = String(j.name || j.title || j.project || fallbackName);
+      return { name, text: pick.map(([, v]) => v as string).join('\n\n'), kept: pick.map(([k]) => k), dropped: Object.keys(j).filter(k => !pick.some(([p]) => p === k)) };
+    } catch { /* not JSON after all: read it as text */ }
+  }
+  const noCode = text.replace(/```[\s\S]*?```/g, '').replace(/`[^`]*`/g, '');
+  const lines = noCode.split('\n');
+  const title = lines.find(l => /^#\s+\S/.test(l))?.replace(/^#\s+/, '').trim();
+  const sections: { head: string; body: string[] }[] = [{ head: '', body: [] }];
+  for (const l of lines) {
+    const h = /^#{2,6}\s+(.*)$/.exec(l) || /^\*\*(.+?)\*\*:?\s*$/.exec(l.trim());
+    if (h) sections.push({ head: h[1]!.trim(), body: [] });
+    else if (!/^#\s/.test(l)) sections[sections.length - 1]!.body.push(l);
+  }
+  const kept: string[] = [], dropped: string[] = [], out: string[] = [];
+  for (const s of sections) {
+    const body = s.body.join('\n').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/^\s*[-*+]\s+/gm, '').replace(/\|/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+    if (!body) continue;
+    const keep = !s.head || (KEEP.test(s.head) && !DROP.test(s.head)) || (!DROP.test(s.head) && sections.length <= 2);
+    (keep ? kept : dropped).push(s.head || 'Intro');
+    if (keep) out.push(body);
+  }
+  return { name: title || fallbackName, text: out.join('\n\n'), kept, dropped };
 }

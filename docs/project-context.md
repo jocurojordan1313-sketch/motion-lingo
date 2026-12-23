@@ -1,19 +1,22 @@
-# Motion lingo project context format
+# Chamotion Lingo project context format
 
-Motion lingo reads a project brief or style guide and uses it to choose and explain suggestions.
-Bin Goblin (or any app) can hand a project over in this format.
+Chamotion Lingo reads a project brief or style guide and uses it to choose and explain suggestions.
+Bin Wizard (or any app) can hand a project over in this format.
 
 ## Ways to hand it over
 1. **Upload a file.** A `.json` file in the format below, or a plain `.txt` / `.md` brief.
-2. **Embedded.** When Motion lingo runs inside Bin Goblin, post a message to its frame:
+2. **Embedded.** When Motion lingo runs inside Bin Wizard, post a message to its frame:
    `frame.contentWindow.postMessage({ type: 'motion-lingo:project', project: {...} }, '*')`
 3. **Paste.** Paste the brief or style guide into the Project context box.
+4. **Handoff document from an AI agent.** Ask the agent working on the project (Claude Projects, Claude Code, ChatGPT, Cursor and so on) for a handoff document; the app has a "Copy the ask" button with the wording. Upload or paste it under *Handoff document from AI agent*, or post it to the frame:
+   `frame.contentWindow.postMessage({ type: 'motion-lingo:handoff', name: 'Rust Knight trailer', text: '# ...markdown...' }, '*')`
+   Several documents can be added. `parseHandoff()` in `packages/coach/src/context.ts` keeps sections about the goal, audience, tone, mood, style, references, deliverables and things to avoid, and drops code blocks and sections about set-up, files, repos, tests and logs. JSON handoffs work too: string fields with those names are kept.
 
 ## Format
 ```json
 {
   "name": "Rust Knight trailer",
-  "source": "bin-goblin",
+  "source": "bin-wizard",
   "brief": "What the project is, who it's for, length, platforms.",
   "styleGuide": "Look, mood, palette, references, do's and don'ts.",
   "medium": ["game", "video"],

@@ -94,3 +94,21 @@ export const extraAliases: Record<string, string[]> = {
   beauty: ['de-aging', 'digital de-aging', 'beautifying'],
   grainmatch: ['denoise and regrain', 'regrain'],
 };
+
+// More everyday phrasings, so one vague phrase can offer every term the writer might mean.
+// Each must be a genuine reading of the phrase, never an opposite or a neighbour.
+export const extraCues: Record<string, string[]> = {
+  typewriter: ['(?:letters?|words?|text|characters?)\\b[^.!?\\n]{0,25}\\bone by one'],
+  characteroffset: ['(?:letters?|words?|text|title|characters?)\\b[^.!?\\n]{0,25}\\bone by one'],
+  textreveal: ['(?:letters?|words?|text|characters?)\\b[^.!?\\n]{0,25}\\bone by one', '(?:title|text|words?|letters?) (?:slides?|rises?|moves?) (?:up|in)'],
+  cushion: ['slows? down (?:at|towards?|near) the end'],
+  easeoutexpo: ['slows? down (?:at|towards?|near) the end'],
+  jumptowhip: ['(?:slides?|moves?|swings?|pans?) away (?:really |very |super )?(?:fast|quickly)'],
+  motionblur: ['(?:slides?|moves?|swings?|pans?) away (?:really |very |super )?(?:fast|quickly)'],
+  fadethrough: ['fades? into (?:the )?(?:next|end|another|a new)'],
+  lumafade: ['fades? into (?:the )?(?:next|end|another|a new)'],
+  softfocus: ['dreamy', 'dream-?like'],
+  diffusion: ['dreamy', 'dream-?like'],
+  halation: ['dreamy', 'dream-?like'],
+  bokehballs: ['background (?:is )?blurr?(?:y|ed)', 'blurr?y background']
+};

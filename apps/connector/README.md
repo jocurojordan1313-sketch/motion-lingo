@@ -42,13 +42,20 @@ Claude Desktop: Settings > Developer > Edit config, then add:
 
 ## Use it in claude.ai (remote connector, hosted free on Cloudflare Workers)
 
-`src/worker.ts` is the same connector for Cloudflare Workers (config in `wrangler.toml`). The Workers Free plan
-needs no card and never bills: past 100,000 requests a day, extra requests fail until midnight UTC.
+`src/worker.ts` is the same connector for Cloudflare Workers (config in `wrangler.toml` at the repo root, so a
+clean `npm ci` installs the whole workspace). The Workers Free plan needs no card and never bills: past
+100,000 requests a day, extra requests fail until midnight UTC.
 
+**Deploy from GitHub (no terminal).** Cloudflare dashboard > Workers & Pages > Create application > Import a
+repository > pick this repo. Project name `motion-lingo` (must match `name` in `wrangler.toml`), Build command
+blank, Deploy command `npx wrangler deploy`, Root directory blank (the repo root). Every push to `main` redeploys.
+Optional build watch paths: `apps/connector/*`, `packages/catalog/*`, `packages/coach/*`, `wrangler.toml`, `package-lock.json`.
+
+**Or deploy by hand.**
 1. Make a free account at https://dash.cloudflare.com/sign-up.
 2. From the repo folder on your computer: `npm install`, then `npx wrangler login`
    (opens the browser to approve), then `npm run deploy -w @motion-lingo/connector`. It prints the address,
-   like `https://chamotion-lingo.<your-name>.workers.dev`.
+   like `https://motion-lingo.<your-name>.workers.dev`.
 3. In claude.ai: Customize > Connectors > + Add > Add custom connector. Name it Chamotion Lingo, paste the
    address with `/mcp` on the end, choose "No sign in", then Add.
 
