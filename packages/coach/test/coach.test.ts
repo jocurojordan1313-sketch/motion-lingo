@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { areas, guides, recipes, strength, terms, triggers } from '@motion-lingo/catalog';
-import { apply, buildContext, buildGuide, find, projectPicks, type Level } from '../src/index.ts';
+import { COMPACT_KEY, apply, buildContext, buildGuide, compact, find, guessDetail, guessSubject, projectPicks, slugName, type Level } from '../src/index.ts';
 
 const byId = new Map(terms.map(t => [t.id, t]));
 const run = (text: string, level: Level = 'balanced', extra = {}) => find(text, terms, { triggers, recipes, guides, level, ...extra });
@@ -129,5 +129,38 @@ describe('options per phrase', () => {
     expect(t).toContain('easing');
     expect(t).not.toContain('linear');
     expect((await opts('Cards show up one by one.'))[0]!.terms.map(x => x.id)).toEqual(['stagger']);
+  });
+});
+
+describe('compact form', () => {
+  const S = 'The letters show up one by one, then a ball drops in, squishes when it lands, and the title slides up. When the hero punches the robot, I want the hit to feel hard. I want them to look powerful. The camera slides away really fast to the next shot, which fades into the end card. The ending should feel lonely and a little dreamy.';
+  const hits = find(S, terms, { triggers, recipes, guides, max: 4 }).filter(h => h.kind !== 'guide');
+  const picks = hits.map(h => ({ hit: h, term: h.terms[0], recipe: h.kind === 'recipe' ? { intensity: 4 } : undefined }));
+  const out = compact(S, picks, terms);
+  it('guesses the subject of each phrase', () => {
+    const sub = Object.fromEntries(hits.map(h => [h.phrase, guessSubject(S, h)]));
+    expect(sub).toMatchObject({ 'one by one': 'letters', squishes: 'ball', 'title slides up': 'title', 'hit to feel hard': 'hit', 'look powerful': 'hero', 'fades into': 'shot', dreamy: 'ending' });
+  });
+  it('writes subject(term: detail + term > term) lines under a key and the prompt', () => {
+    const lines = out.split('\n');
+    expect(lines[0]).toBe(COMPACT_KEY);
+    expect(lines[1]).toBe(S);
+    expect(lines).toContain('ball(squash-and-stretch)');
+    expect(lines).toContain('title(mask-reveal: up)');
+    expect(lines).toContain('camera(whip-pan: away)');
+    expect(lines.find(l => l.startsWith('hit('))).toMatch(/^hit\(anticipation \+ .* > hit-stop .*\)@strong$/);
+  });
+  it('lets the writer change a subject and add a detail, and merges picks on one subject', () => {
+    const t = byId.get('squashstretch') || terms.find(x => x.name === 'Squash and stretch')!;
+    const h = hits.find(x => x.phrase === 'squishes')!;
+    const o = compact(S, [{ hit: h, term: t, subject: 'title', detail: 'on landing' }, { hit: hits.find(x => x.phrase === 'title slides up')!, term: hits.find(x => x.phrase === 'title slides up')!.terms[0] }], terms, { key: false });
+    expect(o.split('\n')).toEqual([S, 'title(squash-and-stretch: on landing + mask-reveal: up)']);
+  });
+  it('reads "pops in from the left" as a detail and skips one the name already says', () => {
+    const T = 'A spinning logo pops in from the left.';
+    const [h] = find(T, terms, { triggers, recipes, guides });
+    expect(guessSubject(T, h!)).toBe('logo');
+    expect(guessDetail(h!, T, h!.terms[0])).toBe('from the left');
+    expect(slugName('Ease in / ease out (cubic)')).toBe('ease-in-ease-out');
   });
 });

@@ -187,3 +187,14 @@ a.tag:hover { background: var(--color-line); transform: translateY(var(--motion-
 .doc > div { display: grid; }
 .pending { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--color-brand); color: var(--color-on-brand, var(--color-ink)); }
 .pending[hidden] { display: none; }
+
+/* Compact form for other AI agents (Pro) */
+.pro { font-size: var(--font-size-xs, .72rem); font-weight: var(--font-weight-bold, 700); letter-spacing: .04em; text-transform: uppercase; background: var(--color-navy, #14215C); color: var(--color-yellow, #FFDD00); border-radius: 999px; padding: 1px 7px; margin-left: 6px; vertical-align: middle; }
+.compact { margin-top: var(--space-3); }
+.crows { display: grid; gap: var(--space-2); margin: var(--space-2) 0; }
+.crow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.crow input { width: 9em; min-height: 36px; padding: 4px 8px; border: var(--border-width) solid var(--color-line); border-radius: var(--radius-sm, 8px); font: inherit; background: var(--color-surface, #fff); }
+.crow .crow__d { width: 12em; }
+.crow__t { font-weight: var(--font-weight-medium); }
+.cout { white-space: pre-wrap; word-break: break-word; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .85rem; background: var(--color-surface-alt, #FFF4D6); border-radius: var(--radius-md); padding: var(--space-3); margin: 0; }
+.cout:empty { display: none; }
