@@ -1,4 +1,4 @@
-import { INTENSITY, LEVELS, apply, compact, guessDetail, guessSubject, padOptions, buildContext, buildGuide, find, guideAreas, parseHandoff, projectPicks, recipeClause, weave, weaveRecipe, type Hit, type Level, type Project, type ProjectContext, type ProjectPick, type RecipeChoice } from '@motion-lingo/coach';
+import { INTENSITY, LEVELS, apply, compact, withGlossary, guessDetail, guessSubject, padOptions, buildContext, buildGuide, find, guideAreas, parseHandoff, projectPicks, recipeClause, weave, weaveRecipe, type Hit, type Level, type Project, type ProjectContext, type ProjectPick, type RecipeChoice } from '@motion-lingo/coach';
 import type { Recipe, Term } from '@motion-lingo/catalog';
 import { sprint, startSprint, toast } from '@motion-lingo/brand';
 import { access } from '../access.ts';
@@ -62,6 +62,7 @@ export function renderCoach(main: HTMLElement): () => void {
           <button class="btn" id="copyCompact" type="button">Copy compact <span class="pro">Pro</span></button>
           <button class="btn btn--ghost" id="sample" type="button">Load sample</button>
         </div>
+        <label class="explain small"><input type="checkbox" id="explain"> Explain each term in the copy (helps small or local AI models that may not know them)</label>
         <div class="row"><b>How picky</b><div class="seg" role="group" aria-label="How picky the coach is" id="lvl">${(Object.keys(LEVELS) as Level[]).map(l => `<button class="chip" type="button" data-l="${l}">${LEVELS[l].label}</button>`).join('')}</div><span class="muted small" id="lvlNote"></span></div>
         <details class="handoff compact" id="compact">
           <summary>Compact for another AI agent <span class="pro">Pro</span></summary>
@@ -261,7 +262,10 @@ export function renderCoach(main: HTMLElement): () => void {
       return { hit: m, term, recipe: m.kind === 'recipe' ? rget(m) : undefined, subject: c.subject?.trim() || guessSubject(ta.value, m), detail: c.detail ?? (term ? guessDetail(m, ta.value, term) || '' : '') };
     });
   }
-  function compactText() { return compact(ta.value, compactPicks(), terms); }
+  function compactText() { return compact(ta.value, compactPicks(), terms, { explain: $<HTMLInputElement>('explain').checked }); }
+  /** Terms the writer added to the prompt this session, still named in it, for the explain option. */
+  const used: Term[] = [];
+  const stillUsed = () => used.filter((t, i) => used.indexOf(t) === i && ta.value.toLowerCase().includes(t.name.replace(/\s*\(.*?\)\s*$/, '').toLowerCase()));
   function drawCompact() {
     const ps = compactPicks();
     $('crows').innerHTML = ps.length ? ps.map((p, i) => `<div class="crow"><input aria-label="What “${esc(short(p.hit.phrase))}” applies to" data-csub="${i}" value="${esc(p.subject)}"><span class="crow__t">( ${esc(p.term ? p.term.name : p.hit.recipe!.goal)}${p.term ? '' : ' recipe'}</span>${p.term ? `<input class="crow__d" aria-label="Detail for ${esc(p.term.name)}" placeholder="detail, optional" data-cdet="${i}" value="${esc(p.detail || '')}">` : ''}<span class="crow__t">)</span><span class="muted small">from “${esc(short(p.hit.phrase))}”</span></div>`).join('')
@@ -296,8 +300,10 @@ export function renderCoach(main: HTMLElement): () => void {
     const p = ta.selectionStart;
     setActive(matches.findIndex(m => p >= m.start && p <= m.end), true);
   }
+  const recipeTerms = (m: Hit) => { const st = rget(m); return [...m.recipe!.phases.flatMap(p => p.items.map(([id]) => id)), ...st.extra].flatMap(id => { const t = id && !st.skip.includes(id) ? byId.get(id) : undefined; return t ? [t] : []; }); };
   function addRecipe(i: number) {
     const m = matches[i]!;
+    used.push(...recipeTerms(m));
     ta.value = weaveRecipe(ta.value, m, terms, rget(m));
     active = -1; analyse(); toast('Recipe added to “' + short(m.phrase) + '”');
   }
@@ -315,7 +321,7 @@ export function renderCoach(main: HTMLElement): () => void {
     while (s1 > s0 && /\s/.test(v[s1 - 1]!)) s1--;
     const phrase = v.slice(s0, s1);
     const hit = { kind: 'goal', phrase, start: s0, end: s1, terms: [t], why: [] } as unknown as Hit;
-    ta.value = apply(v, [{ hit, term: t }]);
+    used.push(t); ta.value = apply(v, [{ hit, term: t }]);
     cancelPending(); lastSel = [0, 0]; active = -1; analyse(); toast(t.name + ' added to “' + short(phrase) + '”');
   }
   function cancelPending() { pending = null; $('pending').hidden = true; }
@@ -372,7 +378,7 @@ export function renderCoach(main: HTMLElement): () => void {
     if (d.act === 'recipe') { addRecipe(+d.i!); return; }
     if (d.act !== 'swap' && d.act !== 'snip') return;
     const hit = matches[+d.i!]!, term = hit.terms[+d.j!]!;
-    if (d.act === 'swap') { ta.value = apply(ta.value, [{ hit, term }]); active = -1; analyse(); toast(term.name + ' added to “' + short(hit.phrase) + '”'); }
+    if (d.act === 'swap') { used.push(term); ta.value = apply(ta.value, [{ hit, term }]); active = -1; analyse(); toast(term.name + ' added to “' + short(hit.phrase) + '”'); }
     else copy(term.snippet, 'Example');
   });
   const byName = new Map<string, Term>();
@@ -402,12 +408,14 @@ export function renderCoach(main: HTMLElement): () => void {
     if (!matches.length) return toast('Nothing to apply');
     const n = matches.length;
     for (const h of [...matches].sort((a, b) => b.start - a.start)) {
-      if (h.kind === 'recipe') ta.value = weaveRecipe(ta.value, h, terms, rget(h));
-      else if (h.kind !== 'guide') ta.value = apply(ta.value, [{ hit: h, term: picked(h) }]);
+      if (h.kind === 'recipe') { used.push(...recipeTerms(h)); ta.value = weaveRecipe(ta.value, h, terms, rget(h)); }
+      else if (h.kind !== 'guide') { used.push(picked(h)); ta.value = apply(ta.value, [{ hit: h, term: picked(h) }]); }
     }
     active = -1; analyse(); toast(`${n} suggestion${n > 1 ? 's' : ''} applied`);
   });
-  $('copyPrompt').addEventListener('click', () => copy(ta.value, 'Prompt'));
+  $('copyPrompt').addEventListener('click', () => copy($<HTMLInputElement>('explain').checked ? withGlossary(ta.value, stillUsed()) : ta.value, 'Prompt'));
+  $<HTMLInputElement>('explain').checked = load<boolean>('explain', false);
+  $('explain').addEventListener('change', () => { save('explain', $<HTMLInputElement>('explain').checked); if ($<HTMLDetailsElement>('compact').open) drawCompactOut(); });
   $('copyCompact').addEventListener('click', copyCompact);
   $('compact').addEventListener('toggle', () => { if ($<HTMLDetailsElement>('compact').open) drawCompact(); });
   $('crows').addEventListener('input', e => {

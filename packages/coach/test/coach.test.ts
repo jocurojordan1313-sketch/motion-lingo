@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { areas, guides, recipes, strength, terms, triggers } from '@motion-lingo/catalog';
-import { COMPACT_KEY, apply, buildContext, buildGuide, compact, find, guessDetail, guessSubject, projectPicks, slugName, type Level } from '../src/index.ts';
+import { COMPACT_KEY, GLOSSARY_HEAD, withGlossary, apply, buildContext, buildGuide, compact, find, guessDetail, guessSubject, projectPicks, slugName, type Level } from '../src/index.ts';
 
 const byId = new Map(terms.map(t => [t.id, t]));
 const run = (text: string, level: Level = 'balanced', extra = {}) => find(text, terms, { triggers, recipes, guides, level, ...extra });
@@ -138,7 +138,7 @@ describe('compact form', () => {
   const picks = hits.map(h => ({ hit: h, term: h.terms[0], recipe: h.kind === 'recipe' ? { intensity: 4 } : undefined }));
   const out = compact(S, picks, terms);
   it('guesses the subject of each phrase', () => {
-    const sub = Object.fromEntries(hits.map(h => [h.phrase, guessSubject(S, h)]));
+    const sub = Object.fromEntries(hits.map(h => [h.phrase.replace(/^squishes.*/, 'squishes'), guessSubject(S, h)]));
     expect(sub).toMatchObject({ 'one by one': 'letters', squishes: 'ball', 'title slides up': 'title', 'hit to feel hard': 'hit', 'look powerful': 'hero', 'fades into': 'shot', dreamy: 'ending' });
   });
   it('writes subject(term: detail + term > term) lines under a key and the prompt', () => {
@@ -152,7 +152,7 @@ describe('compact form', () => {
   });
   it('lets the writer change a subject and add a detail, and merges picks on one subject', () => {
     const t = byId.get('squashstretch') || terms.find(x => x.name === 'Squash and stretch')!;
-    const h = hits.find(x => x.phrase === 'squishes')!;
+    const h = hits.find(x => x.phrase.startsWith('squishes'))!;
     const o = compact(S, [{ hit: h, term: t, subject: 'title', detail: 'on landing' }, { hit: hits.find(x => x.phrase === 'title slides up')!, term: hits.find(x => x.phrase === 'title slides up')!.terms[0] }], terms, { key: false });
     expect(o.split('\n')).toEqual([S, 'title(squash-and-stretch: on landing + mask-reveal: up)']);
   });
@@ -162,5 +162,29 @@ describe('compact form', () => {
     expect(guessSubject(T, h!)).toBe('logo');
     expect(guessDetail(h!, T, h!.terms[0])).toBe('from the left');
     expect(slugName('Ease in / ease out (cubic)')).toBe('ease-in-ease-out');
+  });
+});
+
+describe('matching by meaning, negation and the explain option', () => {
+  it('finds a term from how it is described when no cue matches', () => {
+    const h = find('The character can still jump a moment after walking off the ledge.', terms, { triggers, recipes, guides });
+    expect(h.flatMap(x => x.terms.map(t => t.id))).toContain('coyotetime');
+    expect(find('The character can still jump a moment after walking off the ledge.', terms, { triggers, recipes, guides, meaning: false }).flatMap(x => x.terms.map(t => t.id))).not.toContain('coyotetime');
+  });
+  it('never lets a meaning match replace a cue match', () => {
+    const h = find('The ball squishes and the background is blurry.', terms, { triggers, recipes, guides });
+    expect(h.map(x => x.terms[0]?.id)).toEqual(['squash', 'dof']);
+  });
+  it('stays quiet on things the writer says not to do', () => {
+    for (const s of ['I don\'t want any glitch effects.', 'No lens flares please.', 'Don\'t add any screen shake.'])
+      expect(find(s, terms, { triggers, recipes, guides })).toEqual([]);
+    expect(find('No music, but the logo should glitch in.', terms, { triggers, recipes, guides }).length).toBeGreaterThan(0);
+  });
+  it('explains each picked term once, for small models', () => {
+    const t = byId.get('squash')!;
+    expect(withGlossary('A ball, using squash and stretch.', [t, t])).toBe(`A ball, using squash and stretch.\n\n${GLOSSARY_HEAD}\n- Squash and stretch: ${t.desc}`);
+    const S = 'The ball squishes when it lands.';
+    const [h] = find(S, terms, { triggers, recipes, guides });
+    expect(compact(S, [{ hit: h!, term: h!.terms[0] }], terms, { explain: true, key: false })).toBe(`${S}\nball(squash-and-stretch)\n\n${GLOSSARY_HEAD}\n- Squash and stretch: ${t.desc}`);
   });
 });

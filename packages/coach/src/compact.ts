@@ -5,6 +5,7 @@
 import type { Recipe, Term } from '@motion-lingo/catalog';
 import type { Hit, RecipeChoice } from './find.ts';
 import { INTENSITY } from './find.ts';
+import { glossary } from './glossary.ts';
 
 export const COMPACT_KEY = 'Key: subject(term: detail + term > term) · ":" adds a detail · "+" at the same time · ">" then · "@" intensity. Apply each term to its subject.';
 
@@ -125,7 +126,21 @@ function recipeBody(recipe: Recipe, terms: Map<string, Term>, o: RecipeChoice): 
 }
 
 /** Build the compact prompt: the key, the writer's prompt, then one formula per subject. */
-export function compact(text: string, picks: CompactPick[], allTerms: Term[], opts: { key?: boolean } = {}): string {
+/** The terms a compact prompt names, in order: each pick's term, and each recipe's kept steps. */
+export function compactTerms(picks: CompactPick[], allTerms: Term[]): Term[] {
+  const byId = new Map(allTerms.map(t => [t.id, t]));
+  return [...picks].sort((a, b) => a.hit.start - b.hit.start).flatMap(p => {
+    if (p.hit.kind === 'recipe' && p.hit.recipe) {
+      const skip = new Set(p.recipe?.skip || []);
+      return [...p.hit.recipe.phases.flatMap(ph => ph.items.map(([id]) => id)), ...(p.recipe?.extra || [])].flatMap(id => (id && byId.has(id) && !skip.has(id) ? [byId.get(id)!] : []));
+    }
+    return p.term ? [p.term] : [];
+  });
+}
+
+/** Build the compact prompt: the key, the writer's prompt, one formula per subject, and (with explain) each
+    term's one-line meaning for models that may not know it. */
+export function compact(text: string, picks: CompactPick[], allTerms: Term[], opts: { key?: boolean; explain?: boolean } = {}): string {
   const byId = new Map(allTerms.map(t => [t.id, t]));
   const groups = new Map<string, { label: string; steps: { start: number; end: number; body: string }[]; intensity?: number }>();
   for (const p of [...picks].sort((a, b) => a.hit.start - b.hit.start)) {
@@ -143,5 +158,7 @@ export function compact(text: string, picks: CompactPick[], allTerms: Term[], op
   }
   const lines = [...groups.values()].filter(g => g.steps.length).map(g =>
     g.label.replace(/\s+/g, '-') + '(' + joinSteps(text, g.steps) + ')' + (g.intensity ? '@' + INTENSITY[Math.min(5, Math.max(1, Math.round(g.intensity))) - 1] : ''));
-  return [opts.key === false ? null : COMPACT_KEY, text.trim(), ...lines].filter(Boolean).join('\n');
+  const out = [opts.key === false ? null : COMPACT_KEY, text.trim(), ...lines].filter(Boolean).join('\n');
+  const g = opts.explain ? glossary(compactTerms(picks, allTerms)) : '';
+  return g ? out + '\n\n' + g : out;
 }

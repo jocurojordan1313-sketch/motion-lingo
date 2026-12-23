@@ -167,6 +167,9 @@ layers
 one (?:by|after) (?:one|another)
 one at a time
 in sequence
+(?:drops?|pops?|slides?|comes?|fades?|appears?|flies|fly|bounces?) in (?:a little |slightly |just )?after the (?:one|line|card|item|letter|word) before
+(?:line|word|card|item|icon|button)s? (?:\w+ ){0,3}(?:one after (?:another|the other)|one by one|line by line)
+in a (?:nice |little )?(?:cascade|wave|ripple)
 feel (?:polished|premium|slick)
 items?
 cards?
@@ -185,6 +188,7 @@ cards
 grid
 loading (?:placeholder|state)s?
 gr[ae]y boxes? while (?:it )?loads?
+(?:grey|gray|placeholder|blank) (?:shimmering |pulsing )?(?:boxes?|bars?|blocks?) (?:\w+ ){0,3}(?:while|until|as) (?:the )?(?:content|page|it|data) loads?
 loading
 loads
 placeholders?
@@ -239,12 +243,15 @@ starts? (?:slow|slowly|gently) and (?:ends|stops|finishes) (?:slow|slowly|gently
 slow (?:at )?(?:both|each) ends?
 (?:slowly|gently|softly) (?:appears|disappears|shows up|goes away)
 (?:fades|fade) (?:in|out|away)
+(?:sound|music|audio) fades? (?:in|out) (?:slowly|gradually|at the end)?
+(?:music|audio|sound) should fade (?:in|out)
 music
 audio
 sound
 black
 white
 (?:fade|fades) out (?:and|then) (?:the )?(?:new|next) (?:one|screen|content|page) fades in
+fades? out while the (?:next|new|other) (?:one|screen|page) fades? in
 fades? into (?:the )?(?:next|end|another|a new)
 screen
 tab
@@ -259,6 +266,7 @@ sideways scroll(?:ing)?
 reacts? (?:when|to) the (?:mouse|cursor)
 (?:spinning|rotating) (?:circle|wheel|thing) (?:while|when) (?:it )?loads?
 loading (?:circle|wheel|animation)
+(?:goes|going|spins?|spinning) (?:round|around) (?:and round )?while (?:it|the page|the app)? ?loads?
 (?:after effects|ae) animation (?:on|in|for) (?:the|my|a) (?:website|app)
 (?:lightweight|small) (?:vector )?animation file
 (?:buttons?|icons?|links?) (?:should |that )?(?:moves?|leans?|pulls?|follows?) (?:toward|towards|to) the (?:mouse|cursor)
@@ -288,12 +296,17 @@ loading bar
 (?:turn off|less|reduce) (?:the )?animations? for accessibility
 (?:things|sections|elements|cards|images|text) (?:should |will )?(?:appear|animate|fade|slide)(?: in| up)? (?:as|when) (?:you )?scroll
 animate on scroll
+reveals? as you scroll
+(?:appears?|fades? in|slides? in|floats? up) as you scroll
 (?:circle|ripple|wave) spreads? (?:out )?from where (?:you )?(?:tap|click|touch)
+ripples? (?:out )?from (?:your|the) (?:finger|tap|click|touch)
 interactive (?:vector )?(?:animation|character|mascot) (?:that )?(?:reacts|responds) to
 (?:stretches|bounces) (?:back )?(?:when|if) (?:you )?(?:drag|scroll|pull) (?:past|too far|beyond) the (?:edge|end|top)
 springs? back (?:when|after) (?:you )?(?:let go|release)
 (?:moves|plays|animates|rotates) (?:forward and back(?:ward)? )?(?:as|while|with) (?:you )?scroll
 (?:tied|linked|scrubs?) to (?:the )?scroll(?:ing)?
+(?:shrinks|grows|fades|changes|moves) as you scroll
+(?:header|nav|navbar|menu bar) (?:shrinks|collapses|hides)
 tell (?:a|the) story (?:as|while) (?:you )?scroll
 (?:next|new) (?:step|screen) slides? in (?:from the (?:right|side)|while the old (?:one )?slides out)
 steps?
@@ -334,6 +347,7 @@ stack(?:ed)? (?:of )?cards
 (?:little|small) (?:bubble|label|box) (?:appears|pops up|shows) (?:on|when you) hover
 (?:underline|pill|highlight|indicator) (?:slides|moves|glides) (?:to|under) the (?:selected|active|new) (?:tab|item|option)
 (?:on|off) (?:switch|toggle) (?:that )?(?:slides|animates|flips)
+(?:toggle|switch) (?:slides|flicks|moves) (?:over|across)
 (?:check ?mark|tick) (?:draws|draws itself|animates) (?:in|on)
 (?:heart|like|star|favou?rite) (?:button|icon) (?:pops|bursts|explodes|bounces)
 (?:feel|make it feel) (?:delightful|fun|rewarding)
@@ -393,6 +407,8 @@ hero
 squish(?:es|y|ing)?
 squash(?:es)?
 bounc(?:es|y|ing)
+(?:stretch|stretches) (?:tall|long) (?:then|and) (?:snaps?|squishes?|springs?) back
+(?:flattens|squishes|squashes) (?:on|when it hits|on impact|when it lands)
 feel (?:bouncy|playful|cartoony|squishy)
 ball
 character
@@ -409,6 +425,9 @@ bounce (?:the )?(?:track|mix)
 winds? up
 pulls back before
 crouch(?:es)? before
+(?:crouch|crouches|bends?|squats?|dips?) (?:down )?(?:a bit |a little |first )?(?:before|then) (?:jump|jumping|leap|leaping|springing)
+(?:swings?|pulls?|draws?) (?:his |her |its |their |the )?(?:arm|fist|leg|hand) back (?:before|then)
+gets? ready to (?:jump|leap|throw|punch|run)
 before
 punch(?:es)?
 throws?
@@ -446,6 +465,8 @@ modal
 keeps (?:moving|swinging) after (?:it )?stops
 (?:hair|tail|cape) (?:keeps|lags|drags)
 drag(?:s|ging)? behind
+keeps? (?:moving|swinging|going|waving|flopping|wobbling) (?:after|once|when) (?:it|he|she|they) (?:stops?|lands?|sits?|settles?)
+(?:arm|hair|tail|ears?|cape|coat|dress) keeps? (?:moving|swinging|waving|flopping)
 hair
 cape
 tail
@@ -541,6 +562,9 @@ more dynamic pose
 make (?:the )?poses? (?:more )?dynamic
 (?:same|constant|steady) speed (?:the whole way|throughout|from start to (?:end|finish))
 robotic(?:ally)? (?:smooth|steady)
+(?:feels?|looks?|moves?) (?:robotic|mechanical|stiff)(?: and)?(?: with)? no (?:easing|ease)
+no easing at all
+same speed the whole (?:time|way)
 eases?
 mouth (?:moves|matches|in sync) (?:with|to) the (?:words|voice|audio|dialogue)
 talk(?:s|ing)? in sync
@@ -560,6 +584,9 @@ plan the (?:main )?poses first
 from pose to pose
 (?:little|small) (?:extra )?(?:gesture|fidget) while
 something else (?:at the same time|while (?:walking|talking))
+(?:jelly|jello|belly|blob) (?:wobbles|jiggles|wiggles)
+(?:eyes?|he|she) blinks? (?:every|now and then|once in a while)
+(?:flag|cape|banner|curtain) (?:flaps|waves|ripples) in the wind
 (?:wobbles?|rocks?) (?:a (?:bit|little) )?before (?:it )?(?:stops|comes to rest)
 comes? to rest (?:naturally|softly)
 pose (?:is|looks) (?:hard to read|unclear|muddy)
@@ -586,6 +613,8 @@ effects?
 cartoon(?:y)? (?:shock|surprise) reaction
 walk(?:ing)? (?:loop|in a loop)
 walks? on the spot
+walk (?:loop|loops|looping)
+keeps? walking (?:forever|in place|on the spot)
 loop
 run(?:ning)? (?:loop|in a loop)
 runs? on the spot
@@ -595,9 +624,15 @@ make (?:it|them|the character) feel (?:heavy|grounded)
 (?:hair|tail|ears?|cape|arms?) (?:trails?|lags?|follows?) behind
 (?:everything|all (?:the )?parts?) (?:moves?|moving) (?:at the same time|together|in sync)
 (?:looks|feels) (?:stiff|robotic|mechanical) (?:because|when) (?:everything|it all) moves
+(?:head|top|front) (?:turns|moves|goes) first and the (?:body|rest) follows
+parts? (?:move|moving) (?:at|on) different (?:times|speeds)
 (?:feel|look) (?:loose|organic|fluid|natural)
 (?:arm|limb) (?:moves|cracks|snaps) like a whip
 (?:gently|softly) (?:settles?|lands?) (?:into|on) (?:the )?(?:pose|position)
+slows? down (?:gently|smoothly|softly|gradually) (?:before|as) (?:it|he|she|they) (?:stops?|lands?|arrives?)
+starts? slow(?:ly)? and (?:then )?speeds? up
+(?:moves?|moving) at the same speed (?:the whole time|all the way)
+(?:feels?|looks?) (?:robotic|mechanical|stiff) (?:with no|without) (?:easing|ease)
 (?:quick|fast|instant) (?:snap|pop) (?:into|to) (?:the )?(?:pose|position)
 (?:feels?|looks?) (?:floaty|mushy|slow)
 (?:feel|look) (?:snappy|punchy|sharp|cartoony)
@@ -682,6 +717,8 @@ oddly satisfying
 code (?:to|that) (?:drives?|controls?) the (?:animation|motion)
 fades? into
 blends? into the next
+(?:one|first) (?:shot|image|scene|photo) (?:slowly )?(?:blends?|melts?) into the (?:next|other|new)
+slowly blend between
 scenes?
 shots?
 images?
@@ -695,6 +732,8 @@ song
 volume
 slides? over the (?:last|previous) (?:shot|scene)
 swipes? across
+wipes? (?:the next scene |across |in )?(?:across )?like a (?:sliding door|curtain)
+(?:next )?scene wipes? (?:in|across)
 next (?:scene|shot)
 slides? in
 pushes? (?:in|across)
@@ -736,6 +775,8 @@ hacker
 horror
 (?:similar|same) shape
 turns into the next shot
+cut from (?:the |a |her |his )?(?:\w+ ){1,3}to (?:the |a |her |his )?(?:\w+ ){0,3}(?:same shape|in another|somewhere else|in a different)
+same shape (?:in|from) (?:the next|another)
 connect (?:the )?two (?:scenes|ideas|shots)
 cuts?
 same shape
@@ -745,6 +786,8 @@ mirrors?
 time
 skips? ahead
 choppy cuts
+cut out the (?:pauses|ums|silences|breaths)
+(?:jumps|skips) (?:a little |forward )?in time
 feel (?:fast[- ]paced|energetic|restless)
 pass(?:ing)? of time
 cutting
@@ -786,6 +829,8 @@ no (?:fancy )?transition
 cuts? (?:in )?(?:closer|tight) (?:to|on) (?:his|her|their|the) (?:hand|hands|face|eyes|detail)
 cut (?:in the )?middle of (?:the )?(?:movement|motion|action)
 cut while (?:they|he|she)(?:'re| is| are)? (?:moving|turning|swinging)
+cut (?:right )?(?:when|as|while) (?:he|she|they|it) moves?
+hide the cut (?:in|with) the (?:movement|motion|action)
 hide the cuts?
 make the cuts? (?:invisible|smooth|seamless)
 blurs? out (?:and|then) (?:the next|blurs back)
@@ -829,6 +874,7 @@ podcast
 (?:pole|bus|car|wall|door|person) (?:passes|sweeps|goes) (?:across|in front)(?: of the camera)? (?:as|to) (?:the )?(?:cut|transition)
 (?:new|next) (?:shot|clip|scene) pushes? the (?:old|last|other) (?:one )?(?:out|off)
 slides? the next (?:shot|clip|slide) in
+screens? slide from one to the next
 cuts? (?:get|getting) (?:faster|quicker) and (?:faster|quicker)
 pace of the (?:cuts|edit) (?:builds|speeds up)
 build (?:energy|momentum)
@@ -840,6 +886,8 @@ fewer cuts
 feel (?:calm|patient|contemplative|meditative)
 (?:hear|sound|music) (?:from )?the next scene (?:early|before)
 sound (?:carries|continues) (?:over|into) the next
+(?:sound|audio|music|voice) of the next (?:scene|shot) (?:starts|comes in|begins) (?:before|early)
+(?:hear|hearing) (?:him|her|them|it) (?:talk|talking|speaking) while we (?:already )?see the next
 (?:screen|frame|video) spins? (?:into|to) the next
 spinning transition
 travel
@@ -1054,6 +1102,8 @@ fast (?:text|typo(?:graphy)?) promo
 (?:text|words?|letters?|title) (?:breaks? (?:apart|up)|turns? into|dissolves? into) (?:dust|particles|smoke|sand|pixels)
 (?:text|words?|signature|name) (?:writes?|written) (?:itself )?(?:on|out) (?:like|by) (?:a )?(?:hand|pen)
 handwriting (?:animation|effect|reveal)
+(?:written|drawn|writes itself|draws itself) (?:on )?(?:like |as if )?(?:someone|a hand|by hand)
+drawing it by hand
 (?:feel|look) (?:personal|handmade|elegant)
 (?:neon|glowing) (?:sign|text|letters|words)
 (?:text|sign|letters) (?:flickers?|buzzes?) (?:on|to life)
@@ -1067,6 +1117,7 @@ saul bass
 credits? (?:scroll|roll|crawl)s? (?:up )?(?:at the end)?
 (?:add|need|burn in|burned[- ]in) (?:the )?(?:subtitles|captions|subs)
 (?:each|the current|active) word (?:lights up|changes colou?r|highlights?|gets highlighted) (?:as|when) (?:it's|it is) (?:said|spoken|sung)
+highlight each word as (?:it's|it is) (?:spoken|said|sung)
 (?:emojis?|icons?) (?:pop|popping|next to|beside|in) (?:the )?(?:captions|subtitles|words)
 social
 (?:important|key|main) words? (?:in a different colou?r|bigger|highlighted|stand out)
@@ -1175,6 +1226,8 @@ map
 choppy like anime
 stop[- ]motion (?:look|feel)
 lower frame ?rate
+(?:choppy|steppy|stuttery) like (?:an? )?(?:old )?(?:cartoon|anime|hand-drawn)
+every other frame
 hand-?made feel
 spider-?verse
 feel hand-?drawn
@@ -1227,6 +1280,8 @@ shad(?:ed|ing) with (?:little |tiny )?lines
 (?:pen|ink) (?:and ink )?(?:shading|style)
 (?:little|tiny|miniature) (?:3d )?(?:world|city|room|office) (?:seen )?from (?:a corner|above at an angle)
 diorama (?:look|view|style)
+(?:at an angle )?from above with no perspective
+like a (?:game|city) map from above
 explain (?:a|the) (?:system|process|product) (?:visually|clearly)
 only the (?:mouth|eyes|arms?) moves?
 mostly still (?:drawings|frames) with (?:small|little) moves
@@ -1248,6 +1303,8 @@ retro (?:game|video game) (?:look|style|graphics)
 (?:feel|look) (?:retro|nostalgic|like an old game)
 (?:bright|glowing|thin) (?:edge|outline) of light
 light (?:catching|on) the edges? of (?:the )?(?:character|figure|hair)
+light from behind so (?:there's|there is|we get) a (?:glowing |bright )?(?:outline|edge|rim)
+(?:outline|edges?) (?:glow|glows|lit) from (?:the light )?behind
 make (?:the )?(?:character|subject) (?:stand out|pop) from the background
 (?:grainy|zine|indie) print (?:look|style)
 misaligned (?:colou?rs?|print|layers)
@@ -1282,6 +1339,8 @@ whiteboard (?:video|animation|style)
 corporate (?:art|illustration) style
 (?:just|only) (?:outlines|lines)
 (?:one|single|continuous)[- ]line (?:drawing|art)
+only the outline(?: of the shape)?,? no fill
+just (?:the )?(?:lines|outlines)
 (?:feel|look) (?:minimal|clean|elegant)
 (?:ink|brush) (?:wash|painting) (?:style|look)
 sumi[- ]?e
@@ -1316,6 +1375,7 @@ pop art
 (?:feel|look) (?:anime|epic|emotional)
 (?:the )?(?:fight|action|key) (?:scene|moment) (?:gets|has|with) (?:way )?(?:more|smoother|insane) animation
 (?:chibi|kawaii|super[- ]deformed|big head tiny body)
+big (?:eyes|head) and (?:a )?(?:cute |tiny )?small body
 (?:feel|look) (?:cute|adorable|kawaii)
 (?:storybook|picture book|children'?s book|kids'? book)(?: style| look| illustration)?
 (?:feel|look) (?:cozy|warm|whimsical|gentle)
@@ -1392,6 +1452,9 @@ sword
 stand(?:s|ing)? (?:still|there) breathing
 breathing
 (?:moves|sways) slightly while waiting
+breath(?:es|ing)? (?:slowly |gently )?while (?:standing|waiting|sitting)(?: still)?
+(?:looks?|glances?) around when (?:you|the player) (?:don't|do not|aren't) (?:press|touch|move)
+when (?:the player|you) (?:stops?|isn't|is not) (?:moving|pressing)
 standing
 waiting
 not moving
@@ -1434,6 +1497,7 @@ everywhere
 destruction
 (?:flies|gets pushed|gets thrown) back
 pushed backwards?
+(?:gets?|is) knocked back
 feel (?:forceful|strong)
 target
 opponent
@@ -1552,6 +1616,7 @@ hud
 (?:rumble|vibration|haptics?) (?:matches|in sync with|timed to) the (?:sound|music|hit)
 phone
 (?:can't|cannot|can not) (?:be )?(?:hit|damaged|hurt) (?:for a (?:moment|second)|while dodging|during the (?:dodge|roll))
+invincible (?:for a moment |for a bit )?after (?:getting hurt|being hit|taking damage)
 (?:rolls?|dives?|dashes?) (?:out of the way|away|to dodge)
 (?:timed|perfect) (?:block|deflect)
 block at the (?:last|right) (?:second|moment)
@@ -1641,6 +1706,7 @@ villain
 power(?:ful)?
 camera (?:looks|looking) down (?:at|on)
 from above
+(?:look|looking) down on (?:her|him|them|it) so (?:she|he|they|it) (?:seems?|looks?|feels?) (?:small|weak|tiny)
 look (?:weak|small|vulnerable|helpless|alone)
 feel (?:small|vulnerable|helpless)
 above
@@ -1666,6 +1732,8 @@ tense
 thriller
 wide shot of the (?:city|place|building|town)
 show where we are
+show (?:the )?(?:whole|entire) (?:city|town|place|building|area|house) first
+so (?:we|you) know where we are
 show (?:how (?:big|huge|vast)|the scale|the whole place)
 sense of (?:scale|place)
 opening
@@ -1677,6 +1745,8 @@ overview
 city
 location
 really close (?:up )?on (?:the |her |his |their )?(?:eyes?|face|mouth|hands?)
+cut off the top of (?:his|her|their) head
+really close on (?:her|his|their|the) (?:eyes?|mouth|lips|hands?)
 show (?:the )?(?:emotion|tension|intensity)
 feel (?:intense|tense)
 close(?: ?up)?
@@ -1688,6 +1758,7 @@ sweat
 tears?
 emotion
 behind (?:his|her|their|the) shoulder
+(?:from|over) (?:his|her|their) shoulder (?:looking|at)
 (?:a |the )?conversation
 talking to each other
 shoulder
@@ -1733,6 +1804,8 @@ chase
 running
 shaky camera
 wobbly camera
+(?:shaky|wobbly) (?:like|as if) (?:someone is |someone's )?holding the camera
+like (?:a )?home video, (?:a bit |a little )?shaky
 feel (?:real|raw|gritty|documentary|urgent)
 documentary (?:feel|style|look)
 handheld
@@ -1742,6 +1815,7 @@ raw
 war
 zooms? in (?:really |super |very )?fast
 quick zoom
+fast zooms?
 punctuate
 for emphasis
 dramatic beat
@@ -1786,6 +1860,8 @@ make (?:a )?day(?:time)? (?:shot|footage) look like night
 fake night
 camera (?:flies|soars) (?:up|over|above)
 flying camera
+low (?:rumbling|humming|droning) (?:sound|noise|hum)
+(?:spooky|creepy|tense) low hum
 landscape
 outdoor
 camera at (?:his|her|their|the) eye height
@@ -1805,11 +1881,14 @@ from the (?:ground|floor) (?:level|up)
 camera at (?:hip|waist) (?:height|level)
 close (?:shot )?(?:of|on) the (?:phone|screen|note|letter|key|watch|object)
 show the detail of the
+close-?up of the (?:\w+ ){0,2}(?:clock|phone|watch|hand|hands|note|letter|screen|sign) in the middle of
 camera (?:sweeps|swings) up (?:and over|over)
 camera at knee (?:height|level)
 camera (?:doesn't|does not|never) move
 still camera
 camera stays (?:still|put)
+camera is locked and doesn't move
+keep (?:it|the camera) steady
 feel (?:calm|observational|deadpan)
 (?:no|without (?:any )?) cuts
 one (?:continuous|unbroken) (?:shot|take)
@@ -1842,6 +1921,9 @@ whip
 (?:back|away) (?:very |super )?(?:fast|quickly)
 camera (?:moves|creeps|drifts|pushes) (?:slowly )?(?:closer|in|toward|towards)
 slowly gets? closer to
+(?:camera )?(?:slowly )?(?:creeps?|pushes|moves) (?:in )?(?:closer|toward|towards)
+zoom the camera into (?:her|his|their|the) face slowly
+keep the camera slow
 build (?:tension|suspense)
 show (?:a|the) (?:realization|realisation)
 (?:show|see) (?:how )?(?:they|he|she|everyone) react
@@ -1864,9 +1946,12 @@ world (?:spins|lurches) around (?:them|him|her)
 feel (?:drunk|dizzy|disoriented|panicked)
 screen (?:split|divided) (?:in|into) (?:two|half|halves|three|panels)
 side by side on (?:the )?screen
+(?:many|several|two|three|four) (?:angles|views|shots|people) at once in (?:boxes|panels|squares)
+screen (?:split|divided) (?:in two|in half|into)
 show (?:two|both) (?:things|places|people) at (?:the same|once)
 camera (?:glides|floats) (?:through|behind|after)
 smoothly follows? (?:them|him|her) through
+(?:smooth|floating|gliding) camera (?:moving|floating|gliding|going) through
 all three (?:of them )?in (?:the )?(?:frame|shot)
 camera (?:looks|tips|pivots) (?:slowly )?(?:up|down) (?:to|toward|from)
 from (?:his|her|their) feet up to (?:his|her|their) face
@@ -1876,6 +1961,7 @@ hours (?:pass|go by) in seconds
 sped up (?:footage|video) of the (?:sky|city|day)
 show time passing
 both of them in (?:the )?(?:same )?(?:frame|shot)
+(?:both|two) (?:people|of them|characters) in (?:the )?(?:frame|shot) (?:together|at once)?
 camera (?:snaps|whips|flicks) (?:up|down) (?:really |super )?fast
 (?:show|see) (?:the )?whole (?:room|scene|place|area)
 (?:tiny|small) in the (?:landscape|frame|distance)
@@ -2009,6 +2095,8 @@ whole
 interior
 zoomed in from far away
 background (?:looks|feels) (?:huge|close)
+(?:squash|flatten|compress) the background
+background (?:looks|feels) (?:close|right) behind
 feel (?:crowded|packed|stacked)
 far away
 distance
@@ -2032,6 +2120,9 @@ bokeh
 portrait
 warped (?:edges|lens)
 bubble (?:lens|look)
+(?:edges|picture|image|everything) (?:bends?|curves?|warps?) (?:outward|round)
+like (?:a|through a) peephole
+warped and round
 skate video
 90s music video
 curved
@@ -2041,6 +2132,8 @@ skate
 90s
 blue (?:streaks?|flares?)
 long lens flares?
+oval (?:blurry )?(?:lights|bokeh)
+stretched wide like a movie
 (?:cinematic|blockbuster|sci-?fi) look
 look (?:cinematic|like a movie)
 light
@@ -2080,12 +2173,16 @@ take the (?:digital|sharp) edge off
 (?:red and blue|rgb|colou?r(?:ed)?) (?:edges|fringes|outlines|split)
 everything (?:is )?(?:in )?(?:focus|sharp)
 (?:both )?(?:near|foreground) and (?:far|background) (?:both )?(?:sharp|in focus)
+everything (?:from front to back |near and far )?(?:is |in )?(?:in )?focus
+(?:front|foreground) and (?:back|background) (?:both )?(?:in focus|sharp)
 blurr?y
 soft(?:er)? (?:dreamy )?(?:look|image|skin) (?:on|in) camera
 dream-?like
 how much (?:of the (?:scene|world) )?(?:you|the camera) (?:can )?see
 (?:grainy|noisy|old film) (?:look|texture|footage)
 (?:16|35) ?mm (?:look|feel|film)
+(?:old film|old movie) with grain
+grain and scratches
 (?:feel|look) (?:filmic|analog|vintage|gritty)
 (?:which|what) lens (?:size|length)
 (?:red|orange|warm) (?:glow|halo) around (?:bright|the) (?:edges|lights|highlights)
@@ -2119,6 +2216,9 @@ no motion blur
 (?:feel|look) (?:romantic|dreamy|nostalgic)
 (?:speeds|sped) up (?:and|then) (?:slows|slowed) down
 slows? down (?:right )?(?:at|for) the (?:best|cool|key|important) (?:part|moment)
+(?:normal|real) speed (?:in)?to slow motion (?:smoothly|gradually)?
+speeds? up and slows? down (?:smoothly|in one shot)
+slow motion (?:then|and then) (?:back to )?(?:normal|real) speed
 (?:make|give) (?:the )?(?:edit|moment|move) (?:more )?(?:impact|punch|style)
 skate|car|sport|dance|transition
 (?:round|circular) bokeh
@@ -2130,6 +2230,7 @@ show (?:two|both) (?:people|characters|things) (?:in focus|sharp) at once
 (?:fast[- ]forward|benny hill|silent film) (?:look|speed)
 (?:dark|darker|darkened) (?:edges|corners)
 edges? (?:fade|go) (?:dark|darker)
+edges of the (?:frame|picture|image|shot) (?:get|go|are|look) dark(?:er)?
 (?:draw|pull) (?:the )?(?:eye|attention) to the (?:center|centre|subject)
 red
 lens (?:that )?(?:can )?zooms? (?:in and out)?
@@ -2208,6 +2309,8 @@ aerochrome
 (?:black|blurred|blurry) bars (?:on|at) the (?:sides|left and right)
 off to the side
 not (?:in the )?cent(?:er|re)d?
+(?:on|in) the (?:left|right) third
+off cent(?:er|re) to (?:one|the) side
 feel (?:balanced|natural)
 subject
 person
@@ -2233,6 +2336,8 @@ symmetrical
 balanced
 cent(?:er|re)d
 lots of empty space
+(?:tiny|small) in the (?:corner|frame|bottom) and the (?:sky|space|rest) fills
+lots of (?:empty )?(?:space|sky) (?:around|above|and a tiny)
 feel (?:lonely|alone|isolated|empty|calm|peaceful)
 loneliness
 empty
@@ -2245,6 +2350,7 @@ lonely
 minimal
 calm
 through a (?:window|doorway|door|gap)
+(?:frame|shoot|show) (?:her|him|them|it) (?:inside|through|in) (?:the |a )?(?:doorway|window|door|arch|mirror)
 feel (?:trapped|watched|boxed in)
 peeking
 through
@@ -2292,6 +2398,7 @@ add depth to the (?:shot|frame)
 (?:too much|too little|no) (?:space|room) above (?:the|his|her|their) head
 (?:old|rich|happy|nature) (?:next to|beside|against) (?:new|poor|sad|city|concrete)
 (?:separate|multiple|stacked) layers of (?:depth|scenery)
+(?:something|things) in the (?:front|foreground), (?:the )?middle and (?:the )?back
 (?:space|room) in front of (?:them|him|her|where they(?:'re| are) (?:looking|going))
 (?:three|3) (?:of them|objects|items|people) (?:together|in a group)
 (?:looking|facing) (?:toward|at|into) the (?:edge|side) of the frame
@@ -2324,6 +2431,7 @@ make (?:it|the subject|them) (?:stand out|pop|the focus)
 (?:one|a single) (?:thing|person|object|item) (?:that's |is )?different (?:from|than) the rest
 odd one out
 (?:rows?|lines?) of (?:identical|the same|repeating) (?:things|objects|people|windows|chairs)
+shapes? repeats? (?:across|over and over|in a pattern)
 (?:eye|brain|viewer) (?:fills in|completes|connects) the (?:shape|gaps|missing part)
 (?:shape|image) (?:hidden|formed) (?:in|by) the (?:negative|empty|background) space
 (?:how|where) (?:the )?eye (?:moves|travels|reads) (?:across|through) the (?:frame|page|layout)
@@ -2398,6 +2506,8 @@ lit from behind
 separate (?:the )?(?:subject|character) from the background
 (?:bright|glowing) (?:things|lights|parts) (?:glow|bleed|spill)
 (?:soft|dreamy) glow around (?:the )?(?:lights|bright)
+highlights (?:glow|bleed|bloom)
+glowing highlights
 make (?:the )?lights? (?:feel )?(?:intense|magical|dreamy|hot)
 (?:just )?after (?:the )?sun(?:set| goes down)
 (?:deep|dark) blue (?:sky|evening|dusk)
@@ -2438,6 +2548,8 @@ sun (?:is )?low (?:in the sky)?
 light (?:on|catching) (?:the|her|his|their) hair
 (?:sharp|crisp|harsh|hard) shadows?
 harsh (?:sun|light)
+hard light with sharp(?:-edged)? shadows
+sharp-edged shadows
 (?:feel|look) (?:harsh|gritty|intense|noir)
 (?:bright|white|airy) and (?:clean|airy|even|shadowless)
 no (?:dark )?shadows
@@ -2468,6 +2580,7 @@ painterly portrait (?:light|lighting)
 (?:only|just) the background (?:is )?lit
 (?:soft|gentle|smooth) (?:shadows?|light)
 flattering light
+(?:big )?soft light so the shadows are (?:gentle|soft)
 (?:feel|look) (?:gentle|flattering|calm|beautiful)
 half (?:of )?(?:the|her|his|their) face (?:in (?:the )?)?(?:shadow|dark)
 half (?:lit|in light)
@@ -2602,6 +2715,8 @@ no detail in the shadows
 (?:feel|look) (?:punchy|contrasty|bold|moody)
 (?:muted|dull|washed[- ]out|grey(?:ish)?|drained) colou?rs?
 not (?:very |too )?colou?rful
+colou?rs? (?:look )?(?:washed out|faded|dull|grey|gray)
+less (?:bright|colorful|colourful) and more (?:grey|gray)
 (?:feel|look) (?:bleak|sad|sombre|somber|serious|realistic)
 (?:only |just )?two colou?rs? (?:for|in) the (?:whole )?(?:image|photo|picture)
 (?:feel|look) (?:graphic|bold|branded|poster[- ]like)
@@ -2698,6 +2813,9 @@ map (?:the )?(?:brightness|tones) to (?:a )?(?:gradient|colou?rs)
 (?:colou?rs?|grade|look) (?:slowly |gradually )?(?:changes?|shifts?|drains?) (?:as|over|throughout|through) (?:the )?(?:story|film|video|scene)
 (?:all|everything) (?:in )?(?:shades|tones) of (?:one|a single|\w+) colou?r
 (?:all|everything) (?:red|blue|green|pink|purple|orange|yellow)
+(?:only )?a few colou?rs,? all in the same family
+one colou?r,? different shades
+all one colou?r
 (?:feel|look) (?:bold|stylised|unified|graphic)
 earth(?:y)? (?:tones|colou?rs|palette)
 (?:browns|ochres?|olives?|terracotta)
@@ -2723,6 +2841,7 @@ cyanotype
 (?:selectively )?(?:lighten|brighten) (?:some|parts|areas) and (?:darken|burn) (?:others|other parts)
 (?:screen|multiply|overlay|soft light|add) (?:blend(?:ing)? )?mode
 (?:more|boost) colou?r without (?:making|turning) (?:the )?skin (?:orange|too saturated)
+make the colou?rs pop
 (?:more|less|higher|lower|punchier) contrast
 (?:looks?|feels?) (?:flat|washed out|muddy)
 (?:feel|look) (?:punchy|graphic|bold|soft|gentle)
@@ -2740,6 +2859,7 @@ shot of the (?:empty|same) (?:scene|background) without (?:the )?(?:actor|person
 paint (?:out|away) (?:the )?(?:rig|wires|person|object)
 (?:cape|flag|curtain|dress|cloth|fabric) (?:flutters?|flows?|ripples?) (?:realistically|in the wind)
 realistic (?:cloth|fabric|cape|dress) (?:movement|motion)
+(?:flag|cloth|cape|curtain|fabric|dress) (?:flaps|ripples|billows|waves) (?:in the wind|around)
 houdini
 (?:combine|layer|blend) (?:the )?(?:3d|cg|effects?|elements?) (?:with|into|over) (?:the )?(?:real )?footage
 make (?:it|the effects?) look like (?:it(?:'s| is) )?(?:really )?(?:there|in the shot)
@@ -2762,6 +2882,7 @@ magic
 superhero
 (?:realistic|real[- ]looking) (?:fire|flames)
 (?:engulfed|bursts?|goes up) in flames
+fire (?:comes out|pours out|shoots out|spreads)
 embergen
 (?:smooth|smoother) slow[- ]?(?:motion|mo) (?:from|on) (?:normal|regular|30 ?fps|24 ?fps) footage
 slow[- ]?mo looks? (?:choppy|stuttery)
@@ -2803,9 +2924,11 @@ cut (?:out )?(?:the )?(?:person|subject|object) from the background (?:without|w
 (?:stargate|2001|tunnel of light) (?:effect|sequence)
 (?:realistic|billowing|thick) (?:smoke|dust cloud|steam)
 smoke (?:billows|swirls|rolls) (?:out|across|around)
+smoke (?:rises|billows|drifts|pours)
 (?:wobbly|wavy|boiling|liquidy) (?:edges|shapes|outlines|distortion)
 motion graphics|mograph
 random (?:jitter|shake|wobble) (?:on|to) (?:the )?(?:position|layer|text)
+(?:text|letters?|words?|logo|it) (?:wobbles?|wiggles?|jiggles?)
 expression
 layer
 (?:old|retro|crt|vhs) (?:tv|monitor|screen|tape) (?:look|effect|lines|style)
@@ -2821,6 +2944,7 @@ tracking lines
 (?:feel|look) (?:retro|arcade|80s|lo-fi)
 (?:led|screen) wall(?:s)? (?:behind|showing|with)
 (?:background|environment) (?:on|displayed on) (?:a )?(?:giant|huge|big) (?:screen|led)
+(?:real )?actor into a (?:fully )?(?:computer-made|cg|digital|virtual) (?:world|set|place)
 (?:fake|obviously fake|old[- ]school) driving (?:scene|shot)
 projected (?:background|footage) behind (?:the )?(?:actors|car)
 (?:feel|look) (?:retro|classic hollywood|artificial)
@@ -2863,6 +2987,7 @@ upscal(?:e|ing)
 (?:subtle |slight )?(?:wobble|jitter|drift) like (?:old )?film (?:in a projector)?
 (?:in|during|under) (?:the )?(?:pouring |heavy )?rain
 (?:add|fake) rain
+rain (?:falling|falls|pouring)
 (?:feel|look) (?:melancholy|moody|noir|romantic)
 (?:wet|rain[- ]?slicked|shiny|glistening) (?:streets?|road|pavement|asphalt)
 (?:feel|look) (?:noir|cinematic|neon)
@@ -2873,6 +2998,7 @@ upscal(?:e|ing)
 (?:dust|particles|motes) (?:floating|drifting) in the (?:air|light)
 (?:feel|look) (?:moody|mysterious|cinematic|deep)
 (?:embers|sparks|ash) (?:floating|drifting|rising|flying)
+sparks? fly
 (?:feel|look) (?:epic|apocalyptic|warm|dramatic)
 (?:blows? up|explodes?|explosion|fireball|blast)
 (?:feel|look) (?:explosive|epic|action)
@@ -2953,6 +3079,8 @@ background (?:sounds?|noise) (?:of|from) the (?:city|forest|street|place|room)
 make (?:the )?(?:place|location|world) (?:feel )?(?:real|alive|immersive)
 (?:footsteps|cloth|rustling|props?) (?:sounds?|noises?)
 (?:sounds?|noises?) (?:of|for) (?:every|each) (?:step|movement|action)
+footsteps (?:added|recorded) (?:later|after)
+sounds? (?:added|recorded) later to match
 make (?:the )?(?:actions?|movements?) (?:feel )?(?:real|physical|tactile)
 (?:big|heavy|deep) (?:boom|thud|bang|thump) (?:sound|when|on)
 (?:sound|noise) (?:when|as) (?:it|the (?:title|logo|fist|punch)) (?:hits|lands|slams)
@@ -2968,6 +3096,7 @@ music (?:is )?too loud (?:over|under) the (?:voice|talking|dialogue)
 (?:short|quick) (?:music(?:al)? )?(?:hit|sting|jingle) (?:on|for|at) the (?:logo|reveal|end|joke)
 (?:air|rushing|swoosh(?:ing)?) sound (?:on|when|as)
 sound (?:of|for) (?:something|it) (?:flying|zooming|rushing) (?:past|by)
+(?:sound|swish) when (?:the|it) (?:\w+ )?(?:flies|whips|zips|spins) (?:in|past|by|around)
 make (?:the )?(?:transitions?|moves?) (?:feel|sound) fast
 heart ?beat(?:ing)?
 (?:thumping|pounding|racing) heart
@@ -3045,6 +3174,7 @@ sounds? (?:for|on|with) (?:the |each |my )?transitions?
 sounds? (?:for|on|when) (?:the )?(?:text|titles?|words?|captions?) (?:appears?|pops?|animates?)
 (?:sound|audio|jingle) (?:for|under|with) (?:the|our|my) logo
 sonic (?:logo|branding)
+short catchy (?:tune|jingle|sound) for the (?:brand|logo|company)
 (?:punch|kick|hit|fight) (?:sounds?|sfx|noises?)
 (?:sound of )?(?:someone|a body|them) (?:falling|hitting the (?:ground|floor))
 (?:glass|window|bottle) (?:breaking|smash(?:ing)?|shatter(?:ing)?) (?:sound|noise)?
@@ -3092,6 +3222,7 @@ wind (?:sounds?|noise|howl)
 (?:pitch(?:ed)?|lower|deeper|higher) (?:it )?(?:down|up|voice|sound)
 chipmunk voice
 (?:stretch|stretched|slow(?:ed)? down) (?:the )?(?:sound|audio|song) (?:without changing (?:the )?pitch|into)
+slow the (?:sound|audio|voice) down
 granular
 (?:synth|synthesi[sz]ed|electronic) (?:sounds?|sfx|effects?)
 (?:voice|audio|sound|music) (?:sounds? )?(?:muddy|boomy|tinny|harsh|thin)
@@ -3145,6 +3276,9 @@ on the drop
 make (?:the )?(?:reveal|moment|transition) (?:hit|land) (?:hard|with the music)
 (?:cuts?|transitions?|flashes?|moves?) (?:land |happen |hit )?(?:on|to|with) the (?:beat|music|rhythm)
 in (?:sync|time) with the (?:music|beat|song)
+(?:bigger and smaller|pulses?|bounces?|throbs?) (?:to|with|on) the (?:beat|music|bass)
+cuts? (?:happen )?(?:exactly )?on the (?:music )?beats?
+(?:edits?|cuts?) (?:to|on) the (?:drum|drums|beat|kick|snare)s?
 (?:feel|make it feel) (?:rhythmic|musical|hype)
 music (?:copies|mimics|matches|follows) every (?:move|step|action)
 (?:everything|all (?:the )?sound|the music) (?:goes|cuts|drops) (?:to )?(?:silent|quiet|silence)
@@ -3156,6 +3290,8 @@ make (?:the )?(?:moment|reveal|hit) (?:land|hit) harder
 (?:background|film|original) (?:music|score) (?:for|under|that)
 (?:theme|tune|melody) (?:that )?(?:plays|comes back|returns) (?:whenever|every time|when) (?:they|he|she|the \w+) (?:appears?|shows up)
 (?:music|sound) (?:that )?(?:the )?characters? (?:can )?hear
+music that plays in the scene
+like (?:it's )?(?:coming )?from a radio in the (?:room|scene)
 (?:music|song) (?:from|on) the (?:radio|speaker|phone|band) (?:becomes|turns into|swells into) (?:the )?(?:soundtrack|score|full)
 (?:pumping|breathing) (?:effect|music|bass)
 sidechain(?:ed|ing)?
@@ -3173,6 +3309,8 @@ vinyl crackle
 (?:land|lands|hit|hits|time|line up) (?:the )?(?:reveal|cut|hit|punch|action|logo) (?:on|with) the (?:beat|drop|downbeat)
 (?:fast|slow|upbeat|chill)[- ]paced (?:music|song|track)
 \d{2,3} ?bpm
+(?:slow|fast|upbeat) (?:sad |happy )?(?:piano )?music
+music (?:slowly )?speeds up
 (?:on|land on) the (?:one|first beat|downbeat)
 (?:cut|cuts|cutting) (?:between|off) (?:the )?beats?
 syncopat(?:ed|ion)

@@ -12,6 +12,13 @@ Made for Bin Wizard (Rust + egui), usable by any app. Regenerate with `npm run e
 | `examples.json` | 25 prompts with the exact suggestions this engine gives (spans, kinds, scores, term options, rewrite, subject, detail, compact form). Use as a conformance test |
 | `patterns.txt` | Every pattern once, one per line, for a regex compile check |
 
+## Matching by meaning, negation and explain
+`rules.json` -> `meaning` holds the stop words, synonyms, IDF weights and each term's word bag, so a port can find
+terms from how they are described ("the edges of the frame get darker" -> Vignette) exactly like this engine. These
+matches only fill gaps; a cue match always wins. Clauses that say not to ("no lens flares") are scored down or
+dropped (see `scoring`). `rules.json` -> `glossary` describes the optional "explain each term" lines added under a
+copied prompt, for small or local models. Test prompts and scores: `research/eval/`.
+
 ## Compact form (Pro)
 A second way to copy a prompt, for handing it to another AI agent: each effect is attached to what it applies to,
 `title(anticipation > ease-in: up + mask-reveal)`. `:` adds a detail, `+` means at the same time, `>` means then,

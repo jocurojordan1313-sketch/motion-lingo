@@ -32,17 +32,17 @@
      "kind": "term",
      "score": 3,
      "terms": [
-      "landsquash",
-      "squash"
+      "squash",
+      "landsquash"
      ],
      "recipe": null,
      "guide": null,
-     "rewrite": "squishes when it lands, using landing squash",
+     "rewrite": "squishes when it lands, using squash and stretch",
      "subject": "ball",
      "detail": null
     }
    ],
-   "compact": "The letters show up one by one, then a ball drops in and squishes when it lands.\nletters(staggered-reveal)\nball(landing-squash)"
+   "compact": "The letters show up one by one, then a ball drops in and squishes when it lands.\nletters(staggered-reveal)\nball(squash-and-stretch)"
   },
   {
    "prompt": "The title slides up and slows down at the end.",
@@ -233,7 +233,8 @@
      "kind": "term",
      "score": 3,
      "terms": [
-      "contrastgrade"
+      "contrastgrade",
+      "desaturated"
      ],
      "recipe": null,
      "guide": null,
@@ -288,8 +289,8 @@
    "prompt": "Cards show up one by one when the page loads, and the button bounces when you hover it.",
    "suggestions": [
     {
-     "phrase": "one by one",
-     "start": 14,
+     "phrase": "Cards show up one by one",
+     "start": 0,
      "end": 24,
      "kind": "term",
      "score": 5,
@@ -298,7 +299,7 @@
      ],
      "recipe": null,
      "guide": null,
-     "rewrite": "one by one, using staggered reveal",
+     "rewrite": "Cards show up one by one, using staggered reveal",
      "subject": "page",
      "detail": null
     },
@@ -352,9 +353,24 @@
      "rewrite": "shakes, using screen shake",
      "subject": "screen",
      "detail": null
+    },
+    {
+     "phrase": "freezes for a second",
+     "start": 56,
+     "end": 76,
+     "kind": "pair",
+     "score": 3,
+     "terms": [
+      "hitstop"
+     ],
+     "recipe": null,
+     "guide": null,
+     "rewrite": "freezes for a second (hit stop)",
+     "subject": "bomb",
+     "detail": null
     }
    ],
-   "compact": "The screen shakes when the bomb goes off and everything freezes for a second.\nscreen(screen-shake)"
+   "compact": "The screen shakes when the bomb goes off and everything freezes for a second.\nscreen(screen-shake)\nbomb(hit-stop)"
   },
   {
    "prompt": "A whoosh when the title flies in, then a deep boom on the logo.",
@@ -380,13 +396,47 @@
   },
   {
    "prompt": "The music gets quieter whenever someone talks.",
-   "suggestions": [],
-   "compact": "The music gets quieter whenever someone talks."
+   "suggestions": [
+    {
+     "phrase": "music gets quieter whenever someone talks",
+     "start": 4,
+     "end": 45,
+     "kind": "pair",
+     "score": 4,
+     "terms": [
+      "duck"
+     ],
+     "recipe": null,
+     "guide": null,
+     "rewrite": "music gets quieter whenever someone talks (sidechain ducking)",
+     "subject": "music",
+     "detail": null
+    }
+   ],
+   "compact": "The music gets quieter whenever someone talks.\nmusic(sidechain-ducking)"
   },
   {
    "prompt": "Make the shot look like an old film with grain and scratches.",
-   "suggestions": [],
-   "compact": "Make the shot look like an old film with grain and scratches."
+   "suggestions": [
+    {
+     "phrase": "old film with grain and scratches",
+     "start": 27,
+     "end": 60,
+     "kind": "pair",
+     "score": 5,
+     "terms": [
+      "dustscratches",
+      "restoration",
+      "filmgrain"
+     ],
+     "recipe": null,
+     "guide": null,
+     "rewrite": "old film with grain and scratches (with dust and scratches)",
+     "subject": "shot",
+     "detail": null
+    }
+   ],
+   "compact": "Make the shot look like an old film with grain and scratches.\nshot(dust-and-scratches)"
   },
   {
    "prompt": "The camera zooms in while moving back so the room seems to stretch.",
@@ -426,18 +476,67 @@
   },
   {
    "prompt": "We cut from the door closing to the door opening in another house.",
-   "suggestions": [],
-   "compact": "We cut from the door closing to the door opening in another house."
+   "suggestions": [
+    {
+     "phrase": "cut from the door closing to the door opening in another",
+     "start": 3,
+     "end": 59,
+     "kind": "term",
+     "score": 3,
+     "terms": [
+      "matchcut"
+     ],
+     "recipe": null,
+     "guide": null,
+     "rewrite": "cut from the door closing to the door opening in another, using match cut",
+     "subject": "shot",
+     "detail": "in"
+    }
+   ],
+   "compact": "We cut from the door closing to the door opening in another house.\nshot(match-cut: in)"
   },
   {
    "prompt": "Her face is lit from one side so half of it is in shadow.",
-   "suggestions": [],
-   "compact": "Her face is lit from one side so half of it is in shadow."
+   "suggestions": [
+    {
+     "phrase": "face is lit from one side so half of it is in shadow",
+     "start": 4,
+     "end": 56,
+     "kind": "pair",
+     "score": 4,
+     "terms": [
+      "splitlight",
+      "contrastratio"
+     ],
+     "recipe": null,
+     "guide": null,
+     "rewrite": "face is lit from one side so half of it is in shadow (with split lighting)",
+     "subject": "face",
+     "detail": "in"
+    }
+   ],
+   "compact": "Her face is lit from one side so half of it is in shadow.\nface(split-lighting: in)"
   },
   {
    "prompt": "The sky turns orange and pink right before sunset.",
-   "suggestions": [],
-   "compact": "The sky turns orange and pink right before sunset."
+   "suggestions": [
+    {
+     "phrase": "sky turns orange and pink right before sunset",
+     "start": 4,
+     "end": 49,
+     "kind": "pair",
+     "score": 4,
+     "terms": [
+      "goldenhour"
+     ],
+     "recipe": null,
+     "guide": null,
+     "rewrite": "sky turns orange and pink right before sunset (at golden hour)",
+     "subject": "sky",
+     "detail": "right"
+    }
+   ],
+   "compact": "The sky turns orange and pink right before sunset.\nsky(golden-hour: right)"
   },
   {
    "prompt": "Text types itself out letter by letter on the screen.",

@@ -198,3 +198,5 @@ a.tag:hover { background: var(--color-line); transform: translateY(var(--motion-
 .crow__t { font-weight: var(--font-weight-medium); }
 .cout { white-space: pre-wrap; word-break: break-word; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .85rem; background: var(--color-surface-alt, #FFF4D6); border-radius: var(--radius-md); padding: var(--space-3); margin: 0; }
 .cout:empty { display: none; }
+.explain { display: flex; align-items: center; gap: 8px; min-height: 36px; color: var(--color-soft, inherit); }
+.explain input { width: 18px; height: 18px; accent-color: var(--color-navy, #14215C); }
