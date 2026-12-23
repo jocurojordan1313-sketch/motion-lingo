@@ -3245,3 +3245,220 @@ miniature|toy|diorama
 product|commercial|ad|unboxing
 fast[- ]paced|fast|energetic|high[- ]energy|quick cuts|hype|snappy
 slow[- ]paced|slow|lingering|contemplative|relaxed|meditative
+calm(?:ly|ing)?
+gentl[ey]
+soft(?:ly)?
+slow(?:ly)?
+subtle
+subtly
+quiet(?:ly)?
+peaceful(?:ly)?
+delicate(?:ly)?
+elegant(?:ly)?
+sad(?:ly)?
+melanchol(?:y|ic)
+tender(?:ly)?
+relax(?:ed|ing)
+serene
+quick(?:ly)?
+heavy
+punch(?:es|y|ing)?
+slams?
+smash(?:es|ing)?
+crash(?:es|ing)?
+explo(?:des?|ding|sions?)
+aggressive(?:ly)?
+crazy
+wild
+powerful
+hype
+no
+not
+never
+without
+avoid
+don['’]?t
+doesn['’]?t
+shouldn['’]?t
+won['’]?t
+isn['’]?t
+stop
+instead of
+punch(?:es|ed|ing)?
+kick(?:s|ed|ing)?
+hits
+smash(?:es|ed|ing)?
+slam(?:s|med|ming)?
+strik(?:es|ing)
+crash(?:es|ed|ing)?
+collid(?:es?|ing)
+attack(?:s|ed|ing)
+credit card
+the beat
+spam
+sales
+word count
+deadline
+goals?
+budget
+slash(?:es|ed|ing)?
+landed
+drops? (?:in|down|onto|into|from)
+falls? (?:in|down|onto|into|from|to)
+touch(?:es)? down
+stomps?
+thuds?
+landing page
+snow
+rain
+leaf
+leaves
+petals?
+feathers?
+asleep
+in love
+jump(?:s|ed|ing)?
+leap(?:s|ed|ing)?
+hop(?:s|ped|ping)?
+bounc(?:es?|ed|ing)
+jump cuts?
+jumps? to the next
+leans? back
+crouch(?:es|ing)?
+explod(?:es?|ed|ing)
+explosions?
+blows? up
+bursts? (?:open|out|into|through)
+goes off
+detonat(?:es?|ed|ing)
+erupts?
+alarms?
+bursts? into (?:tears|laughter|song)
+shatter(?:s|ed|ing)?
+break(?:s|ing)? (?:apart|into|open)
+smash(?:es|ed|ing)? (?:through|into)
+crumbl(?:es?|ing)
+commercial break
+slow[- ]mo(?:tion)?
+fl(?:y|ies|ying) (?:in|out|past|by|across|through|up|off|away|over)
+zoom(?:s|ing)? (?:past|by|across|off)
+shoots? (?:up|across|past|out|off|through)
+dash(?:es|ed|ing)?
+rush(?:es|ing) (?:in|past|by|across|toward|towards)
+races? (?:past|by|across|toward|towards)
+swoop(?:s|ing)?
+zip(?:s|ping)? (?:past|by|across|in|off)
+mood swings?
+runs? (?:in|past|by|across|toward|towards|through|away|up|down)
+sprint(?:s|ing)?
+speed(?:s|ing) (?:past|by|across|off|up|through|away)
+races? (?:past|by|across|toward|towards|through)
+driv(?:es|ing) (?:past|by|through|across|fast)
+chas(?:es|ing)
+running (?:late|out|shoes?|total|gag|costs?)
+spin(?:s|ning)?(?: around)?
+twirl(?:s|ing)?
+whirl(?:s|ing)?
+rotat(?:es|ing)
+spinners?
+spin class
+slid(?:es?|ing) (?:in|up|down|on|across|over|into|from|out)
+swip(?:es|ing) (?:in|up|down|across)
+glid(?:es|ing) (?:in|up|down|across|into)
+com(?:es|ing) in from
+enters?(?: the (?:frame|screen|shot))
+house
+pop(?:s|ping)? (?:up|in|out|on)
+collects?
+unlocks?
+wins?
+levels? up
+celebrat(?:es?|ing)
+gets? (?:a|the|an) (?:coin|star|point|reward|badge|trophy|prize)
+pop-?up window
+windows
+win rate
+(?:letters?|words?|text|title|lyrics) (?:\w+ )?(?:show|come|pop|appear|drop|fly|land|animate|fall)(?:s|ing)?(?: (?:up|in|on|down|out))?(?: (?:one by one|letter by letter|word by word|one at a time))?
+kinetic (?:type|typography|text)
+text messages?
+in other words
+(?:title|logo|name|wordmark|headline)(?: \w+)? (?:shows? up|appears?|comes? (?:in|up|on)|drops?(?: in)?|lands?|reveals?|pops? (?:up|in|on)|flies in|hits)
+reveals? (?:the |our |my )?(?:title|logo|name)
+logo (?:intro|reveal|animation|sting)
+job title
+page title
+(?:logo|title|wordmark|name)(?: \w+)? (?:shows? up|appears?|comes? (?:in|up|on)|slides? (?:in|up|down)|fades? in|forms?|draws?)
+end ?card
+end ?screen
+(?:cuts?|cutting|goes|moves|switch(?:es)?|jumps?|transitions?) (?:to|into|between) (?:the |a |an |another |each )?(?:next |new |other |different )?(?:shots?|scenes?|clips?|locations?|places?)
+next (?:shot|scene|clip)
+between (?:the )?(?:shots|scenes|clips)
+fad(?:es?|ing) (?:in|out|into|to|away)
+dissolv(?:es?|ing)
+blends? into
+drifts? into
+to silence
+series of (?:shots|clips|photos)
+quick (?:cuts|shots|clips)
+shots? of (?:\w+ ){0,3}(?:people|products?|food|places)
+highlights?
+highlight(?:s|ed)? (?:the )?(?:text|word|colou?r)
+(?:hero|villain|boss|character|king|warrior|athlete|team|monster|robot)s?(?: \w+)? (?:stands?|walks? (?:in|out|up|forward|toward|towards)|arrives?|appears?|enters?|steps? (?:in|out|forward|up)|rises?|poses?)
+we (?:first )?see the (?:hero|villain|boss|monster|robot|king)
+look(?:s|ing)? (?:powerful|strong|heroic|tough|badass)
+introduc(?:e|es|ing) the (?:hero|villain|boss|team)
+hero (?:section|image|banner)
+project team
+(?:how |so |really )?(?:huge|massive|enormous|gigantic|giant|vast)
+how big
+huge (?:fan|deal|sale|discount|thanks|button|text|font)
+tech giants?
+(?:realiz|realis)(?:es?|ing)
+notic(?:es|ing)
+sees? (?:the|a|an|it|him|her|them|something)
+looks? (?:up|over|back|shocked|surprised|scared)
+turns? around
+reacts?
+gasps?
+stares?
+we (?:first |then )?see
+you see
+feedback
+users?
+(?:feels?|be|looks?|gets?|is|are) (?:\w+ )?(?:scary|creepy|tense|eerie|uneasy|spooky|terrifying)
+suspense(?:ful)?
+lurk(?:s|ing)?
+creep(?:s|ing) (?:up|in|toward|towards|closer)
+dark (?:hallway|corridor|alley|forest|room)
+(?:feels?|be|looks?|is|are) (?:\w+ )?(?:lonely|dreamy|peaceful|calm|sad|nostalgic|magical|cozy|cosy|serene|melancholic|quiet|romantic|intimate)(?: and (?:a little |a bit |kind of |very |so )?(?:lonely|dreamy|peaceful|calm|sad|nostalgic|magical|cozy|cosy|serene|melancholic|quiet|romantic|intimate))?
+(?:sits?|stands?|walks?) alone
+sunrise
+gaz(?:es|ing)
+sunset (?:clause|date)
+alone together
+(?:feels?|be|looks?|is|are) (?:\w+ )?(?:lonely|sad|intimate|quiet|melancholic|tender|emotional|heartbreaking)(?: and (?:a little |a bit |kind of |very |so )?(?:lonely|dreamy|peaceful|calm|sad|nostalgic|magical|cozy|cosy|serene|melancholic|quiet|romantic|intimate))?
+cr(?:y|ies|ying)
+hugs?
+says goodbye
+whispers?
+hug (?:the )?(?:edge|corner)
+(?:click|tap|press|push|hover)(?:s|ed|es|ing)?(?: (?:on|over))?(?: (?:it|the (?:\w+ )?(?:button|card|icon)|a (?:button|card|icon)))?
+buttons? (?:bounces?|grows?|lights? up|changes?|glows?)
+press release
+push notifications?
+keyboard
+(?:cards?|tiles?|items?|images?|sections?|photos?|products?) (?:\w+ )?(?:appear|show up|come in|slide in|slide up|fade in|load|pop up|pop in|animate)s?(?: (?:one by one|one at a time|in))?
+page loads?
+credit cards?
+load (?:time|speed)
+(?:menu|modal|panel|drawer|dialog|sidebar|card|details?|popup|pop-up) (?:\w+ )?(?:opens?|expands?|slides? (?:in|out|up|over)|appears?|pops? up|comes? (?:in|up))(?: up| out)?
+opens? (?:the|a) (?:menu|modal|panel|drawer|dialog|card)
+scroll(?:s|ed|ing)?(?: (?:down|up|through|past))?(?: the page)?
+doom
+scroll(?:s|ing)? (?:tiktok|instagram)
+medieval
+(?:turns?|morphs?|transforms?|chang(?:es?|ing)|becomes?) into
+morph(?:s|ing)?
+transform(?:s|ing)
+turns? into (?:a )?(?:sale|lead|customer)
+digital transform

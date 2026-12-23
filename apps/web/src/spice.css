@@ -1,0 +1,75 @@
+/* "Spice it up" and saved words: their windows, and the buttons that open them. Values come from the brand tokens. */
+.btn--spice { --hot: color-mix(in srgb, var(--color-red) 84%, var(--color-navy)); background: var(--hot); border-color: var(--hot); color: #fff; }
+.pro { display: inline-block; font-size: 11px; line-height: 1; padding: 3px 6px; border-radius: var(--radius-pill); background: var(--color-brand); color: var(--color-brand-ink); font-weight: var(--font-weight-medium); vertical-align: middle; }
+
+.spice { width: min(760px, calc(100vw - 24px)); max-width: none; max-height: min(92dvh, 860px); padding: 0; border: 0; border-radius: var(--radius-lg); background: var(--color-surface); color: var(--color-ink); box-shadow: var(--shadow-pop); overflow: hidden; }
+.spice[open] { display: flex; flex-direction: column; animation: spice-in var(--motion-duration-slow) var(--motion-ease-spring); }
+.spice::backdrop { background: color-mix(in srgb, var(--color-navy) 60%, transparent); }
+@keyframes spice-in { from { opacity: 0; transform: translateY(40px) scale(.94); } }
+.spice__top { flex: none; display: flex; min-height: 64px; align-items: center; gap: var(--space-4); background: var(--color-brand); color: var(--color-brand-ink); padding: var(--space-3) 64px var(--space-3) var(--space-4); position: relative; }
+.spice__top h2 { outline: none; }
+.spice__pic { width: clamp(110px, 26vw, 190px); flex: none; }
+.spice__x { all: unset; position: absolute; top: var(--space-2); right: var(--space-2); width: 44px; height: 44px; display: grid; place-items: center; font-size: 26px; line-height: 1; cursor: pointer; border-radius: 50%; }
+.spice__x:focus-visible { outline: 3px solid var(--color-brand-ink); }
+.spice__body { flex: 1 1 auto; min-height: 0; overflow: auto; padding: var(--space-4); display: grid; gap: var(--space-4); align-content: start; justify-items: start; }
+.spice__body > p { margin: 0; }
+.spice__for { flex: none; display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: var(--space-3); align-items: center; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-line); }
+.spice__for > div:last-child { display: grid; }
+.spice__for b { font-family: var(--font-display); font-weight: var(--font-weight-display); font-size: var(--font-size-xl); line-height: 1.15; }
+.spice q { font-style: italic; }
+.shelf { display: grid; gap: var(--space-3); width: 100%; }
+.shelf + .shelf { margin-top: var(--space-3); }
+.buys { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: var(--space-3); }
+.sets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 340px)); gap: var(--space-4); }
+.set { display: grid; gap: var(--space-2); align-content: start; }
+.set .buys { grid-template-columns: 1fr 1fr; }
+.set > .btn { justify-self: start; }
+.set__txt span { display: block; font-size: var(--font-size-sm); }
+.buy { display: grid; gap: var(--space-1); grid-template-rows: auto 1fr; cursor: pointer; }
+.buy__btn { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-rows: 1fr auto; justify-items: center; gap: var(--space-2); padding: var(--space-2); text-align: center; border-radius: var(--radius-sm); border: var(--border-width) solid var(--color-line); font-weight: var(--font-weight-medium); font-size: var(--font-size-sm); line-height: 1.2; }
+.buy__btn > span { align-self: center; }
+.buy__btn i { width: 32px; height: 32px; border-radius: 50%; color: var(--color-brand-ink); background: linear-gradient(currentColor 0 0) center / 14px 3px no-repeat, linear-gradient(currentColor 0 0) center / 3px 14px no-repeat, var(--color-brand); transition: transform var(--motion-duration-base) var(--motion-ease-spring); }
+.buy:hover .buy__btn { border-color: var(--color-ink); }
+.buy__btn:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.buy__btn[aria-pressed=true] { border-color: var(--color-red); }
+.buy__btn[aria-pressed=true] i { color: #fff; background: linear-gradient(currentColor 0 0) center / 14px 3px no-repeat, var(--color-red); transform: rotate(180deg); }
+.buy:has([aria-pressed=true]) .slot { box-shadow: 0 0 0 4px var(--color-red); }
+.spice__foot { flex: none; padding: var(--space-3) var(--space-4); border-top: 1px solid var(--color-line); display: grid; gap: var(--space-2); }
+.spice__foot .btn { justify-self: start; }
+.spice__hint { margin: 0; }
+.spice__out { max-height: 104px; overflow: auto; font-size: var(--font-size-sm); }
+.spice__out mark { background: var(--color-hl-recipe); color: inherit; border-radius: 3px; }
+.spice__plan { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); color: var(--color-ink-soft); }
+
+.meal { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); width: 100%; }
+.meal__it { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: var(--space-3); align-items: center; }
+.meal__it.is-off > :not(.ritem__x) { opacity: .4; filter: grayscale(1); }
+.upsell { position: absolute; inset: 0; display: grid; place-items: center; padding: var(--space-4); background: color-mix(in srgb, var(--color-navy) 55%, transparent); overflow: auto; }
+.upsell__box { background: var(--color-surface); border-radius: var(--radius-lg); padding: var(--space-5); width: min(100%, 380px); display: grid; gap: var(--space-3); box-shadow: var(--shadow-pop); animation: spice-in var(--motion-duration-base) var(--motion-ease-spring); }
+.upsell__box h3 { font-size: var(--font-size-xl); }
+.upsell__box p { margin: 0; }
+
+.spice--save { width: min(480px, calc(100vw - 24px)); }
+.spice--save .spice__body { justify-items: stretch; gap: var(--space-3); }
+.saved__what { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.saved__what .slot { width: 72px; }
+.saved__list { display: grid; gap: var(--space-2); margin-top: var(--space-2); }
+.saved__list p { margin: 0; }
+.saved > summary { gap: var(--space-2); }
+.saved .doc > div { flex: 1; }
+#saved { display: grid; gap: var(--space-3); }
+#saved .pending, #saved .pending .btn { color: var(--color-brand-ink); }
+#saved .pending .btn { border-color: currentColor; }
+.saved .doc.is-off > div { opacity: .55; }
+@media (prefers-reduced-motion: reduce) { .buy__btn i { transition: none; } .spice[open], .upsell__box { animation: none; } }
+@media (max-width: 560px) {
+  .spice { max-height: 96dvh; }
+  .spice__top { padding-block: var(--space-1); }
+  .spice__pic { width: 84px; }
+  .spice__for { grid-template-columns: 56px minmax(0, 1fr); padding-block: var(--space-2); }
+  .spice__for b { font-size: var(--font-size-lg); }
+  .buys { grid-template-columns: 1fr 1fr; }
+  .spice__foot { padding-block: var(--space-2); }
+  .spice__foot .btn { padding-inline: var(--space-3); font-size: var(--font-size-sm); }
+  .spice__out { max-height: 64px; }
+}

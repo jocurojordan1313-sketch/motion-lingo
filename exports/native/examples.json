@@ -21,7 +21,27 @@
      ],
      "recipe": null,
      "guide": null,
-     "rewrite": "one by one, using staggered reveal"
+     "rewrite": "one by one, using staggered reveal",
+     "spice": {
+      "pairs": [
+       "letters-with-attitude"
+      ],
+      "first_items": [
+       "accordion",
+       "textreveal",
+       "tilthover",
+       "skeleton",
+       "easing",
+       "megamenu",
+       "morph",
+       "maskreveal",
+       "revealonscroll",
+       "infinitescroll",
+       "wavetext",
+       "choreography"
+      ],
+      "rewrite": "one by one (staggered reveal, plus a little bounce on every letter and a soft pop sound on each)"
+     }
     },
     {
      "phrase": "squishes when it lands",
@@ -35,7 +55,27 @@
      ],
      "recipe": null,
      "guide": null,
-     "rewrite": "squishes when it lands, using landing squash"
+     "rewrite": "squishes when it lands, using landing squash",
+     "spice": {
+      "pairs": [
+       "dust-and-thump"
+      ],
+      "first_items": [
+       "fastfall",
+       "squash",
+       "jumparc",
+       "apexhang",
+       "shake",
+       "hitstop",
+       "doublejump",
+       "walljump",
+       "hapticfeel",
+       "hitmarker",
+       "impactdecal",
+       "dashtrail"
+      ],
+      "rewrite": "squishes when it lands (landing squash, plus a dust puff at the base and a deep impact hit)"
+     }
     }
    ]
   },
@@ -55,7 +95,25 @@
      ],
      "recipe": null,
      "guide": null,
-     "rewrite": "slows down at the end, using ease in / ease out"
+     "rewrite": "slows down at the end, using ease in / ease out",
+     "spice": {
+      "pairs": [],
+      "first_items": [
+       "cushion",
+       "easeoutexpo",
+       "stagger",
+       "accordion",
+       "favouring",
+       "snap",
+       "interpolation",
+       "maskreveal",
+       "mograph",
+       "durationtokens",
+       "keyframe",
+       "oddlysatisfying"
+      ],
+      "rewrite": "slows down at the end (ease in / ease out, plus cushion and a sharp ease-out curve)"
+     }
     }
    ]
   },
@@ -71,7 +129,8 @@
      "terms": [],
      "recipe": "hit-hard",
      "guide": null,
-     "rewrite": "hit to feel hard (clear intensity; wind-up: anticipation, smear frame, speed lines; contact: hit stop, hit flash, impact frame, screen shake, crash zoom; aftermath: knockback, impact debris, damage numbers, follow-through)"
+     "rewrite": "hit to feel hard (clear intensity; wind-up: anticipation, smear frame, speed lines; contact: hit stop, hit flash, impact frame, screen shake, crash zoom; aftermath: knockback, impact debris, damage numbers, follow-through)",
+     "spice": null
     }
    ]
   },
@@ -91,7 +150,25 @@
      ],
      "recipe": null,
      "guide": null,
-     "rewrite": "look powerful (low-angle hero shot)"
+     "rewrite": "look powerful (low-angle hero shot)",
+     "spice": {
+      "pairs": [],
+      "first_items": [
+       "shoulderlevel",
+       "swell",
+       "orbit",
+       "eyelevel",
+       "anamorphic",
+       "kneelevel",
+       "groundlevel",
+       "moneyshot",
+       "arcshot",
+       "dollyzoom",
+       "hitstop",
+       "shake"
+      ],
+      "rewrite": "look powerful (low-angle hero shot, plus shoulder-level shot and a musical swell)"
+     }
     },
     {
      "phrase": "show how huge",
@@ -105,7 +182,27 @@
      ],
      "recipe": null,
      "guide": null,
-     "rewrite": "show how huge (extreme wide establishing shot)"
+     "rewrite": "show how huge (extreme wide establishing shot)",
+     "spice": {
+      "pairs": [
+       "size-it-up"
+      ],
+      "first_items": [
+       "rackfocus",
+       "aerial",
+       "dollyzoom",
+       "scale",
+       "silhouette",
+       "droneflyover",
+       "openingshot",
+       "wide",
+       "coverage",
+       "bridgingshot",
+       "anamorphic",
+       "locationtitle"
+      ],
+      "rewrite": "show how huge (extreme wide establishing shot, plus a slow pull out and a single braam)"
+     }
     }
    ]
   },
@@ -125,7 +222,25 @@
      ],
      "recipe": null,
      "guide": null,
-     "rewrite": "slides away really fast, using whip pan"
+     "rewrite": "slides away really fast, using whip pan",
+     "spice": {
+      "pairs": [],
+      "first_items": [
+       "jumpcut",
+       "stretchtransition",
+       "crashzoom",
+       "motionblur",
+       "pushtransition",
+       "invisiblecut",
+       "whiptilt",
+       "rollingshutter",
+       "speedlines",
+       "whoosh",
+       "doppler",
+       "iris"
+      ],
+      "rewrite": "slides away really fast (whip pan, plus jump cut and stretch transition)"
+     }
     },
     {
      "phrase": "fades into",
@@ -140,7 +255,27 @@
      ],
      "recipe": null,
      "guide": null,
-     "rewrite": "fades into, using cross dissolve"
+     "rewrite": "fades into, using cross dissolve",
+     "spice": {
+      "pairs": [
+       "glint-and-sting"
+      ],
+      "first_items": [
+       "lumafade",
+       "diptowhite",
+       "morphcut",
+       "rippledissolve",
+       "wash",
+       "matchdissolve",
+       "crosszoom",
+       "multipleexposure",
+       "lightleak",
+       "defocus",
+       "fadetoblack",
+       "musiccrossfade"
+      ],
+      "rewrite": "fades into (cross dissolve, plus a shimmer sweep across it and a short logo sting)"
+     }
     }
    ]
   },
@@ -161,7 +296,28 @@
      ],
      "recipe": null,
      "guide": null,
-     "rewrite": "feel lonely (heavy negative space)"
+     "rewrite": "feel lonely (heavy negative space)",
+     "spice": {
+      "pairs": [
+       "air-and-light",
+       "slow-breath"
+      ],
+      "first_items": [
+       "isolation",
+       "gestalt",
+       "figureground",
+       "dutch",
+       "minimalism",
+       "breathingroom",
+       "framewithin",
+       "dominance",
+       "shortsiding",
+       "silhouette",
+       "fillframe",
+       "horizonline"
+      ],
+      "rewrite": "feel lonely (heavy negative space, plus soft god rays and dust drifting in the air)"
+     }
     },
     {
      "phrase": "dreamy",
@@ -177,7 +333,28 @@
      ],
      "recipe": null,
      "guide": null,
-     "rewrite": "dreamy (shallow depth of field, f/1.4 bokeh)"
+     "rewrite": "dreamy (shallow depth of field, f/1.4 bokeh)",
+     "spice": {
+      "pairs": [
+       "air-and-light",
+       "slow-breath"
+      ],
+      "first_items": [
+       "catseye",
+       "ovalbokeh",
+       "swirlybokeh",
+       "bokehballs",
+       "aperture",
+       "splitdiopter",
+       "focusfalloff",
+       "deepfocus",
+       "sensorsize",
+       "diffusion",
+       "halation",
+       "softfocus"
+      ],
+      "rewrite": "dreamy (shallow depth of field, f/1.4 bokeh, plus soft god rays and dust drifting in the air)"
+     }
     }
    ]
   },
@@ -196,7 +373,25 @@
      ],
      "recipe": null,
      "guide": null,
-     "rewrite": "background is blurry, using shallow depth of field"
+     "rewrite": "background is blurry, using shallow depth of field",
+     "spice": {
+      "pairs": [],
+      "first_items": [
+       "bokehballs",
+       "catseye",
+       "ovalbokeh",
+       "swirlybokeh",
+       "aperture",
+       "splitdiopter",
+       "focusfalloff",
+       "sensorsize",
+       "anamorphic",
+       "rackfocus",
+       "ndfilter",
+       "foregroundframing"
+      ],
+      "rewrite": "background is blurry (shallow depth of field, plus bokeh balls from background lights and cat’s-eye bokeh)"
+     }
     },
     {
      "phrase": "look washed out",
@@ -209,7 +404,25 @@
      ],
      "recipe": null,
      "guide": null,
-     "rewrite": "look washed out, using contrast"
+     "rewrite": "look washed out, using contrast",
+     "spice": {
+      "pairs": [],
+      "first_items": [
+       "liftedblacks",
+       "crushedblacks",
+       "curves",
+       "tonalrange",
+       "bleachbypass",
+       "colorwheels",
+       "pastel",
+       "fadedfilm",
+       "clarity",
+       "huevshue",
+       "grading",
+       "filmemulation"
+      ],
+      "rewrite": "look washed out (contrast, plus lifted, faded blacks and crushed blacks)"
+     }
     }
    ]
   },
@@ -225,7 +438,8 @@
      "terms": [],
      "recipe": null,
      "guide": "bold",
-     "rewrite": null
+     "rewrite": null,
+     "spice": null
     }
    ]
   },
@@ -243,7 +457,25 @@
      ],
      "recipe": null,
      "guide": null,
-     "rewrite": "camera follows, using tracking shot"
+     "rewrite": "camera follows, using tracking shot",
+     "spice": {
+      "pairs": [],
+      "first_items": [
+       "crabshot",
+       "russianarm",
+       "carmount",
+       "gimbal",
+       "steadicam",
+       "rearshot",
+       "counterdolly",
+       "arcshot",
+       "wide",
+       "fpvdrone",
+       "pan",
+       "dollytrack"
+      ],
+      "rewrite": "camera follows (tracking shot, plus crab shot and russian arm)"
+     }
     }
    ]
   },
@@ -261,7 +493,25 @@
      ],
      "recipe": null,
      "guide": null,
-     "rewrite": "one by one, using staggered reveal"
+     "rewrite": "one by one, using staggered reveal",
+     "spice": {
+      "pairs": [],
+      "first_items": [
+       "accordion",
+       "tilthover",
+       "skeleton",
+       "easing",
+       "megamenu",
+       "morph",
+       "maskreveal",
+       "overshoot",
+       "revealonscroll",
+       "infinitescroll",
+       "choreography",
+       "listreorder"
+      ],
+      "rewrite": "one by one (staggered reveal, plus accordion and tilt on hover)"
+     }
     },
     {
      "phrase": "bounces",
@@ -274,7 +524,28 @@
      ],
      "recipe": null,
      "guide": null,
-     "rewrite": "bounces, using squash and stretch"
+     "rewrite": "bounces, using squash and stretch",
+     "spice": {
+      "pairs": [
+       "windup-and-wobble",
+       "press-and-ripple"
+      ],
+      "first_items": [
+       "followthrough",
+       "arcs",
+       "weight",
+       "slapstick",
+       "easeoutbounce",
+       "cartoonphysics",
+       "doublebounce",
+       "exaggeration",
+       "typestretch",
+       "momentum",
+       "spacing",
+       "settle"
+      ],
+      "rewrite": "bounces (squash and stretch, plus a quick anticipation beat first and an overshoot and settle)"
+     }
     },
     {
      "phrase": "when you hover",
@@ -287,7 +558,28 @@
      ],
      "recipe": null,
      "guide": null,
-     "rewrite": "when you hover, using hover effect"
+     "rewrite": "when you hover, using hover effect",
+     "spice": {
+      "pairs": [
+       "press-and-ripple",
+       "windup-and-wobble"
+      ],
+      "first_items": [
+       "tilthover",
+       "magnetic",
+       "customcursor",
+       "pickuplift",
+       "focusring",
+       "tooltipanim",
+       "hoverreveal",
+       "dropshadow",
+       "bentogrid",
+       "animunderline",
+       "draganddrop",
+       "stagger"
+      ],
+      "rewrite": "when you hover (hover effect, plus a squashy press state and a ripple from the touch point)"
+     }
     }
    ]
   },
@@ -305,7 +597,27 @@
      ],
      "recipe": null,
      "guide": null,
-     "rewrite": "shakes, using screen shake"
+     "rewrite": "shakes, using screen shake",
+     "spice": {
+      "pairs": [
+       "crack-and-ring"
+      ],
+      "first_items": [
+       "hitstop",
+       "debris",
+       "smear",
+       "impactframe",
+       "hitflash",
+       "knockback",
+       "crashzoom",
+       "anticipation",
+       "dmgnum",
+       "speedlines",
+       "spriteshake",
+       "shaketransition"
+      ],
+      "rewrite": "shakes (screen shake, plus a shockwave ring and a single white flash frame)"
+     }
     }
    ]
   },
@@ -324,7 +636,25 @@
      ],
      "recipe": null,
      "guide": null,
-     "rewrite": "deep boom, using sub drop"
+     "rewrite": "deep boom, using sub drop",
+     "spice": {
+      "pairs": [],
+      "first_items": [
+       "impacthit",
+       "braam",
+       "textslam",
+       "downer",
+       "bassdrop",
+       "distortion",
+       "sweetener",
+       "soundlayering",
+       "riser",
+       "ducksfx",
+       "debrissfx",
+       "whooshtohit"
+      ],
+      "rewrite": "deep boom (sub drop, plus a layered impact hit and a trailer braam)"
+     }
     }
    ]
   },
@@ -350,7 +680,25 @@
      ],
      "recipe": null,
      "guide": null,
-     "rewrite": "zooms in while moving, using dolly zoom"
+     "rewrite": "zooms in while moving, using dolly zoom",
+     "spice": {
+      "pairs": [],
+      "first_items": [
+       "ecu",
+       "handheld",
+       "dutch",
+       "framewithin",
+       "smashcut",
+       "rackfocus",
+       "pushin",
+       "establishing",
+       "hero",
+       "silhouette",
+       "anamorphic",
+       "negative"
+      ],
+      "rewrite": "zooms in while moving (dolly zoom, plus extreme close-up and handheld camera)"
+     }
     },
     {
      "phrase": "room seems to stretch",
@@ -363,7 +711,25 @@
      ],
      "recipe": null,
      "guide": null,
-     "rewrite": "room seems to stretch (dolly zoom)"
+     "rewrite": "room seems to stretch (dolly zoom)",
+     "spice": {
+      "pairs": [],
+      "first_items": [
+       "ecu",
+       "handheld",
+       "dutch",
+       "framewithin",
+       "smashcut",
+       "rackfocus",
+       "pushin",
+       "establishing",
+       "hero",
+       "silhouette",
+       "anamorphic",
+       "negative"
+      ],
+      "rewrite": "room seems to stretch (dolly zoom, plus extreme close-up and handheld camera)"
+     }
     }
    ]
   },
@@ -393,7 +759,25 @@
      ],
      "recipe": null,
      "guide": null,
-     "rewrite": "letter by letter, using typewriter text"
+     "rewrite": "letter by letter, using typewriter text",
+     "spice": {
+      "pairs": [],
+      "first_items": [
+       "terminal",
+       "monospace",
+       "textscramble",
+       "locationtitle",
+       "slabserif",
+       "streamingtext",
+       "typingsfx",
+       "asciitype",
+       "textanimator",
+       "interstitial",
+       "serif",
+       "splitflap"
+      ],
+      "rewrite": "letter by letter (typewriter text, plus terminal text and monospaced type)"
+     }
     }
    ]
   },
@@ -416,7 +800,25 @@
      ],
      "recipe": null,
      "guide": null,
-     "rewrite": "black and white except for the red, using selective colour"
+     "rewrite": "black and white except for the red, using selective colour",
+     "spice": {
+      "pairs": [],
+      "first_items": [
+       "graphicnoir",
+       "secondaries",
+       "dominance",
+       "huevshue",
+       "powerwindow",
+       "sepia",
+       "duotone",
+       "desaturated",
+       "noir",
+       "cyanotype",
+       "monochromatic",
+       "relighting"
+      ],
+      "rewrite": "black and white except for the red (selective colour, plus graphic noir and secondary correction)"
+     }
     }
    ]
   },
@@ -434,7 +836,25 @@
      ],
      "recipe": null,
      "guide": null,
-     "rewrite": "shatters, using shatter"
+     "rewrite": "shatters, using shatter",
+     "spice": {
+      "pairs": [],
+      "first_items": [
+       "destruction",
+       "cellpattern",
+       "cardwipe",
+       "debris",
+       "fractalnoise",
+       "debrissfx",
+       "opticalflow",
+       "smokesim",
+       "pixelate",
+       "zerog",
+       "explosion",
+       "shockwave"
+      ],
+      "rewrite": "shatters (shatter, plus a destruction simulation and falling debris and cell pattern)"
+     }
     }
    ]
   },
@@ -452,7 +872,25 @@
      ],
      "recipe": null,
      "guide": null,
-     "rewrite": "tilted so the horizon (Dutch angle)"
+     "rewrite": "tilted so the horizon (Dutch angle)",
+     "spice": {
+      "pairs": [],
+      "first_items": [
+       "snorricam",
+       "dronetone",
+       "handheld",
+       "ecu",
+       "cameraroll",
+       "dollyzoom",
+       "diagonal",
+       "framewithin",
+       "horizonline",
+       "dutchcomp",
+       "dynamiccomp",
+       "shortsiding"
+      ],
+      "rewrite": "tilted so the horizon (Dutch angle, plus a snorricam shot and drone tone)"
+     }
     }
    ]
   },
@@ -471,7 +909,28 @@
      ],
      "recipe": null,
      "guide": null,
-     "rewrite": "menu slides in from the side, using side drawer"
+     "rewrite": "menu slides in from the side, using side drawer",
+     "spice": {
+      "pairs": [
+       "blur-and-settle",
+       "open-and-dim"
+      ],
+      "first_items": [
+       "hamburger",
+       "bottomsheet",
+       "modalentrance",
+       "easeoutelastic",
+       "dragdismiss",
+       "popin",
+       "toast",
+       "stagger",
+       "sharedelement",
+       "rubberband",
+       "magicmove",
+       "morphicon"
+      ],
+      "rewrite": "menu slides in from the side (side drawer, plus motion blur on the move and a small overshoot and settle)"
+     }
     }
    ]
   },
@@ -487,7 +946,8 @@
      "terms": [],
      "recipe": null,
      "guide": "dynamic",
-     "rewrite": null
+     "rewrite": null,
+     "spice": null
     },
     {
      "phrase": "sparkle when you collect",
@@ -501,7 +961,27 @@
      ],
      "recipe": null,
      "guide": null,
-     "rewrite": "sparkle when you collect, using collect burst"
+     "rewrite": "sparkle when you collect, using collect burst",
+     "spice": {
+      "pairs": [
+       "pop-and-burst"
+      ],
+      "first_items": [
+       "pickupbounce",
+       "lootdrop",
+       "magnetpickup",
+       "levelup",
+       "juice",
+       "powerup",
+       "xpgain",
+       "rumble",
+       "particles",
+       "easeoutelastic",
+       "rubberband",
+       "idle"
+      ],
+      "rewrite": "sparkle when you collect (collect burst, plus a quick spring in size and a small confetti burst)"
+     }
     }
    ]
   }

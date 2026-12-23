@@ -1,7 +1,9 @@
-import { INTENSITY, LEVELS, addDetails, apply, padOptions, buildContext, buildGuide, detailText, find, guideAreas, namedTerms, parseHandoff, projectPicks, questionsForHit, recipeClause, weave, weaveRecipe, type Answers, type Hit, type Level, type NamedTerm, type Project, type ProjectContext, type ProjectPick, type RecipeChoice } from '@motion-lingo/coach';
+import { INTENSITY, LEVELS, addDetails, apply, padOptions, buildContext, buildGuide, detailText, find, guideAreas, leadWording, namedTerms, parseHandoff, projectPicks, questionsForHit, recipeClause, weave, weaveRecipe, type Answers, type Hit, type Level, type NamedTerm, type Project, type ProjectContext, type ProjectPick, type RecipeChoice } from '@motion-lingo/coach';
 import { followUpsHTML, wireFollowUps } from '@motion-lingo/coach-ui/followups';
 import type { Recipe, Term } from '@motion-lingo/catalog';
 import { sprint, startSprint, toast } from '@motion-lingo/brand';
+import { mountSpice } from '../spice.ts';
+import { mountSaved } from '../saved.ts';
 import { areas, byId, copy, esc, guides, load, questions, recipes, save, slot, strength, terms, termLink, triggers } from '../lib.ts';
 
 const SAMPLE = 'Logo intro for my channel. I want it to be bold. The letters show up one by one, then a ball drops in, squishes when it lands, and the title slides up and slows down at the end. Then we see the hero on a cliff. When the hero punches the robot, I want the hit to feel hard. I want them to look powerful, and I want to show how huge the city behind them is. The camera slides away really fast to the next shot, which fades into the end card. The ending should feel lonely and a little dreamy.';
@@ -30,6 +32,7 @@ export function renderCoach(main: HTMLElement): () => void {
     <button class="poster__scene" id="scene" type="button" aria-label="A chameleon sprinting at full speed. Tap to make it zoom off and change color.">${sprint()}</button>
   </div>
   <div class="wrap">
+    <div id="spice"></div>
     <div class="coach">
       <div class="stack">
         <details class="proj panel" id="proj">
@@ -59,6 +62,7 @@ export function renderCoach(main: HTMLElement): () => void {
         </details>
         <div class="pending" id="pending" role="status" hidden><span id="pendingText"></span><button class="btn btn--ghost btn--sm" type="button" id="pendingX">Cancel</button></div>
         <div class="editor"><div class="editor__bd" id="bd" aria-hidden="true"></div><textarea class="editor__ta" id="prompt" spellcheck="false" aria-label="Your prompt"></textarea></div>
+        <div id="saved"></div>
         <div class="legend"><span><mark class="hl"></mark>Term</span><span><mark class="hl hl--goal"></mark>Goal</span><span><mark class="hl hl--recipe"></mark>Recipe</span><span><mark class="hl hl--guide"></mark>Too vague</span><span><mark class="hl hl--pair"></mark>Loose match</span></div>
         <div class="row">
           <button class="btn btn--primary" id="applyAll" type="button">Apply all picks</button>
@@ -175,6 +179,7 @@ export function renderCoach(main: HTMLElement): () => void {
     bd.scrollTop = ta.scrollTop;
   }
 
+  const saveBtn = (i: number) => `<button class="btn btn--ghost btn--sm" type="button" data-act="saveword" data-i="${i}">Save to a word <span class="pro">Pro</span></button>`;
   const recipeItem = (m: Hit, [id, note]: [string | null, string]) => {
     const t = id ? byId.get(id) : undefined;
     const [title, ...rest] = note.split(':');
@@ -192,7 +197,7 @@ export function renderCoach(main: HTMLElement): () => void {
         <div class="radd"><input class="field" type="text" list="termNames" data-radd="${i}" placeholder="Add a step: type a term, like dutch angle" aria-label="Add a step to this recipe"><button class="btn btn--ghost btn--sm" type="button" data-raddgo="${i}">Add</button></div></div>
       <div class="rint"><label for="rint${i}"><b>Intensity</b> <span>${esc(INTENSITY[st.intensity - 1]!)}</span></label><input type="range" id="rint${i}" min="1" max="5" step="1" value="${st.intensity}" data-rint="${i}" aria-valuetext="${esc(INTENSITY[st.intensity - 1]!)}"><div class="rint__ends small muted"><span>Subtle</span><span>Extreme</span></div></div>
       <div class="gres"><div>Your prompt would say: <q>${esc(m.phrase)} (${esc(clause)})</q></div>
-      <div class="row"><button class="btn btn--primary btn--sm" type="button" data-act="recipe" data-i="${i}">Add to “${esc(short(m.phrase))}”</button></div></div></div>`;
+      <div class="row"><button class="btn btn--primary btn--sm" type="button" data-act="recipe" data-i="${i}">Add to “${esc(short(m.phrase))}”</button>${saveBtn(i)}</div></div></div>`;
   }
   const short = (p: string) => (p.length > 28 ? p.slice(0, 26).trimEnd() + '…' : p);
   const lead = (m: Hit) => (m.kind === 'goal' ? `To <q>${esc(m.phrase)}</q>, try` : m.kind === 'pair' ? `<q>${esc(m.phrase)}</q> sounds like` : `<q>${esc(m.phrase)}</q> could be`);
@@ -216,7 +221,7 @@ export function renderCoach(main: HTMLElement): () => void {
       </details>
       ${followUpsHTML(asksFor(m, t), aget(akey(m, t)), 'hit:' + i, 'chip chip--brand')}
       <div class="gres"><div>Your prompt would say: <q>${esc(weave(m.phrase, m, t, details(m, t)))}</q></div>
-      <div class="row"><button class="btn btn--primary btn--sm" type="button" data-act="swap" data-i="${i}" data-j="${j}">Add to “${esc(short(m.phrase))}”</button></div></div>
+      <div class="row"><button class="btn btn--primary btn--sm" type="button" data-act="swap" data-i="${i}" data-j="${j}">Add to “${esc(short(m.phrase))}”</button><button class="btn btn--sm btn--spice" type="button" data-act="spice" data-i="${i}">Spice it up</button>${saveBtn(i)}</div></div>
     </div>`;
   }
 
@@ -270,6 +275,15 @@ export function renderCoach(main: HTMLElement): () => void {
     old.replaceWith(card);
   }
 
+  const saved = mountSaved($('saved'), { ta, changed: ids => { settle(ids); active = -1; analyse(); } });
+  const spice = mountSpice($('spice'), {
+    text: () => ta.value, project: () => pctx, save: (ids, phrase) => saved.ask({ terms: ids }, phrase),
+    add: (at, wording, ids, meal) => { ta.value = ta.value.slice(0, at.end) + wording + ta.value.slice(at.end); settle(ids); active = -1; analyse(); toast((meal ? 'Recipe' : at.term.name) + ' added to “' + short(at.phrase) + '”'); }
+  });
+  function openSpice(m: Hit) {
+    const term = picked(m), d = details(m, term), goal = m.kind !== 'term' && !(d && term.plainAdd);
+    spice.open({ start: m.start, end: m.end, phrase: m.phrase, term, also: m.terms, lead: leadWording(term, goal) + (d ? ' ' + d : '') });
+  }
   function grow() { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; }
   function analyse() {
     grow();
@@ -330,7 +344,7 @@ export function renderCoach(main: HTMLElement): () => void {
     if (b > a) attachAt(pending, a, b);
   }
 
-  ta.addEventListener('input', analyse);
+  ta.addEventListener('input', e => { analyse(); saved.typed(e); });
   ta.addEventListener('scroll', () => { bd.scrollTop = ta.scrollTop; });
   ta.addEventListener('click', caretCheck);
   ta.addEventListener('keyup', caretCheck);
@@ -371,6 +385,8 @@ export function renderCoach(main: HTMLElement): () => void {
     if (d.rdrop != null) { const st = rget(matches[ci]!); st.extra = st.extra.filter(x => x !== d.rdrop); drawCard(ci); return; }
     if (d.raddgo != null) { addStep(+d.raddgo); return; }
     if (d.act === 'recipe') { addRecipe(+d.i!); return; }
+    if (d.act === 'spice') { openSpice(matches[+d.i!]!); return; }
+    if (d.act === 'saveword') { const m = matches[+d.i!]!; saved.ask(m.kind === 'recipe' ? { terms: [], recipe: { id: m.recipe!.id, ...rget(m) } } : { terms: [picked(m).id] }, m.phrase); return; }
     if (d.act !== 'swap' && d.act !== 'snip') return;
     const hit = matches[+d.i!]!, term = hit.terms[+d.j!]!;
     if (d.act === 'swap') { ta.value = apply(ta.value, [{ hit, term, details: details(hit, term) }]); settle([term.id]); answers.delete(akey(hit, term)); active = -1; analyse(); toast(term.name + ' added to “' + short(hit.phrase) + '”'); }
@@ -420,7 +436,7 @@ export function renderCoach(main: HTMLElement): () => void {
     active = -1; analyse(); toast(`${n} suggestion${n > 1 ? 's' : ''} applied`);
   });
   $('copyPrompt').addEventListener('click', () => copy(ta.value, 'Prompt'));
-  $('sample').addEventListener('click', () => { ta.value = SAMPLE; active = -1; analyse(); });
+  $('sample').addEventListener('click', () => { ta.value = SAMPLE; active = -1; analyse(); saved.fresh(); });
   $('lvl').addEventListener('click', e => { const b = (e.target as HTMLElement).closest<HTMLElement>('button'); if (!b) return; level = b.dataset.l as Level; save('level', level); drawLevel(); active = -1; analyse(); });
 
   let projT = 0;
@@ -472,5 +488,5 @@ export function renderCoach(main: HTMLElement): () => void {
   if (pctx) $<HTMLDetailsElement>('proj').open = true;
   analyse();
 
-  return () => { unwire(); stopSprint(); ro.disconnect(); removeEventListener('resize', onResize); removeEventListener('message', onMsg); };
+  return () => { unwire(); saved.stop(); stopSprint(); ro.disconnect(); removeEventListener('resize', onResize); removeEventListener('message', onMsg); };
 }
