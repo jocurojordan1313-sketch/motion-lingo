@@ -17,7 +17,8 @@
     "loops": "node --experimental-strip-types scripts/build-loops.ts",
     "loops:preview": "node --experimental-strip-types scripts/build-loop-preview.ts",
     "sounds": "node --experimental-strip-types scripts/build-sounds.ts",
-    "tokens": "node --experimental-strip-types scripts/build-tokens.ts"
+    "tokens": "node --experimental-strip-types scripts/build-tokens.ts",
+    "export:native": "node --experimental-strip-types scripts/export-native.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
