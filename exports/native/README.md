@@ -1,0 +1,29 @@
+# Chamotion Lingo coach data for native apps
+
+Plain JSON made from the same catalog and engine as the web app, Claude connector and `@motion-lingo/coach-ui`.
+Made for Bin Wizard (Rust + egui), usable by any app. Regenerate with `npm run export:native`.
+
+| File | What it holds |
+| --- | --- |
+| `terms.json` | 1,318 terms: id, name, category, description, prompt_wording, also_called, replaces_vague_wording, adds_after_goal, tools, related, learn_url |
+| `recipes.json` | Effect recipes: goal, cues, phases with steps (term id + note), and the 5 intensity words |
+| `guides.json` | Guided picks for vague words like "bold": options, strength, areas |
+| `rules.json` | The matching rules as data: every pattern per term (cues, goals, alt, pairs, ctx, not, medium), media words, category media, levels, scores, tie order, rewrite templates, project brief words (project_lex), and the scoring steps in plain words |
+| `examples.json` | 25 prompts with the exact suggestions this engine gives (spans, kinds, scores, term options, rewrite). Use as a conformance test |
+| `patterns.txt` | Every pattern once, one per line, for a regex compile check |
+
+## Regex in Rust
+All 3,243 patterns compile with the `regex` crate (no lookaround, no backreferences; the export refuses any that
+would need them), and on every example prompt they match exactly the same text as in JavaScript.
+`scripts/check-rust-regex` is the check (`cargo run --release -- ../../exports/native`). The recipe:
+wrap each pattern as `\b(?:PATTERN)\b`, replace `\b` with `(?-u:\b)`, `\w` with `[0-9A-Za-z_]` and `\d` with `[0-9]`
+(JavaScript's are ASCII-only), keep Unicode on, and build with `RegexBuilder::case_insensitive(true)`.
+Rust reports byte offsets; `examples.json` gives UTF-16 offsets, which are the same for its ASCII prompts.
+
+## Size
+About 1.3 MB as written, about 250 KB gzipped (terms 150 KB, rules 75 KB). Leave out `learn_url` and `tools` to save more.
+
+## Ownership
+Everything here was written for this project (term descriptions, rules, recipes, examples). Term names are
+the industry's own vocabulary, checked against public glossaries in `research/sources`. No third-party text,
+art or samples are included. The repository has no licence file yet, so all rights stay with its owner.
