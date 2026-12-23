@@ -14,7 +14,8 @@
     "dev": "npm run dev -w @motion-lingo/web",
     "build": "npm run build -w @motion-lingo/web",
     "source-check": "node --experimental-strip-types scripts/source-check.ts",
-    "tokens": "node --experimental-strip-types scripts/build-tokens.ts"
+    "tokens": "node --experimental-strip-types scripts/build-tokens.ts",
+    "export:native": "node --experimental-strip-types scripts/export-native.ts"
   },
   "devDependencies": {
     "typescript": "^7.1.2",

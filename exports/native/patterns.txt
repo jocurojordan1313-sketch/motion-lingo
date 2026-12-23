@@ -1,0 +1,3243 @@
+hits? (?:to )?feel (?:hard|heavy|strong|powerful)
+hits? (?:hard|harder)
+feel (?:the )?impact
+punchy (?:hits?|combat|attacks?|punch(?:es)?)
+impactful
+heavy (?:hits?|punch(?:es)?|attacks?)
+crunchy (?:hits?|combat)
+hit feels? (?:weak|soft|floaty)
+feel (?:fast|quick|speedy|rapid)
+sense of speed
+look (?:fast|quick)
+feel (?:heavy|weighty|massive)
+have weight
+(?:giant|massive|huge) (?:creature|robot|mech|monster|boss)
+(?:epic|big|dramatic) reveal
+reveal (?:the )?(?:hero|title|logo|villain|boss)
+feel (?:epic|grand|cinematic)
+feel (?:cute|playful|fun|bouncy|whimsical)
+look (?:cute|adorable)
+cartoony
+feel (?:polished|premium|slick|smooth|high[- ]end)
+look (?:premium|expensive|polished)
+build (?:tension|suspense|dread)
+feel (?:scary|creepy|tense|eerie|ominous)
+unsettling
+bold(?:er)?
+striking
+eye[- ]catching
+loud
+in your face
+cool(?:er)?
+awesome
+sick
+dope
+badass
+amazing
+dynamic
+energetic
+lively
+exciting
+more energy
+pop(?:s|py)?
+modern
+fresh
+trendy
+contemporary
+up to date
+current
+clean
+simple
+minimal(?:ist)?
+sleek
+not cluttered
+tidy
+fun(?:ny)?
+playful
+cute
+quirky
+silly
+goofy
+epic
+grand
+massive
+huge
+legendary
+big moment
+smooth(?:er)?
+seamless
+fluid
+flowy
+buttery
+professional
+polished
+high quality
+corporate
+pro
+proper
+dramatic
+intense
+emotional
+moving
+powerful moment
+better
+nicer
+look good
+more interesting
+engaging
+stand out
+more professional looking
+game(?:play)?
+player
+enem(?:y|ies)
+boss
+combat
+level
+sprite
+unity
+unreal
+roblox
+godot
+npc
+rpg
+platformer
+fighting game
+controller
+hp
+video
+film
+movie
+shot
+scene
+edit(?:ing)?
+footage
+trailer
+music video
+reel
+tiktok
+youtube
+commercial
+ad
+documentary
+vlog
+premiere
+cinematic
+clip
+camera
+lens
+angle
+website
+site
+web
+app
+ui
+ux
+button
+page
+landing
+menu
+hover
+dashboard
+interface
+figma
+onboarding
+toggle
+illustration
+drawing
+comic
+manga
+anime
+cartoon
+sketch
+frame[- ]by[- ]frame
+hand[- ]drawn
+procreate
+poster
+layers? (?:move|moving) at different speeds
+background moves slower
+depth when (?:you )?scroll(?:s|ing)?
+background
+layers?
+foreground
+slower
+different speeds?
+depth
+scroll(?:ing)?
+layers
+one (?:by|after) (?:one|another)
+one at a time
+in sequence
+feel (?:polished|premium|slick)
+items?
+cards?
+letters?
+words?
+icons?
+elements?
+buttons?
+one after
+in turn
+cascade
+after each other
+one by one
+list
+cards
+grid
+loading (?:placeholder|state)s?
+gr[ae]y boxes? while (?:it )?loads?
+loading
+loads
+placeholders?
+gr[ae]y
+shimmer
+boxes
+feed
+scroll(?:s|ing)? across (?:forever|endlessly|nonstop)
+ticker
+endless(?:ly)? scrolling text
+text
+logos?
+banner
+loops?
+looping
+forever
+endless(?:ly)?
+header
+(?:turns|changes|transforms) into (?:a |another )?shape
+blobby
+melts? into
+shapes?
+blobs?
+logo
+turns? into
+transforms?
+changes? into
+becomes?
+icon
+(?:sections?|panels?|questions?) (?:that )?(?:open|expand) (?:and close|when (?:you )?click(?:ed)?)
+(?:faq|questions) (?:that )?(?:open|expand)
+(?:card|tile) (?:flips?|turns?) over
+flips? (?:around )?to (?:show|reveal) the (?:back|other side)
+(?:too many|everything) (?:things )?(?:move|moving|animates?) at once
+order (?:the )?(?:elements|things) (?:come|animate) in
+make (?:the )?(?:page|screen|ui) (?:feel )?(?:organised|organized|calm|clear)
+(?:card|button|thumbnail|tile) (?:grows|expands|opens) (?:into|to (?:become|fill)) the (?:whole |full )?(?:page|screen)
+(?:trail|particles|dots) (?:following|behind|after) the (?:mouse|cursor|pointer)
+(?:circle|dot|blob) (?:that )?follows? the (?:mouse|cursor)
+(?:custom|fancy|special) (?:cursor|pointer|mouse)
+(?:consistent|same) (?:animation )?(?:speeds?|timings?) (?:across|everywhere|for every)
+design system
+tokens?
+(?:button|icon|element|it) pulls? back (?:a bit |slightly )?(?:before|then) (?:it )?(?:shoots|flies|zooms|leaves)
+(?:lands?|drops?) (?:in )?(?:and|then) bounces? (?:a few times|a couple times)
+wobbles? (?:back and forth|like (?:jelly|a spring)) (?:before|then) (?:it )?(?:stops|settles)
+jelly(?:-like)? wobble
+(?:shoots|snaps|zips) in (?:fast|quickly) (?:and|then) (?:glides|settles|slows) (?:softly )?into place
+(?:feel|look) (?:premium|crisp|snappy|apple[- ]like)
+slows? down (?:at|towards?|near) the end
+starts? (?:slow|slowly|gently) and (?:ends|stops|finishes) (?:slow|slowly|gently)
+slow (?:at )?(?:both|each) ends?
+(?:slowly|gently|softly) (?:appears|disappears|shows up|goes away)
+(?:fades|fade) (?:in|out|away)
+music
+audio
+sound
+black
+white
+(?:fade|fades) out (?:and|then) (?:the )?(?:new|next) (?:one|screen|content|page) fades in
+fades? into (?:the )?(?:next|end|another|a new)
+screen
+tab
+(?:frosted|blurry|see-through|translucent) glass (?:panels?|cards?|look|ui)
+blurs? (?:what's|what is|everything) behind (?:it|the panel)
+(?:feel|look) (?:modern|premium|sleek|airy)
+(?:phone|device) (?:vibrates|buzzes|taps) (?:when|on) (?:you )?(?:tap|press|toggle)
+(?:little|tiny|small) (?:buzz|vibration|tap) (?:when|on)
+scroll(?:ing)? (?:down )?(?:moves|makes) (?:it|the (?:page|section|panels)) (?:go |move |slide )?sideways
+sideways scroll(?:ing)?
+(?:when|if) (?:you )?(?:hover|mouse over|put the mouse on)
+reacts? (?:when|to) the (?:mouse|cursor)
+(?:spinning|rotating) (?:circle|wheel|thing) (?:while|when) (?:it )?loads?
+loading (?:circle|wheel|animation)
+(?:after effects|ae) animation (?:on|in|for) (?:the|my|a) (?:website|app)
+(?:lightweight|small) (?:vector )?animation file
+(?:buttons?|icons?|links?) (?:should |that )?(?:moves?|leans?|pulls?|follows?) (?:toward|towards|to) the (?:mouse|cursor)
+(?:feel|look) (?:playful|premium|award[- ]winning)
+(?:little|tiny|small) animation when (?:you )?(?:like|tap|click|toggle|press|save)
+(?:heart|like|star) (?:bursts|pops) when
+make (?:the )?(?:app|ui|button|interface) (?:feel )?(?:delightful|alive|fun)
+(?:popup|pop[- ]up|dialog|modal|window) (?:appears|opens|slides|pops) (?:in|up)
+background (?:dims|darkens) (?:when|as) (?:the )?(?:popup|modal|dialog)
+(?:menu|hamburger) (?:icon )?(?:should )?(?:turns?|changes?|morphs?) into (?:an )?x
+(?:play|icon) (?:turns|changes|morphs) into (?:a )?(?:pause|another icon)
+numbers? (?:counts?|count|rolls?|ticks?) up
+(?:stats?|numbers?|price) (?:that )?(?:count|counts|roll|rolls) (?:up|to)
+(?:smooth|animated) (?:change|switch) between (?:the )?(?:pages|screens)
+pages? (?:slide|fade|flip) (?:in|between)
+(?:turns|flips) like (?:a )?(?:book|magazine) page
+page (?:turns|curls|flips) over
+(?:feel|look) like (?:a )?(?:book|magazine|storybook)
+(?:moves|travels|flies) along (?:a |the )?(?:line|curve|path|route)
+follows? (?:a |the )?(?:dotted )?(?:line|route|path) (?:on the map)?
+button (?:squishes|shrinks|sinks|presses in) (?:when|on) (?:you )?(?:tap|press|click)
+(?:feel|feels?) (?:like|as if) (?:you(?:'re| are) )?pressing a real button
+bar (?:that )?fills? up (?:as|while|to show)
+loading bar
+(?:pull|drag|swipe) down (?:at the top )?to (?:refresh|reload|update)
+(?:people|users) (?:who get|with) motion sick(?:ness)?
+(?:turn off|less|reduce) (?:the )?animations? for accessibility
+(?:things|sections|elements|cards|images|text) (?:should |will )?(?:appear|animate|fade|slide)(?: in| up)? (?:as|when) (?:you )?scroll
+animate on scroll
+(?:circle|ripple|wave) spreads? (?:out )?from where (?:you )?(?:tap|click|touch)
+interactive (?:vector )?(?:animation|character|mascot) (?:that )?(?:reacts|responds) to
+(?:stretches|bounces) (?:back )?(?:when|if) (?:you )?(?:drag|scroll|pull) (?:past|too far|beyond) the (?:edge|end|top)
+springs? back (?:when|after) (?:you )?(?:let go|release)
+(?:moves|plays|animates|rotates) (?:forward and back(?:ward)? )?(?:as|while|with) (?:you )?scroll
+(?:tied|linked|scrubs?) to (?:the )?scroll(?:ing)?
+tell (?:a|the) story (?:as|while) (?:you )?scroll
+(?:next|new) (?:step|screen) slides? in (?:from the (?:right|side)|while the old (?:one )?slides out)
+steps?
+(?:image|picture|thumbnail|element) (?:flies|moves|travels) (?:from|to) (?:its )?(?:new )?(?:place|spot|position) on the (?:next|new) (?:page|screen)
+(?:physics|springy|bouncy) (?:feel|motion|animation) (?:in|for) (?:the )?(?:ui|app|interface)
+natural(?:ly)? springy
+make (?:the )?(?:ui|app|interface) (?:feel )?(?:natural|alive|physical)
+(?:stays|sticks|pinned) (?:in place|put|at the top) (?:while|as) (?:you |the page )?scroll
+pinned (?:while|as) (?:you )?scroll
+swipe (?:left|right|away|to (?:dismiss|delete|next))
+(?:drag|flick) (?:the )?(?:card|item) (?:away|off|sideways)
+(?:card|image|tile) tilts? (?:in 3d )?(?:toward|towards|with|following) the (?:mouse|cursor)
+(?:shiny|holographic|holo) (?:trading )?card (?:effect|look)
+(?:little|small|brief) (?:message|notification|popup) (?:at the bottom|in the corner|that disappears)
+message (?:pops|slides) (?:up|in) and (?:then )?(?:goes away|disappears)
+(?:objects|things|shapes) (?:automatically )?(?:move|animate) (?:between|from one) (?:slides?|frames?) (?:to the next)?
+keynote
+powerpoint
+slides?
+presentation
+(?:story|article|data) (?:that )?(?:unfolds|plays out|animates) as (?:you|the user) scroll
+tell (?:a|the) story (?:as|while) (?:you|they) scroll
+(?:feel|look) (?:immersive|editorial|interactive)
+(?:snaps?|locks?|jumps?) to (?:each|the next) (?:section|slide|card|page) (?:when|as) (?:you )?scroll
+(?:buttery|silky|smooth) scroll(?:ing)?
+scroll(?:ing)? (?:feels?|is) (?:janky|choppy|steppy)
+(?:flick|fling)(?:s|ed)? (?:the )?(?:list|page) (?:and it )?(?:keeps|continues) (?:going|scrolling|moving)
+(?:swipe|click|scroll) through (?:the )?(?:images|slides|cards|photos)
+(?:image|photo|card) slider
+(?:middle|center|centre) (?:card|item|image) (?:faces|is) (?:forward|front) and the (?:others|rest|sides) (?:tilt|angle|turn) (?:away|back)
+swipe (?:cards? )?(?:left|right|away) (?:one at a time|like tinder)
+stack(?:ed)? (?:of )?cards
+(?:drag|pull|swipe) (?:it )?(?:down|away) to (?:close|dismiss)
+(?:panel|menu|drawer) (?:that )?(?:slides|pops) up from the bottom
+(?:menu|panel|nav(?:igation)?) (?:that )?(?:slides?|comes?) (?:in|out) from the (?:side|left|right)
+(?:menu|hamburger|three[- ]line) (?:icon|button) (?:turns|morphs|changes) into (?:an )?x
+(?:big|large|full[- ]width) (?:dropdown|menu) (?:under|below) the (?:nav|header)
+(?:little|small) (?:bubble|label|box) (?:appears|pops up|shows) (?:on|when you) hover
+(?:underline|pill|highlight|indicator) (?:slides|moves|glides) (?:to|under) the (?:selected|active|new) (?:tab|item|option)
+(?:on|off) (?:switch|toggle) (?:that )?(?:slides|animates|flips)
+(?:check ?mark|tick) (?:draws|draws itself|animates) (?:in|on)
+(?:heart|like|star|favou?rite) (?:button|icon) (?:pops|bursts|explodes|bounces)
+(?:feel|make it feel) (?:delightful|fun|rewarding)
+button (?:turns|changes|morphs) into a (?:spinner|loader|check ?mark)
+(?:spinner|loader) (?:inside|in) the button
+(?:show|shows|showing) (?:that )?(?:it|the (?:form|payment|order)) (?:worked|went through|was successful|succeeded)
+(?:shakes?|wiggles?|jiggles?) (?:when|if) (?:the )?(?:password|input|answer|form) (?:is )?(?:wrong|invalid|incorrect)
+(?:when|if) there(?:'s| is) (?:no|nothing) (?:content|data|items|results)(?: yet)?
+(?:first[- ]time|new) users? (?:see|get) (?:a )?(?:tour|walkthrough|intro)
+show (?:new )?users? (?:around|how (?:it|the app) works)
+(?:dim|darken)s? (?:everything|the (?:rest|screen)) except
+(?:when|while) the app (?:opens|launches|starts|loads)
+(?:loading|intro) (?:screen|animation) (?:before|while) the (?:site|page|website) (?:loads|appears)
+percentage (?:counter|loader)
+(?:feels?|is) (?:slow|laggy) (?:waiting|because it waits) (?:for|on) the (?:server|network)
+(?:items?|cards?|rows?) (?:jump|snap|teleport) (?:when|after) (?:sorting|filtering|reordering)
+(?:items?|cards?) (?:slide|glide|move smoothly) (?:to|into) (?:their )?new (?:places?|positions?)
+(?:drag|drags|dragging) (?:items?|cards?|files?) (?:around|to reorder|into)
+(?:lifts?|rises?|pops?) (?:up|off the page) (?:when|as) (?:you )?(?:grab|pick|press|drag)
+(?:loads?|keeps loading) more (?:as|when) (?:you|they) (?:reach|get to|scroll to) the bottom
+(?:images?|photos?) (?:start|starts) blurry and (?:sharpen|get sharp|load in)
+(?:headline|heading|title|text) (?:slides|comes|rises) up (?:line by line|word by word|letter by letter)
+(?:letters?|words?|text|characters?)\b[^.!?\n]{0,25}\bone by one
+(?:title|text|words?|letters?) (?:slides?|rises?|moves?) (?:up|in)
+website|web|landing page|site
+hero
+(?:images?|photos?) (?:revealed|uncovered|wiped in) (?:by|with|behind) (?:a )?(?:colou?red )?(?:block|panel|curtain|mask)
+(?:hover|hovering) (?:over )?(?:a |the )?(?:link|name|title|list item|row) (?:shows|reveals|pops up) (?:an? )?(?:image|photo|preview)
+(?:video|animation|product) (?:plays|rotates|moves) (?:forward|back(?:ward)?s?)? ?(?:as|when|with) (?:you|the user) scroll
+(?:3d|liquid|distort(?:ed|ion)?|wavy|rippling) (?:images?|effects?|scene|background) (?:on|in) the (?:website|site|page|browser)
+(?:slowly )?(?:moving|shifting|flowing|animated) (?:colou?r )?gradients?
+(?:aurora|lava lamp|blobby) background
+(?:feel|look) (?:modern|calm|dreamy|premium)
+(?:grainy|noisy|textured) (?:gradient|background|overlay)
+(?:soft|puffy) (?:buttons|ui) (?:that look )?(?:pressed into|raised from) the background
+(?:ui|buttons?|interface) (?:that )?looks? like (?:real|physical) (?:objects|materials|buttons|dials)
+(?:grid|layout) of (?:different[- ]sized|mixed[- ]size) (?:boxes|tiles|cards)
+(?:switch|switching|toggle|toggling) (?:to |between )?(?:dark|light) mode
+(?:outline|ring|highlight) (?:around|on) the (?:focused|selected) (?:element|button|field)
+(?:label|placeholder) (?:moves|floats|slides|shrinks) (?:up|above) (?:when|as) (?:you )?(?:type|click|focus)
+(?:red )?(?:dot|badge|number) (?:pops?|bounces?|appears?) (?:on|over) the (?:icon|bell|avatar)
+(?:three|3) (?:bouncing |pulsing )?dots
+(?:show|shows) (?:that )?(?:someone|the (?:bot|ai|assistant)) is typing
+(?:text|words|answer|response) (?:appears?|streams?|comes in) (?:word by word|bit by bit|as (?:it|the ai) (?:writes|generates))
+(?:glowing|rainbow|gradient|shimmering) (?:border|edge|outline) (?:while|when) (?:the )?ai (?:is )?(?:thinking|working|generating)
+(?:shine|light|glint|sheen) (?:sweeps|moves|passes|slides) across
+(?:feel|look) (?:premium|shiny|luxurious)
+(?:blobs?|bubbles?|dots?|circles?) (?:that )?(?:merge|stick together|stretch apart) like (?:liquid|goo)
+(?:animate|smooth) (?:the )?(?:change|switch) (?:from|between) (?:one )?(?:state|mode|view)
+(?:subtle|slow|gentle) (?:moving|animated|drifting) (?:background|gradient|shapes)
+(?:feel|look) (?:alive|calm|premium) (?:without|but not) (?:distracting|busy)
+(?:show|tell) (?:the )?(?:user|people) (?:if|when) (?:the )?(?:field|input|password|email) is (?:wrong|invalid|right|valid)
+(?:background|colou?r) (?:smoothly )?(?:changes?|shifts?|fades?|blends?) (?:as you scroll|between sections|to (?:another|a new) colou?r)
+(?:pops?|bounces?) (?:in|onto (?:the )?screen|into view)
+(?:feel|look) (?:playful|friendly|bouncy)
+(?:shadow|shadows) (?:grows?|gets bigger|appears) (?:when|as) (?:it|the card|you) (?:lifts?|hovers?|picks? up|drags?)
+squish(?:es|y|ing)?
+squash(?:es)?
+bounc(?:es|y|ing)
+feel (?:bouncy|playful|cartoony|squishy)
+ball
+character
+jelly
+blob
+slime
+lands?
+hits the ground
+jumps?
+bounces?
+email
+bounce rate
+bounce (?:the )?(?:track|mix)
+winds? up
+pulls back before
+crouch(?:es)? before
+before
+punch(?:es)?
+throws?
+swings?
+attacks?
+dash(?:es)?
+leaps?
+attack
+jump
+slows? down at the end
+speeds? up (?:at the start|gradually)
+smooth(?:ly)? (?:starts|stops)
+smooth(?:er|ly)?
+natural
+gradual(?:ly)?
+gentle
+stops?
+starts?
+slows?
+speeds?
+movement
+transition
+animation
+goes? (?:a bit )?too far and (?:comes|settles) back
+springy
+pops? (?:in|out)
+feel (?:fun|playful|snappy|bouncy)
+pops?
+springs?
+snaps?
+into place
+back
+settles?
+modal
+keeps (?:moving|swinging) after (?:it )?stops
+(?:hair|tail|cape) (?:keeps|lags|drags)
+drag(?:s|ging)? behind
+hair
+cape
+tail
+cloth
+ears?
+skirt
+scarf
+coat
+keeps? moving
+flows?
+lags?
+follows?
+flutters?
+run(?:s|ning)?
+moves? in a curve
+swings? around
+curved path
+feel (?:natural|organic|alive)
+arms?
+path
+motion
+curved?
+arcs?
+arcing
+round(?:ed)?
+feels? (?:floaty|robotic|stiff)
+moves? at the same speed
+feel (?:heavy|weighty|light)
+have (?:more )?weight
+moves?
+mechanical
+robotic
+lifeless
+floaty
+stiff
+unnatural
+walk
+more (?:likable|charming|lovable)
+people (?:want|like) to watch
+feels? (?:lifeless|bland) and (?:boring|flat)
+make (?:it|them|the character) (?:likable|charming|cute)
+mascot
+(?:rough|first) pass with (?:just|only) the (?:main )?poses
+block(?:ing)? out the (?:poses|animation)
+animat\w*
+keyframes?
+pose (?:in the|halfway) between (?:the )?(?:two )?(?:keys|key poses)
+middle pose
+poses?
+weight on one (?:leg|foot)
+hip (?:pushed|cocked) (?:out|to the side)
+relaxed (?:stance|standing pose)
+pose
+stand(?:s|ing)?
+figure
+loops? (?:forever|seamlessly|perfectly|over and over)
+seamless(?:ly)? loop(?:s|ing)?
+repeats? (?:forever|endlessly)
+bouncy walk
+bobs? up and down (?:twice|a lot) (?:when|while) (?:walking|it walks)
+jaunty walk
+walk(?:s|ing)?
+looks? (?:back )?again in (?:shock|surprise)
+looks? away (?:and|then) (?:snaps|whips) back
+does a second look
+comedy|funny
+more (?:cartoony|over the top)
+push (?:it|the poses?) (?:further|more)
+too (?:realistic|subtle|stiff)
+make (?:it|the motion) (?:read|clearer|more energetic)
+(?:bunch|cluster) the frames (?:near|at) the (?:end|start)
+more frames near the (?:start|end|key)
+in-?betweens?
+frames?
+(?:pause|stop)s? (?:on|in) (?:the|a|that) pose
+holds? (?:the|that) pose
+lets? (?:the|that) pose (?:read|sit)
+breath
+key ?board
+frames? (?:in )?between the (?:keys|key ?frames|poses)
+fill(?:s|ing)? in the (?:middle|missing) frames
+main poses?
+most important poses?
+set (?:a )?(?:point|marker) in time
+record (?:the )?position at (?:this|each) (?:frame|moment)
+after effects
+blender
+timeline
+graph editor
+pose (?:looks|feels) stiff
+one (?:clear )?curve through the (?:body|pose)
+more dynamic pose
+make (?:the )?poses? (?:more )?dynamic
+(?:same|constant|steady) speed (?:the whole way|throughout|from start to (?:end|finish))
+robotic(?:ally)? (?:smooth|steady)
+eases?
+mouth (?:moves|matches|in sync) (?:with|to) the (?:words|voice|audio|dialogue)
+talk(?:s|ing)? in sync
+dialogue
+voice
+talk(?:s|ing)?
+(?:still|frozen) but (?:still )?alive
+never (?:fully|completely) still
+goes? dead when (?:it|they) stops?
+see (?:the )?(?:previous|last|next) frames? (?:faded|while drawing)
+faded (?:previous|ghost) frames
+draw(?:ing)?
+frame by frame
+final (?:cleanup|clean-up|touch-?up) pass
+make the animation feel finished
+plan the (?:main )?poses first
+from pose to pose
+(?:little|small) (?:extra )?(?:gesture|fidget) while
+something else (?:at the same time|while (?:walking|talking))
+(?:wobbles?|rocks?) (?:a (?:bit|little) )?before (?:it )?(?:stops|comes to rest)
+comes? to rest (?:naturally|softly)
+pose (?:is|looks) (?:hard to read|unclear|muddy)
+arms? (?:get|are) lost (?:against|in) the body
+reads? (?:clearly )?as a (?:black )?shape
+make (?:the )?poses? (?:read|readable|clear)
+game
+looks? (?:flat|paper[- ]thin) (?:and|when) (?:it )?(?:turns|rotates)
+feels? like it has (?:real )?volume
+smooth (?:out )?the (?:curves|keyframes|blocking)
+switch (?:from )?stepped to (?:smooth|spline)
+maya|blender
+too much (?:going on|happening) at once
+hard to tell what(?:'s| is) happening
+where (?:should|do) (?:I|we) look
+make (?:it|the action) (?:clear|readable|easy to follow)
+draw(?:n|ing)? (?:it )?frame after frame (?:from the start)?
+loose(?:ly)? (?:drawn|animated) without planning
+draw(?:ing|n)?
+fire
+water
+effects?
+(?:eyes|jaw) (?:pop|drop)s? (?:out|open) in (?:shock|surprise)
+cartoon(?:y)? (?:shock|surprise) reaction
+walk(?:ing)? (?:loop|in a loop)
+walks? on the spot
+loop
+run(?:ning)? (?:loop|in a loop)
+runs? on the spot
+feels? (?:weightless|floaty) when (?:standing|stepping|turning)
+shifts? (?:its|their|his|her) weight
+make (?:it|them|the character) feel (?:heavy|grounded)
+(?:hair|tail|ears?|cape|arms?) (?:trails?|lags?|follows?) behind
+(?:everything|all (?:the )?parts?) (?:moves?|moving) (?:at the same time|together|in sync)
+(?:looks|feels) (?:stiff|robotic|mechanical) (?:because|when) (?:everything|it all) moves
+(?:feel|look) (?:loose|organic|fluid|natural)
+(?:arm|limb) (?:moves|cracks|snaps) like a whip
+(?:gently|softly) (?:settles?|lands?) (?:into|on) (?:the )?(?:pose|position)
+(?:quick|fast|instant) (?:snap|pop) (?:into|to) (?:the )?(?:pose|position)
+(?:feels?|looks?) (?:floaty|mushy|slow)
+(?:feel|look) (?:snappy|punchy|sharp|cartoony)
+emphasi[sz]e the (?:key|main|important) (?:word|beat|moment) (?:with|in) the (?:motion|movement|animation)
+(?:feet|foot|hands?) (?:slides?|slipping|slides around|skating)
+foot slid(?:e|ing)
+(?:moment|frame) (?:the )?foot (?:hits|touches|strikes) the ground
+(?:leg|foot) passes (?:the )?(?:other|standing) (?:leg|foot)
+body (?:dips|sinks|drops) (?:after|as) (?:each|the) (?:step|foot lands)
+(?:push(?:es)? off|rises? up) (?:before|on) (?:each|the next) step
+(?:sneaky|proud|tired|happy|sad|confident|sassy|drunk|old) walk
+(?:walks?|walking) (?:with|like (?:a|they have)) (?:swagger|attitude|confidence)
+(?:show|reveal) (?:their|the character'?s) personality
+(?:tiptoe|tiptoes|tiptoeing|sneaks?|sneaking|creeps?|creeping) (?:across|through|past|around)
+(?:shakes?|shaking|trembles?|trembling|shivers?|shivering) (?:with|from) (?:cold|fear|rage|anger)
+(?:zooms?|shoots?|races?|dashes?) (?:off|out of) (?:the )?(?:screen|frame) (?:instantly|in a flash)
+(?:feel|look) cartoony
+(?:moves?|ripples?|waves?) like a (?:flag|whip|snake|tentacle|rope)
+(?:moves?|loops?|sways?) (?:in )?a figure[- ]?(?:eight|8)
+(?:pose|body) (?:curves|bends) one way then the other
+(?:both )?(?:arms|legs|hands) (?:do|doing|move|moving) the (?:exact )?same thing
+(?:pose|poses) (?:looks?|is|are) too symmetrical
+(?:quick|small|rough) sketches (?:to|for) (?:plan|explore|figure out)
+(?:film|record) (?:myself|yourself|someone) (?:acting|doing) (?:it|the (?:move|shot))
+(?:chart|diagram) (?:showing|of) (?:the )?spacing (?:between|of) (?:the )?(?:drawings|frames)
+(?:sheet|chart) (?:of|with) every frame
+(?:new|different) (?:drawing|pose) (?:on )?every (?:single )?frame
+(?:super |really )?smooth (?:hand[- ]drawn|2d) (?:animation|motion)
+(?:switch|switches|mix|mixes|mixing) between (?:ones|choppy) and (?:twos|smooth)
+(?:pops?|jumps?) (?:from|between) (?:pose|position) to (?:pose|position) with no (?:inbetweens|in[- ]betweens|smoothing)
+(?:joint|rotation|arm|camera) (?:suddenly )?(?:flips|spins) (?:around )?(?:randomly|weirdly|unexpectedly)
+3d
+rig
+maya
+rotation
+(?:hand|foot) (?:stays|stay) (?:stuck|planted|locked) (?:on|to) (?:the )?(?:table|ground|wall|object)
+(?:bones|skeleton|controls) (?:for|inside) the (?:character|model)
+(?:facial|face) (?:shapes|expressions) (?:mixed|blended)
+(?:face|expression|eyes|brows) (?:needs?|should) (?:show|convey|sell) (?:emotion|what (?:they|he|she)(?:'re| is| are) feeling)
+eyes? (?:look|looks|flick|flicks|dart|darts) (?:around|between|back and forth)
+(?:dead|lifeless|glassy) eyes
+(?:feel|look) (?:alive|thoughtful|nervous)
+(?:never|doesn't|don't) blink
+blinks? (?:slowly|quickly|nervously)
+(?:pauses?|stops?) (?:to|and) (?:think|realize|decide|consider)
+(?:realization|realisation) (?:moment|beat)
+(?:says|saying) one thing but (?:means|feels|their body says) (?:another|something else)
+(?:no|without) (?:dialogue|words|talking) (?:just|only)? ?(?:body language|movement|acting)
+(?:slips? on|falls? (?:over|down)|gets? hit) (?:in a|for a) (?:funny|comedic|cartoony) way
+(?:feel|look|be) (?:funny|comedic|slapstick)
+(?:joke|gag|punchline) (?:doesn't|does not|isn't) land
+(?:awkward|long) pause before the (?:punchline|joke|payoff)
+(?:make it|be) (?:funnier|funny)
+(?:hangs?|hanging|stays?) in (?:the )?(?:mid[- ]?)?air (?:until|before) (?:they|he|she|it) (?:look|looks) down
+(?:feel|look) (?:cartoony|wacky|zany)
+animated (?:shapes|icons|infographics?|logos?)
+shapes? (?:animat(?:e|es|ing)|mov(?:e|es|ing)) (?:in|around|on screen)
+(?:lines?|strokes?) (?:draw|drawing|grow|growing) (?:on|across|in)
+motion graphics
+mograph
+(?:animate|reveal|show) (?:the|our|my) logo
+logo (?:intro|animation|reveal|sting)
+brand
+intro
+outro
+company
+loops? (?:perfectly|seamlessly|forever|endlessly)
+(?:no|without a) (?:visible )?(?:jump|seam) (?:when|where) it loops
+(?:feel|look) (?:hypnotic|satisfying|mesmerising)
+oddly satisfying
+(?:clicks?|slots?|fits?) (?:perfectly )?into place
+(?:feel|look) satisfying
+(?:feels?|looks?) (?:weightless|floaty|like it has no weight|too light)
+(?:feel|look) (?:heavy|massive)
+(?:feel|look) (?:heavy|weighty|massive|powerful)
+(?:stops?|stopping) (?:too )?(?:dead|instantly|abruptly) (?:with no|without) (?:momentum|overshoot)
+(?:looks?|feels?) like (?:they|he|she|it)(?:'d| would) fall over
+(?:how|what) (?:the )?(?:frames|motion) (?:between|in between) (?:the )?keys?
+(?:rotate|spin|swing|scale) (?:from|around|on) (?:the )?(?:corner|edge|top|bottom|hinge|its (?:end|base))
+(?:make|have|let) (?:the )?\w+ (?:follow|move with|stick to) (?:the )?\w+ (?:as it moves|wherever it goes)
+(?:animate|move|spin) (?:it )?(?:automatically|forever) without keyframes
+code (?:to|that) (?:drives?|controls?) the (?:animation|motion)
+fades? into
+blends? into the next
+scenes?
+shots?
+images?
+clips?
+fades?
+blends?
+melts?
+memory
+montage
+song
+volume
+slides? over the (?:last|previous) (?:shot|scene)
+swipes? across
+next (?:scene|shot)
+slides? in
+pushes? (?:in|across)
+sweeps? across
+retro
+star wars
+circle (?:opens|closes|shrinks|grows)
+(?:shrinks|closes) to a (?:circle|dot)
+circle
+hole
+spotlight
+closes?
+opens?
+shrinks?
+ending
+the end
+slides? away (?:really |super |very )?fast
+fast blurry (?:pan|swipe)
+swish
+spins?
+whips?
+swings? fast
+fast turn
+turns? fast
+energy
+glitch(?:es|y)?
+(?:tv|digital) static
+bad signal
+distorted
+broken
+corrupted
+vhs
+rgb
+pixelated
+image
+tech
+cyber(?:punk)?
+hacker
+horror
+(?:similar|same) shape
+turns into the next shot
+connect (?:the )?two (?:scenes|ideas|shots)
+cuts?
+same shape
+similar
+matches?
+mirrors?
+time
+skips? ahead
+choppy cuts
+feel (?:fast[- ]paced|energetic|restless)
+pass(?:ing)? of time
+cutting
+skips?
+quick
+choppy
+talking head
+hear (?:the )?(?:next|sound) before
+audio (?:starts|continues) (?:before|over)
+smoother? (?:transition|conversation|flow)
+before the (?:cut|shot)
+carries? over
+continues? (?:into|over)
+early
+interview
+conversation
+suddenly cuts? to
+abrupt(?:ly)? cuts?
+for comedy
+comedic
+shock the (?:viewer|audience)
+sudden(?:ly)?
+abrupt(?:ly)?
+immediately
+hard
+comedy
+scream
+silence
+(?:cuts?|jumps?) (?:straight )?(?:closer|in) on the same
+jump closer (?:and closer|three times)
+sweeps? (?:in|around) like a clock
+rotating (?:wipe|reveal)
+cut (?:from|between) (?:something )?(?:rich|loud|happy|calm) (?:to|and) (?:something )?(?:poor|quiet|sad|chaos)
+(?:cut|go|switch)(?:s|ing)? back and forth between (?:the )?(?:two )?(?:places|scenes|locations)
+meanwhile (?:at|in) the other
+build (?:tension|suspense) between two (?:scenes|places)
+(?:just|simply) cuts? (?:straight )?to
+no (?:fancy )?transition
+cuts? (?:in )?(?:closer|tight) (?:to|on) (?:his|her|their|the) (?:hand|hands|face|eyes|detail)
+cut (?:in the )?middle of (?:the )?(?:movement|motion|action)
+cut while (?:they|he|she)(?:'re| is| are)? (?:moving|turning|swinging)
+hide the cuts?
+make the cuts? (?:invisible|smooth|seamless)
+blurs? out (?:and|then) (?:the next|blurs back)
+goes? out of focus (?:and|into) the next
+(?:feel|make it feel) (?:dreamy|like a memory)
+fades? (?:out |up )?to white
+goes? (?:all )?white (?:then|before)
+(?:lots of|loads of|many) (?:quick|fast|short) cuts
+cuts? (?:really |super )?fast
+feel (?:energetic|hype|high[- ]energy|frantic)
+fades? (?:out )?to black
+goes? (?:dark|black) (?:at the end|slowly)
+screen goes black
+(?:feel|make it feel) (?:final|like the end)
+quick (?:white )?flash between (?:the )?(?:shots|cuts)
+flashes? (?:white|bright) for a (?:frame|split second) (?:between|before)
+(?:video|picture|image|it) (?:freezes|stops) (?:on|at) (?:that|this|the) (?:moment|frame)
+record scratch
+introduce (?:the )?characters?
+add (?:a )?clip without (?:deleting|overwriting)
+resolve
+(?:hide|hidden) (?:the )?cuts?
+looks? like one (?:shot|take) but
+look like one (?:continuous )?(?:shot|take)
+(?:whip|swish)(?:es)? (?:into|to) the next (?:shot|scene|place)
+(?:slides?|moves?|swings?|pans?) away (?:really |very |super )?(?:fast|quickly)
+same (?:face|expression) (?:means|feels) different
+meaning (?:from|comes from) what (?:it(?:'s| is) )?cut (?:with|next to)
+(?:warm|orange) light (?:washes|bursts|flares) (?:over|across)
+film burn
+vintage light flare
+(?:feel|make it feel) (?:nostalgic|vintage|analog|warm)
+(?:appears|shows) through the (?:bright|brightest|dark|darkest) (?:parts|areas)
+(?:someone|something|a car|a person) (?:walks|passes|goes) (?:in front of|past) the (?:camera|lens) (?:and|to) (?:reveal|the next)
+(?:quick|series of|bunch of) (?:shots|clips) (?:showing|of) (?:them|him|her) (?:training|getting better|over time)
+over (?:the course of )?(?:weeks|months|years) in (?:a few|seconds)
+show (?:progress|time passing|them getting better)
+(?:hide|smooth|fix) (?:the )?jump cuts? in (?:an|the|my) interview
+smooth(?:ly)? (?:join|blend) (?:the )?(?:interview|talking head) (?:clips|cuts)
+podcast
+(?:pole|bus|car|wall|door|person) (?:passes|sweeps|goes) (?:across|in front)(?: of the camera)? (?:as|to) (?:the )?(?:cut|transition)
+(?:new|next) (?:shot|clip|scene) pushes? the (?:old|last|other) (?:one )?(?:out|off)
+slides? the next (?:shot|clip|slide) in
+cuts? (?:get|getting) (?:faster|quicker) and (?:faster|quicker)
+pace of the (?:cuts|edit) (?:builds|speeds up)
+build (?:energy|momentum)
+(?:wavy|wobbly|rippl(?:y|ing)) (?:transition|dissolve|screen)
+flashback (?:transition|effect)
+(?:start|go into) a (?:flashback|dream)
+(?:let|letting) (?:the )?shots? (?:breathe|linger|play out)
+fewer cuts
+feel (?:calm|patient|contemplative|meditative)
+(?:hear|sound|music) (?:from )?the next scene (?:early|before)
+sound (?:carries|continues) (?:over|into) the next
+(?:screen|frame|video) spins? (?:into|to) the next
+spinning transition
+travel
+reels?
+(?:colou?r|light) (?:floods|washes) (?:over )?the (?:screen|frame)
+zooms? (?:into|through) (?:the )?(?:next|other) (?:shot|scene)
+zoom(?:s|ing)? into (?:the )?(?:eye|screen|object) (?:and|then) (?:into|out of)
+(?:things|props|positions) (?:jump|change) between (?:the )?(?:shots|cuts)
+cuts? (?:feel|feels) (?:confusing|jarring)
+(?:zoom|zooms|punch) in (?:a bit |slightly )?on (?:the )?(?:important|key|funny) (?:part|line|word)
+zoom(?:s)? in on (?:my|their|his|her) face (?:when|for)
+(?:keep|keeping) (?:people|viewers) (?:watching|from scrolling)
+(?:viewers|people) (?:get bored|drop off|click away)
+(?:keep|hold) (?:people|viewers|attention)
+improve retention
+shorts
+(?:first|opening) (?:\d|one|two|three|few) seconds?
+stop (?:people|them) (?:from )?scrolling
+grab attention (?:right away|immediately|fast)
+(?:start|open|begin)s? (?:right )?in the middle of (?:the )?(?:action|scene)
+before the (?:title|intro|credits)
+(?:start|open)s? (?:in )?the middle of the story
+(?:go|goes|cut|cuts) back (?:in time )?to (?:when|the past|earlier|years ago)
+(?:memory|memories) of (?:the past|when)
+show (?:the )?(?:ending|end|result|payoff) first
+(?:jump|cut)s? (?:ahead|forward) (?:in time )?to
+skip (?:the )?(?:boring|in[- ]between) (?:parts|bits)
+(?:cut|jump) (?:straight )?to (?:when )?(?:they|he|she)(?:'re| are| is)? (?:already )?there
+(?:combine|put) two (?:unrelated )?images to (?:make|create|suggest) (?:a|an) (?:idea|meaning|point)
+(?:melts|dissolves|blends) into (?:a|the) (?:similar|same|matching) (?:shape|shot|image)
+(?:sound|noise|scream|whistle) (?:turns|changes) into (?:a|the) (?:similar|same|matching) (?:sound|noise)
+(?:suddenly|abruptly|instantly) (?:cuts?|goes) (?:to )?black
+ends? (?:on|with) (?:a )?(?:sudden )?black (?:screen)?
+end (?:on a|with a) (?:shock|cliffhanger)
+(?:cut|smash|slam)(?:s)? to the title
+(?:end|ends|ending) (?:the same way|where) it (?:started|began|opened)
+full circle
+make the ending (?:feel )?(?:satisfying|complete)
+(?:bring|brings) back (?:the|that) (?:joke|line|shot|image|moment) from (?:earlier|the start|before)
+(?:play|plays|played|runs) (?:it )?backwards?
+rewind(?:s|ing)? (?:effect|back)
+in reverse
+(?:feel|look) (?:surreal|magical|like rewinding time)
+(?:repeat|repeats|repeating) (?:the )?(?:same )?(?:moment|frames?|word) (?:a few|several|three) times
+skips? like a (?:broken )?(?:record|cd)
+beat
+edit
+(?:appears|disappears|vanishes|pops) (?:in|out)? ?(?:out of nowhere|instantly|like magic)
+make (?:things|it|them) (?:appear|disappear|vanish) (?:like magic)?
+(?:delete|cut|trim) (?:a part|it) (?:and|so) (?:everything|the rest) (?:moves|slides) (?:up|over|along)
+final cut
+move the cut (?:point )?(?:earlier|later) without changing the length
+(?:use|show) a different part of the (?:same )?clip (?:in the same spot|without moving it)
+move (?:a|the) clip (?:earlier|later) and (?:the )?(?:clips )?(?:around|next to) it (?:adjust|change)
+(?:mark|set) (?:the )?in and out points?
+avid
+(?:first|rough|early) (?:version|draft|pass) of the (?:edit|video|cut)
+(?:almost|nearly) (?:final|finished) (?:edit|version|cut)
+(?:edit|cut) is (?:final|locked|done)
+(?:footage|4k|8k|timeline) (?:is )?(?:too )?(?:laggy|slow|heavy) to edit
+(?:relink|swap) (?:to|back to) the (?:original|full[- ]res(?:olution)?) (?:files|footage)
+group (?:the )?clips (?:together )?(?:into one|so they move together)
+(?:apply|put) (?:the )?(?:effect|grade|shake) (?:to|on) (?:all|every|many) (?:the )?clips (?:at once)?
+(?:quick|short|fast) (?:highlight|promo) (?:video|edit|reel) (?:of|for) the (?:event|show|brand|company)
+(?:sell|pitch|hype) (?:the|a|our) (?:show|event|brand|company)
+every time (?:they|he|she|someone) (?:says|does)
+(?:compilation|collection) of (?:every|all the) (?:times|clips|moments)
+(?:edit|cut) (?:it )?like a (?:movie )?trailer
+trailer (?:style|pacing|structure)
+(?:feel|look|make it feel) (?:epic|like a movie trailer)
+(?:at the )?end (?:of the video )?(?:with|show) (?:links|other videos|subscribe)
+call to action at the end
+subscribe
+zooms? (?:out|in) (?:and )?(?:blurs?|blends?) into the next
+(?:ink|paint|watercolou?r) (?:spreads?|blooms?|splashes?|bleeds?) (?:across|over) the (?:screen|frame) (?:to reveal|into)
+(?:feel|look) (?:artistic|organic|painterly)
+(?:painted|brushed) (?:on|in) (?:with )?(?:brush )?strokes?
+brush strokes? (?:reveal|wipe)
+(?:circles|shapes|bars|blobs|stripes) (?:sweep|fly|slide|grow) across (?:the screen )?(?:to|and) (?:reveal|cover)
+explainer
+promo
+(?:peels?|curls?) (?:away|off|back) like a (?:page|sticker)
+(?:rotating|spinning) cube
+turns? like (?:the side of )?a (?:box|cube)
+(?:image|frame|shot) (?:stretches|smears|warps) (?:out )?(?:into|before) the next
+(?:image|picture|screen) (?:bends|waves|wobbles|warps) (?:like (?:a flag|liquid|water) )?(?:into|to) the next
+(?:shakes|jolts|jerks) (?:hard |violently )?(?:into|on the cut to) the next
+(?:hand|arm|jacket|object) (?:covers|blocks|wipes across) the (?:lens|camera)
+cover(?:s|ing)? the (?:lens|camera) (?:and|then)
+(?:snap|jump|spin|clap)s? (?:and|then) (?:is |are |appears? )?(?:in )?(?:a )?(?:new|different) (?:outfit|clothes|place|look)
+(?:outfit|clothes) (?:change|switch) (?:on|with) (?:a )?(?:snap|jump|spin)
+fashion
+(?:splits?|opens?) (?:down the middle|in the middle) like (?:two )?doors
+(?:like )?(?:window )?blinds (?:open|close|turn)
+(?:reveals?|wipes?) in a (?:pattern|texture|organic shape)
+(?:star|heart)[- ]shaped (?:wipe|transition|reveal)
+cheesy (?:90s )?(?:transition|wipe)
+(?:feel|look) (?:cheesy|ironic|retro[- ]90s|campy)
+(?:something|it|the monster) (?:suddenly )?(?:pops|jumps) (?:out|up) (?:with a loud (?:sound|noise))?
+make (?:people|viewers|them) jump
+scary
+monster
+cuts? (?:get|getting|gets) (?:faster and faster|shorter and shorter|quicker)
+build (?:tension|pace|momentum) (?:toward|to|into) (?:the )?(?:climax|end|drop)
+(?:lots of|many|super) (?:quick|fast|short) cuts
+(?:quick|fast|rapid)[- ]fire (?:cuts|editing|shots)
+(?:feel|be) (?:energetic|frantic|chaotic|hype)
+(?:one|a single) (?:long )?(?:continuous )?(?:shot|take) (?:with no|without) cuts
+(?:super |really )?(?:quick|fast|snappy) close[- ]?ups? (?:of|showing) (?:each step|the process|getting ready|making)
+(?:show|compress) (?:a|the) (?:process|routine) (?:fast|quickly)
+(?:different|separate) (?:locations|places) (?:cut|edited) (?:together )?(?:to look like|as if (?:it's|they're)) (?:one|the same) (?:place|space|room)
+cut to a (?:different|new) angle (?:of|on) the same (?:subject|person|thing)
+(?:shot|image) (?:of|showing) (?:a |the )?(?:clock|calendar|seasons?|train|plane) to show (?:time|that time) (?:passing|has passed)
+(?:shot|clip) (?:in )?between (?:two|the) (?:shots|clips) to (?:hide|smooth|cover) (?:the )?(?:jump|cut)
+(?:pace|rhythm|energy) (?:from|comes from) (?:the )?(?:movement|action) (?:inside|within) the shot
+(?:sped|speed(?:s|ing)?) up
+(?:in )?fast[- ]?(?:motion|forward)
+(?:feel|be) (?:funny|frantic|comedic)
+double exposure
+(?:face|silhouette|person) (?:blended|merged|filled) with (?:a )?(?:landscape|forest|city|sky)
+superimpos(?:e|ed|ition)
+(?:feel|look) (?:dreamy|poetic|haunting|introspective)
+(?:image|shot|screen) (?:breaks|splits) (?:in)?to (?:a grid of )?(?:tiles|cards|squares|blocks) (?:that )?(?:flip|scatter|fall)
+typed out
+letter by letter
+like (?:someone|it's) typing
+message
+code
+appears? one
+typed
+types? (?:itself|out)
+terminal
+computer
+words? pop(?:s|ping)? (?:up|on screen)
+big bold words
+text that moves (?:with|to) the (?:beat|voice)
+lyrics
+captions?
+titles?
+animates?
+dances?
+to the (?:beat|music)
+lyric
+text slides up from (?:behind|nowhere)
+rises? up from (?:a|an invisible) line
+comes up from below
+title
+headline
+slides? up
+rises?
+revealed
+appears? from behind
+title card
+(?:thick|chunky|3d) (?:letters|text|title) (?:that )?(?:turn|rotate|spin)
+text (?:with|that has) depth
+make (?:the )?(?:title|logo|text) (?:feel )?(?:premium|epic|solid)
+line (?:draws|grows|slides) (?:in )?under (?:the|a) (?:word|text|link)
+(?:label|line) (?:points?|pointing) (?:to|at) (?:the )?(?:part|detail|feature)
+point out (?:the )?(?:features|parts|details)
+explain (?:the )?(?:features|parts|product)
+captions? (?:that )?(?:pop|bounce|highlight) (?:word by word|on each word)
+word[- ]by[- ]word (?:captions|subtitles)
+(?:text|words?|captions?) (?:should |that )?pops? (?:in|on|up) word by word
+subtitles?
+names (?:scroll|roll) up (?:the screen)?
+end credits
+(?:text|title|letters?) (?:glitches|glitching|flickers? and splits?)
+corrupted (?:text|title)
+(?:highlight|highlighter|marker) (?:sweeps?|swipes?|slides?) (?:behind|over|across) (?:the )?(?:word|text)
+(?:text|letters?|title) (?:drips?|melts?|ripples?|wobbles?) like (?:water|liquid|goo)
+(?:melting|dripping|gooey) (?:text|letters|title)
+(?:name|title) (?:at|on) the bottom (?:of the screen|corner)
+(?:show|introduce) (?:the )?(?:speaker|person)(?:'s)? name
+news
+speaker
+lyrics? (?:on screen|appear|animated) (?:with|to) the (?:music|song|beat)
+lyrics?
+(?:outline|stroke) (?:first )?(?:then|and then) (?:fills?|solid)
+fills? in after the outline
+like (?:an )?(?:old )?(?:airport|train station) (?:board|sign)
+letters flip (?:through|over) (?:until|to)
+(?:feel|look) (?:retro|analog|like travel)
+(?:word|text) (?:turns|morphs|changes|transforms) into (?:another|a different|the next) word
+text (?:follows|goes along|flows along|wraps around) (?:a |the )?(?:curve|line|path|circle)
+curved text
+(?:big|full[- ]screen) title (?:at the start|before|between)
+chapter (?:titles?|screen)
+letters (?:slowly )?(?:spread|drift) (?:apart|out)
+(?:space|spacing) between (?:the )?letters (?:grows|widens|shrinks)
+(?:feel|look) (?:cinematic|elegant|like a movie title)
+(?:letters|text|font) (?:get|gets|grow|grows) (?:bolder|thicker|wider) (?:and thinner|then thinner)?
+(?:weight|thickness) of the (?:letters|font) (?:changes|animates|pulses)
+(?:one|a single|key) word (?:pops|bursts|slams) (?:in|on|onto)
+word slams? (?:onto|on) (?:the )?screen
+(?:random )?(?:letters|characters) (?:scramble|shuffle|cycle) (?:before|then|until)
+(?:hacker|decod(?:e|ing)|matrix) (?:text|effect|style)
+cyber
+(?:letters|text|words) (?:bounce|bounces|bouncing|spring|springs) (?:in|into place)
+(?:feel|look) (?:playful|fun|bubbly)
+(?:letters|text|words?) (?:moves?|moving|goes|ripples?) (?:up and down )?(?:like|in) a wave
+(?:letters|characters) (?:flip|rotate|spin|turn) (?:over|around)? ?(?:one by one|in sequence)
+(?:slowly|gradually) (?:grows?|scales?|zooms?) (?:with|while) (?:the )?letters? (?:spread|spacing out)
+(?:movie|film) trailer (?:title|text|typography)
+(?:feel|look) (?:cinematic|epic|trailer)
+(?:text|words?|title) (?:slams?|smashes?|crashes?|punches?) (?:in|onto|into) (?:the )?(?:screen|frame)
+(?:feel|look|hit) (?:hard|aggressive|punchy|loud)
+(?:text|words) (?:flash|change|appear) on every beat
+fast (?:text|typo(?:graphy)?) promo
+(?:letters|text|words?) (?:stretch|stretches|stretching|squish|squishes) like (?:rubber|elastic|gum)
+(?:video|footage|image|photo) (?:plays |shows )?(?:inside|in|through) the (?:letters|text|words)
+(?:use|using) (?:a|one) layer (?:as a mask|to (?:cut out|reveal)) (?:another|the other)
+(?:text|words?|letters?|title) (?:breaks? (?:apart|up)|turns? into|dissolves? into) (?:dust|particles|smoke|sand|pixels)
+(?:text|words?|signature|name) (?:writes?|written) (?:itself )?(?:on|out) (?:like|by) (?:a )?(?:hand|pen)
+handwriting (?:animation|effect|reveal)
+(?:feel|look) (?:personal|handmade|elegant)
+(?:neon|glowing) (?:sign|text|letters|words)
+(?:text|sign|letters) (?:flickers?|buzzes?) (?:on|to life)
+(?:feel|look) (?:retro|nightlife|80s|cyberpunk)
+(?:chrome|metallic|shiny metal|liquid metal) (?:text|letters|logo|type|title)
+(?:feel|look) (?:80s|y2k|retro|futuristic)
+(?:70s|80s|90s|retro|vintage|old[- ]school) (?:title|titles|text|typography|intro)
+(?:feel|look) (?:retro|vintage|nostalgic)
+(?:opening|intro|main) (?:titles?|credits?) (?:sequence)?
+saul bass
+credits? (?:scroll|roll|crawl)s? (?:up )?(?:at the end)?
+(?:add|need|burn in|burned[- ]in) (?:the )?(?:subtitles|captions|subs)
+(?:each|the current|active) word (?:lights up|changes colou?r|highlights?|gets highlighted) (?:as|when) (?:it's|it is) (?:said|spoken|sung)
+(?:emojis?|icons?) (?:pop|popping|next to|beside|in) (?:the )?(?:captions|subtitles|words)
+social
+(?:important|key|main) words? (?:in a different colou?r|bigger|highlighted|stand out)
+(?:text|title|words?) (?:goes|sits|appears?|is) behind (?:the )?(?:person|subject|object|mountain|building|me)
+(?:feel|look) (?:3d|layered|editorial)
+(?:text|title|label) (?:sticks|stuck|attached|pinned) to (?:a |the )?(?:moving )?(?:object|wall|person|car|building)
+(?:labels?|lines?) (?:pointing|that point) (?:to|at) (?:parts|features|things) (?:of|in)
+(?:number|stat|statistic|percentage) (?:counts?|ticks?|rolls?) up
+show (?:the|a) (?:big )?(?:number|stat|statistic)
+(?:animate|show|display) (?:a|the) (?:quote|testimonial)
+(?:chapter|section|part) (?:titles?|cards?|headings?)
+(?:split|divide) (?:the video )?into (?:chapters|sections|parts)
+(?:text|title) (?:card|screen) between (?:scenes|shots|sections)
+(?:three|ten|five) (?:years|days|hours) (?:later|earlier)
+(?:text|title) (?:saying|showing|naming) (?:where|the (?:city|location|place))
+(?:text|news) (?:scrolling|crawling|running) (?:along|across) the bottom
+(?:look|style) like (?:a )?(?:tv|news|sports) (?:broadcast|show|channel)
+(?:mixed|different|clashing) fonts (?:cut out|like a ransom note|collage)
+ransom note
+(?:feel|look) (?:punk|chaotic|zine|diy)
+(?:made|built|drawn) (?:out )?of (?:text )?characters
+ascii
+(?:hacker|terminal|console|command[- ]line|matrix) (?:text|style|screen|look)
+(?:feel|look) (?:techy|hacker|retro computer)
+(?:falling|raining) (?:green )?(?:code|characters|letters|numbers)
+(?:text|type|words?) (?:moves?|slides?|skews?|scales?) (?:as|when|with) (?:you|the user) scroll
+website|web|site|landing page
+(?:text|words) (?:in|around) a circle (?:that )?(?:spins|rotates)
+(?:like|as) (?:a |)stickers?
+sticker(?:s)? (?:pop|slap|slapped) (?:on|onto)
+(?:brush|hand[- ]painted|painted|brushy) (?:lettering|text|letters|font|type)
+(?:text|words?|title|letters) (?:with|in|filled with) (?:a )?(?:gradient|rainbow)
+(?:word|text|title) (?:repeated|copied|duplicated|stacked) (?:many times|over and over|behind itself)
+(?:text|words) (?:scrolling|fading|going) (?:away |back )?into (?:the )?(?:distance|space)
+star wars (?:crawl|text|intro)
+(?:classic|elegant|editorial|newspaper|bookish|fancy) (?:font|type|lettering)
+(?:feel|look) (?:classic|elegant|literary|luxurious|editorial)
+(?:clean|modern|simple|minimal|techy) (?:font|type|lettering)
+(?:feel|look) (?:clean|modern|minimal|neutral)
+(?:round|circular|geometric) (?:font|letters|type)
+(?:feel|look) (?:friendly|modernist|bauhaus)
+(?:warm|friendly|readable|approachable) sans(?:[- ]serif)?
+grotesk|grotesque (?:font|type)
+(?:wanted poster|western|wild west|blocky serif|chunky serif) (?:font|type|lettering)?
+(?:feel|look) (?:sturdy|western|retro|loud)
+(?:cursive|curly|joined[- ]up|wedding invitation) (?:font|writing|text|lettering)
+(?:feel|look) (?:elegant|romantic|personal)
+calligraph(?:y|ic)
+blackletter|gothic (?:script|lettering)
+(?:big|bold|statement|headline|title) (?:font|type) (?:with personality|that stands out)
+(?:code|coding|programmer|typewriter|fixed[- ]width) (?:font|text|type)
+(?:feel|look) (?:techy|utilitarian|hacker)
+(?:thicker|thinner|bolder|heavier|lighter) (?:letters|font|text)
+(?:tall (?:and )?narrow|wide (?:and )?stretched|super wide) (?:letters|font|text|type)
+(?:gaps?|space) between (?:some|certain|two) letters (?:looks? )?(?:weird|uneven|too big)
+(?:lines|rows) of text (?:are )?(?:too )?(?:close|tight|far apart|cramped)
+x[- ]height
+ligatures?
+(?:fancy|alternate|swashy|curly) (?:versions of the )?(?:letters|glyphs|capitals)
+(?:all|in) (?:caps|capitals|uppercase)
+ink ?traps?
+(?:two|which) fonts (?:go|look good|work) together
+(?:pair|combine|match) (?:two )?fonts
+(?:what|which (?:text|words?)) (?:people|viewers) (?:read|should read|see) first
+letters? (?:sit|sitting|bounce|bouncing) (?:above|below|off) the line
+animate (?:each|every|individual) (?:letter|character|word)s?
+(?:effect|animation) (?:sweeps|ramps|moves) across the letters
+(?:letters|text|characters) (?:jitter|jittering|wiggle|wiggling|shake|shaking) (?:randomly|nervously|a little)
+(?:feel|look) (?:nervous|handmade|glitchy|scared)
+letters? (?:cycle|cycling|roll|rolling|flip|flipping) through (?:the )?(?:alphabet|characters|letters)
+(?:letters?|words?|text|title|characters?)\b[^.!?\n]{0,25}\bone by one
+(?:each|every) letter (?:rotates|flips|moves|spins) (?:in 3d|in depth|toward the camera)
+letters? (?:appear|pop|fade) in (?:a )?random order
+(?:random|scattered) (?:letter|text) reveal
+(?:text|words?|letters|title) (?:starts?|start) (?:out )?blurry and (?:sharpens?|comes? into focus)
+(?:blurs?|blur) in
+(?:feel|look) (?:dreamy|soft|elegant)
+(?:text|paragraph|lines) (?:appears?|builds?|animates?) (?:in )?line by line
+(?:text|words?|title) (?:grows?|scales?|zooms?) (?:up|in) (?:from (?:small|nothing))?
+letters? (?:packed|squeezed|crammed) (?:close )?together
+(?:bars|waves?|lines|circle) (?:that )?(?:move|bounce|react|pulse) (?:to|with) the (?:music|audio|beat|voice)
+(?:look|feel) (?:musical|podcast[- ]?like|reactive)
+wobbly (?:lines|outlines?)
+hand[- ]drawn (?:jitter|wiggle)
+lines? (?:wiggle|jitter)
+lines?
+outlines?
+wobbles?
+jitters?
+alive
+shaky
+vibrates?
+doodle
+draws? itself
+writes? itself
+(?:line|signature) (?:being )?drawn
+line
+signature
+route
+outline
+draws? (?:on|itself|in)
+being drawn
+traced
+writes? (?:on|itself)
+map
+choppy like anime
+stop[- ]motion (?:look|feel)
+lower frame ?rate
+hand-?made feel
+spider-?verse
+feel hand-?drawn
+frame ?rate
+frames
+lower
+12
+screen (?:flashes|goes) (?:black and white|white)
+anime (?:hit|punch) flash
+anime (?:fight|style|feel)
+frame
+flash
+inverted
+black and white
+negative
+fight
+punch
+lines (?:behind|streaking) (?:it|them|past)
+whoosh lines
+feel (?:fast|quick|speedy)
+lines
+speed
+streak(?:s|ing)?
+whoosh
+fast
+race
+(?:old|classic) (?:disney|cartoon|hand[- ]drawn) (?:look|style)
+like (?:old|classic) cartoons
+(?:feel|look) (?:classic|nostalgic|hand[- ]made)
+3d (?:that|but) looks? (?:2d|hand[- ]drawn|like a cartoon|like anime)
+(?:hard|flat) (?:shadow|shading) bands?
+look like anime in 3d
+(?:made of|looks like) (?:clay|plasticine)
+clay (?:look|style|figures?)
+(?:feel|look) (?:handmade|tactile|cozy|cosy)
+(?:paper|cardboard) (?:pieces|puppets|cut[- ]?outs?)
+looks? like (?:it(?:'s| is) )?(?:made of )?cut (?:out )?paper
+(?:simple|clean) (?:shapes|vector) (?:and|with) (?:solid|flat) colou?rs?
+no (?:shading|gradients|shadows)
+(?:feel|look) (?:clean|modern|corporate|simple)
+(?:drawn|animated) (?:every frame|frame after frame) by hand
+each frame (?:is )?(?:drawn|hand[- ]drawn)
+(?:feel|look) (?:hand[- ]made|organic|alive)
+(?:grainy|noisy|speckled) (?:shading|shadows|gradients?)
+(?:feel|look) (?:textured|retro|risograph)
+(?:comic|comic[- ]book|print|newspaper) dots
+dot pattern (?:shading|texture)
+look like (?:a )?(?:comic|pop art|print)
+shad(?:ed|ing) with (?:little |tiny )?lines
+(?:pen|ink) (?:and ink )?(?:shading|style)
+(?:little|tiny|miniature) (?:3d )?(?:world|city|room|office) (?:seen )?from (?:a corner|above at an angle)
+diorama (?:look|view|style)
+explain (?:a|the) (?:system|process|product) (?:visually|clearly)
+only the (?:mouth|eyes|arms?) moves?
+mostly still (?:drawings|frames) with (?:small|little) moves
+(?:faceted|blocky|angular) (?:triangles|polygons|shapes)
+made of (?:big )?triangles
+look (?:stylised|stylized|retro 3d)
+(?:turns|transforms|melts) into (?:a |an )?(?:completely )?(?:different|another) (?:thing|object|animal|creature)
+one thing (?:flows|turns) into (?:the next|another)
+(?:leaves|leaving) (?:a )?(?:trail|streak|ribbon) behind
+(?:glowing|light) (?:trail|streak)
+(?:arms?|legs?|hands?) (?:drawn|appear) (?:many|several|multiple) times
+lots of (?:arms|legs) (?:to show|because of) speed
+(?:looks|feels) (?:like it(?:'s| is) )?(?:printed|drawn) on paper
+(?:paper|crumpled) (?:grain|texture|look)
+(?:feel|look) (?:handmade|crafty|analog)
+(?:8|16)[- ]?bit (?:look|style|game)?
+retro (?:game|video game) (?:look|style|graphics)
+(?:blocky|chunky) pixels
+(?:feel|look) (?:retro|nostalgic|like an old game)
+(?:bright|glowing|thin) (?:edge|outline) of light
+light (?:catching|on) the edges? of (?:the )?(?:character|figure|hair)
+make (?:the )?(?:character|subject) (?:stand out|pop) from the background
+(?:grainy|zine|indie) print (?:look|style)
+misaligned (?:colou?rs?|print|layers)
+(?:feel|look) (?:indie|zine|artsy|retro print)
+(?:traced|drawn) over (?:real )?(?:video|footage)
+real footage (?:turned into|that looks like) (?:a )?(?:drawing|cartoon|animation)
+(?:noodle|bendy|wiggly) (?:arms|limbs)
+(?:1920s|1930s|old[- ]timey|vintage) cartoon
+(?:feel|look) (?:vintage|old[- ]timey|1930s)
+(?:real|physical) (?:objects|toys|puppets) (?:moving|that move) (?:frame by frame|on (?:their|its) own)
+moved a little (?:between|for) each (?:photo|frame)
+(?:feel|look) (?:handmade|tactile|charming)
+smooth (?:tiny|small) (?:movement|motion) in pixel art
+pixel
+8[- ]?bit|16[- ]?bit
+(?:crisp|sharp) at any size
+clean (?:scalable )?shapes (?:that|which) (?:scale|stay sharp)
+(?:faint|transparent|see-through) copies (?:of|from) (?:the )?(?:last|earlier|previous) frames?
+(?:flat|2d|painted) layers? (?:at|in) different depths
+(?:2\.5d|two and a half d)
+(?:feel|look) (?:deep|storybook|classic disney)
+(?:animated|moving) (?:charts?|graphs?|data|infographics?)
+(?:bars?|pie|line) (?:charts?|graphs?) (?:grow|grows|animate|draw)
+data
+stats
+report
+explainer (?:video|animation|style)
+explain (?:how|what) (?:our|the|my) (?:app|product|service) (?:works|does)
+(?:hand|marker) (?:drawing|draws) (?:on a )?whiteboard
+whiteboard (?:video|animation|style)
+(?:flat|simple) (?:vector )?people with (?:long|big|purple|bendy) (?:arms|limbs)
+corporate (?:art|illustration) style
+(?:just|only) (?:outlines|lines)
+(?:one|single|continuous)[- ]line (?:drawing|art)
+(?:feel|look) (?:minimal|clean|elegant)
+(?:ink|brush) (?:wash|painting) (?:style|look)
+sumi[- ]?e
+(?:feel|look) (?:calm|zen|elegant|traditional)
+(?:watercolou?r|watery paint|soft paint washes)
+(?:feel|look) (?:soft|gentle|dreamy|storybook)
+gouache
+(?:feel|look) (?:storybook|cozy|handmade|matte)
+(?:oil|thick|impasto) paint(?:ing)?
+(?:looks?|like) (?:a|an) (?:oil )?painting
+(?:feel|look) (?:painterly|classical|rich)
+(?:moving|animated|living) painting
+(?:every|each) frame (?:is )?(?:hand[- ])?painted
+(?:feel|look) (?:artistic|painterly|dreamy)
+paint (?:on|under) glass
+(?:drawn|made|animated) (?:in|with|from) sand
+(?:chalk|chalkboard|blackboard) (?:drawing|style|look|art)
+(?:crayon|oil pastel|colou?red pencil|pencil crayon)s?
+(?:feel|look) (?:childlike|handmade|cozy|naive)
+(?:pencil|sketchy|rough|graphite) (?:sketch|drawing|lines|look|animation)
+(?:shading|shaded|made) (?:with|from|out of) (?:tiny |lots of )?dots
+(?:engraving|etching|woodcut|linocut|scratchboard|banknote)(?: style| look)?
+(?:feel|look) (?:vintage|antique|luxury)
+(?:comic book|graphic novel|comics?) (?:style|look|panels?)
+(?:like|as) a comic(?: book)?
+spider[- ]?verse
+(?:feel|look) (?:comic|bold|graphic|pop)
+pop art
+(?:warhol|lichtenstein)
+(?:feel|look) (?:bold|loud|retro|playful)
+(?:anime|manga|ghibli|japanese animation)(?: style| look)?
+(?:feel|look) (?:anime|epic|emotional)
+(?:the )?(?:fight|action|key) (?:scene|moment) (?:gets|has|with) (?:way )?(?:more|smoother|insane) animation
+(?:chibi|kawaii|super[- ]deformed|big head tiny body)
+(?:feel|look) (?:cute|adorable|kawaii)
+(?:storybook|picture book|children'?s book|kids'? book)(?: style| look| illustration)?
+(?:feel|look) (?:cozy|warm|whimsical|gentle)
+(?:black and white|monochrome) (?:with|except for) (?:one|a single|only one) colou?r
+sin city
+(?:feel|look) (?:noir|gritty|stylish)
+(?:vaporwave|synthwave|outrun|retrowave)
+aesthetic (?:pink|purple) (?:and|&) (?:teal|blue)
+(?:feel|look) (?:retro|nostalgic|dreamy|80s|90s)
+(?:neon|glowing|purple) grid (?:floor|horizon|landscape)
+grid (?:going|stretching) (?:to|into) the (?:horizon|sunset)
+y2k
+(?:frutiger aero|iridescent|holographic) (?:style|look|aesthetic)
+(?:feel|look) (?:y2k|futuristic|nostalgic)
+(?:brutalist|brutalism|anti[- ]design|raw and ugly)
+(?:feel|look) (?:raw|edgy|bold|anti-corporate)
+(?:bauhaus|swiss style|swiss design|modernist poster)
+(?:feel|look) (?:modern|geometric|clean|graphic)
+(?:art deco|gatsby|1920s|roaring twenties)(?: style| look)?
+(?:feel|look) (?:luxurious|glamorous|vintage)
+(?:art nouveau|mucha|jugendstil)
+(?:ukiyo[- ]?e|woodblock print|hokusai|great wave)
+(?:made|built|cut) (?:out )?of (?:layered )?paper
+(?:paper ?cut|papercraft|cut paper)(?: style| look)?
+(?:feel|look) (?:handmade|crafty|tactile)
+(?:made|built) (?:out )?of (?:felt|wool|yarn|fabric|knit(?:ting)?)
+(?:feel|look) (?:cozy|handmade|tactile)
+(?:looks?|like) (?:a )?(?:toy|vinyl figure|collectible|plastic toy)s?
+(?:cute|soft|rounded|chunky) 3d
+(?:feel|look) (?:cute|playful|friendly)
+3d (?:that )?looks? (?:2d|hand[- ]drawn|painted|like a drawing)
+(?:play[- ]?doh|plasticine)
+fingerprints in the clay
+(?:holographic|iridescent|rainbow|oil slick) (?:foil|finish|sheen|shimmer)
+glitch art
+(?:corrupted|broken|glitchy) (?:aesthetic|look|style)
+(?:collage|scrapbook|mixed media)(?: style| look| animation)?
+cut[- ]out (?:photos|images|magazines?)
+(?:feel|look) (?:diy|zine|eclectic|artsy)
+(?:doodles?|scribbles?|drawings?) (?:over|on top of) (?:the )?(?:video|footage|photos?)
+(?:shadow puppets?|shadow play|silhouette (?:animation|film|cutout))
+(?:tiny|little|miniature) (?:isometric )?(?:room|world|city|diorama)
+(?:voxel|blocky 3d|made of (?:little )?cubes|minecraft(?:-style)?)
+stop[- ]?motion (?:with|that has) (?:real )?motion blur
+(?:scratch(?:ed|ing)?|paint(?:ed|ing)?|draw(?:n|ing)?) (?:directly )?(?:on|onto) (?:the )?film (?:strip|stock)?
+(?:feel|look) (?:experimental|handmade|abstract|raw)
+bend (?:a |the )?(?:flat|2d|still) (?:image|drawing|illustration|logo) like (?:a )?(?:puppet|rubber)
+(?:turn|make) (?:the )?(?:video|footage|photo) (?:look )?(?:into|like) (?:a )?(?:sketch|outline|line drawing)
+shak(?:y|es|ing)
+rumbles?
+camera (?:jolts|jerks)
+impact feels? (?:big|strong)
+feel (?:explosive|impactful)
+ground
+world
+everything
+shakes?
+trembles?
+rattles?
+explosion
+impact
+hit
+earthquake
+freezes? (?:for a )?(?:second|moment|split second) (?:when|on)
+pauses? on impact
+impact feels? heavy
+freezes?
+pauses?
+frozen
+hits?
+contact
+strikes?
+sword
+stand(?:s|ing)? (?:still|there) breathing
+breathing
+(?:moves|sways) slightly while waiting
+standing
+waiting
+not moving
+doing nothing
+character select
+blurry stretched frame
+(?:moves|swings) so fast it stretches
+cartoon (?:speed )?blur
+kicks?
+swipes?
+slash(?:es)?
+stretch(?:es)?
+flashes? (?:white|red) when (?:hit|it gets hit)
+blinks? when (?:hit|damaged)
+(?:show|know) (?:it|they|the enemy) (?:got|was|were) hit
+flash(?:es)?
+blinks?
+turns? (?:white|red)
+damage[ds]?
+struck
+enemy
+pieces fly(?:ing)? (?:off|out|everywhere)
+breaks? into pieces
+sparks fly
+feel (?:destructive|explosive)
+pieces
+rocks
+sparks
+dust
+chunks
+shards
+fragments
+glass
+fly
+flies
+scatter
+burst
+breaks?
+everywhere
+destruction
+(?:flies|gets pushed|gets thrown) back
+pushed backwards?
+feel (?:forceful|strong)
+target
+opponent
+flies? back
+pushed
+knocked
+launched
+numbers (?:pop|fly) (?:up|out)
+show(?:s)? the damage
+feel (?:rewarding|satisfying)
+numbers?
+damage
+floats?
+appears?
+shows?
+crit(?:ical)?
+(?:moment|frames?) (?:when|where) the (?:attack|sword|punch) (?:can )?(?:actually )?(?:hits?|connects?)
+combo
+fighting
+hitbox
+(?:layer|add) (?:breathing|recoil|aim) on top of (?:the )?(?:walk|run|animation)
+animator
+blend
+(?:fading|see-through|transparent) copies (?:trail|left) behind
+leaves? (?:a )?(?:ghost|ghosts|copies) behind
+show (?:how )?(?:fast|quick) (?:they|he|she|it) (?:is|are|moves?)
+(?:controls?|it) feels? (?:sluggish|unresponsive|laggy) (?:because|when) (?:the )?animations?
+cut (?:the )?animation short when (?:I|you|the player) press
+make (?:the )?controls? (?:feel )?(?:responsive|snappy|tight)
+graph of (?:the )?(?:speed|value|position) over time
+switch(?:es|ing)? between (?:idle|walk|run|jump) (?:animations|states)
+(?:smoothly )?blend(?:s|ing)? (?:from )?(?:walk|walking) (?:in)?to (?:run|running)
+mix(?:es)? animations by speed
+locomotion
+camera (?:follows|catches up) (?:a bit |slightly )?(?:late|behind|slowly)
+camera (?:feels|is) (?:too )?(?:stiff|glued|locked) to the player
+camera (?:jumps|jerks|bumps|kicks) (?:forward|toward|in) (?:on|when)
+shoot(?:s|ing)?
+gun
+(?:coins?|gems?|items?|stars?) (?:should |will |that )?(?:fly|flies|zip|zips|zoom|zooms) (?:up )?(?:to|into) the (?:score|counter|ui|corner)
+(?:sparkles?|pops?) when (?:you )?(?:collect|pick)
+make (?:collecting|picking up) (?:feel )?(?:satisfying|rewarding)
+jump (?:still works|a bit) after (?:leaving|running off) the (?:edge|ledge|platform)
+jumps? feel (?:unfair|eaten)
+jump(?:s|ing)?
+(?:big|extra|special) hit (?:feels?|looks?) (?:special|different|bigger)
+(?:blinks|flickers?) (?:on and off )?(?:after|when) (?:getting )?hit
+invincib(?:le|ility) (?:after|when) hit
+(?:trail|streak) (?:behind|when) (?:it|they|the player|she|he) dash(?:es)?
+dash(?:es)? (?:needs?|with) (?:more )?(?:oomph|effect)
+dash
+when (?:the )?(?:enemy|player|character|boss) dies
+(?:falls|collapses) (?:over )?(?:dead|when defeated)
+(?:little )?(?:dust|smoke) (?:clouds?|puffs?) (?:when|on) (?:landing|they land|it lands|turning|sliding)
+kicks? up dust
+make (?:landing|landings|the landing) (?:feel )?(?:heavy|grounded|weighty)
+feet (?:float|clip|slide|go through) (?:on|into) (?:the )?(?:stairs|slopes?|ground)
+feet (?:don't|do not) (?:touch|match) the ground
+(?:enemy|character|they|he|she) (?:flinches|reacts|recoils) when hit
+doesn't react (?:when|to) (?:being )?hit
+screen (?:edges|corners) (?:go|turn|pulse) red
+red (?:around|on) the edges (?:when|of the screen)
+health
+shooter
+(?:does|plays) something (?:fun|funny|different) (?:if|when) (?:you|the player) (?:wait|don't move)
+(?:gets|looks) bored (?:if|when) (?:you )?(?:wait|leave it)
+walks? (?:on the spot|without moving forward)
+runs? on a treadmill
+mixamo
+(?:presses|inputs?) (?:get|are) (?:eaten|ignored|dropped)
+remember (?:the )?(?:button )?press (?:a bit )?early
+controls?
+feels? (?:flat|dead|lifeless|boring) (?:when|to) (?:play|click|hit|jump)
+more (?:satisfying|crunchy|punchy) to (?:play|press|hit)
+make (?:it|the game|every action) (?:feel )?(?:satisfying|juicy|fun to (?:play|press))
+jumps? (?:feel|feels) (?:floaty|heavy|stiff|like the moon)
+falls? too slow(?:ly)?
+make (?:the )?jumps? (?:feel )?(?:good|tight|snappy)
+(?:starts?|stops?|turns?) (?:look|looks|feel|feels) (?:snappy|robotic|instant|slidy)
+(?:character|player) (?:slides?|skids?) (?:around|when (?:stopping|it stops|they stop))
+(?:flash|fire|burst) (?:at|from|out of) the (?:barrel|gun|end of the gun)
+shoot(?:s|ing|er)?
+fire(?:s|d)?
+(?:items?|coins?|pickups?) (?:bob|float|spin|hover) (?:up and down|in place)
+pickups?
+(?:legs|tail|body) (?:move|react|adapt) (?:on (?:their|its) own|by code|to the ground)
+generated by code instead of (?:keyframes|hand)
+(?:goes|falls|flops) (?:all )?limp
+flops? (?:around|over) like a (?:doll|rag)
+physics
+death|dies
+(?:time|frames?) after (?:the|an) attack before (?:you|they) can move
+feet (?:slide|skate|moonwalk) (?:on|across) the (?:ground|floor)
+character (?:skates|slides) (?:instead of|when) walking
+(?:controller|gamepad|pad) (?:vibrates|shakes|buzzes)
+feel (?:it|the hit) in (?:your|the) hands
+console
+(?:hair|cape|tail|ears|scarf|clothes) (?:bounce|swing|jiggle)s? (?:on (?:its|their) own|naturally|with physics)
+vrchat
+(?:bullets?|shells?|casings?) (?:fly|eject|pop) out (?:of )?the (?:side|gun)
+(?:ring|wave) (?:of air |that )?(?:spreads|expands|blasts) out(?:ward)?
+air (?:ripples|warps) (?:out )?from the (?:hit|impact|explosion)
+make (?:the )?(?:explosion|impact|landing|slam) (?:feel )?(?:huge|massive|powerful)
+(?:time )?slows? down (?:on|for) the (?:last|final) (?:hit|kill|enemy|blow)
+slow[- ]?mo (?:on|when) (?:the )?(?:last|final)
+make (?:the )?(?:final|last) (?:hit|kill|blow) (?:feel )?(?:epic|satisfying)
+(?:enemy|character|sprite|object) (?:jitters|shakes|wobbles) (?:when|on) (?:hit|impact)
+2d|pixel
+(?:time|frames?) before the (?:attack|punch|swing) (?:comes out|hits|starts)
+(?:warn|warns|warning) (?:the )?player (?:before|of) (?:the|an) attack
+flashes? (?:red )?before (?:it|the boss|the enemy) attacks
+make (?:the )?(?:boss|enemy) (?:fair|readable)
+(?:character|player) (?:slides|spins|rotates) (?:around )?(?:when|to) turn(?:ing)?
+(?:health ?bar|ui|counter|hud) (?:shakes|wobbles|jitters)
+hud
+(?:rumble|vibration|haptics?) (?:matches|in sync with|timed to) the (?:sound|music|hit)
+phone
+(?:can't|cannot|can not) (?:be )?(?:hit|damaged|hurt) (?:for a (?:moment|second)|while dodging|during the (?:dodge|roll))
+(?:rolls?|dives?|dashes?) (?:out of the way|away|to dodge)
+(?:timed|perfect) (?:block|deflect)
+block at the (?:last|right) (?:second|moment)
+attacks? (?:flow|chain|link) (?:into|together)
+(?:string|chain|series) of (?:attacks|hits|punches)
+(?:pulls?|draws?) back before (?:a|the) (?:big|heavy) (?:attack|swing|punch|hit)
+hold (?:the button|down) to (?:charge|power up)
+(?:charges?|charging|builds?) up (?:power|energy) (?:before|then)
+(?:hit|got hit|missed) (?:even though|when) it (?:didn't|did not|clearly) (?:touch|connect|miss)
+(?:controls?|character|movement) (?:feels?|is) (?:sluggish|unresponsive|laggy|slow to respond)
+(?:locked|stuck) in (?:the|an) animation
+(?:feel|be) (?:responsive|weighty|tight)
+press(?:ed|ing)? jump (?:just )?(?:before|too early before) (?:landing|hitting the ground)
+(?:hold|holding) (?:the )?jump (?:button )?(?:longer )?(?:to|for) (?:a )?(?:higher|bigger) jump
+(?:hangs?|hang time|floats?) (?:for a (?:moment|beat) )?at the top of (?:the|a) jump
+(?:jumps?|falling) (?:feels?|is) (?:too )?floaty
+fall(?:s|ing)? (?:faster|quicker) (?:than|on the way down)
+(?:squash(?:es)?|squish(?:es)?) (?:when|on) (?:landing|it lands|they land)
+(?:jumps?|kicks?) off (?:the|a) wall
+slides? down (?:the|a) wall
+(?:grabs?|catches?) (?:the|a) ledge (?:and )?(?:pulls?|climbs?) up
+(?:climb|climbs|climbing|vault|vaults|vaulting|slide|slides|sliding) (?:over|under|across|up) (?:walls|obstacles|rooftops|ledges)
+(?:animations?|character) (?:pops?|snaps?|jumps?) (?:between|from one) (?:animations?|poses?|to another)
+(?:pick|picks|picking|find|finds) the (?:best|closest) (?:matching )?(?:mocap|animation clip) (?:every|each) frame
+(?:record|recorded|capture|captured) (?:a |real )?(?:actors?|performers?|people)(?:'s)? (?:movements?|motion|performance)
+(?:use|reuse|apply) (?:the )?(?:same )?animations? on (?:a )?different (?:characters?|rigs?|skeletons?)
+(?:head|eyes) (?:follows?|tracks?|turns? (?:to|toward)) (?:the )?(?:player|camera|target|object)
+(?:gun|weapon|arm) (?:points?|aims?) where (?:the )?(?:player|camera) (?:is )?(?:aiming|looking)
+(?:gun|weapon) (?:sways?|bobs?|drifts?) (?:when|as) (?:you |the player )?(?:walk|move|look around)
+fps
+first[- ]person
+(?:camera|view) (?:bobs?|bounces?) (?:with each step|when walking|as you walk)
+(?:gun|weapon) (?:kicks?|jumps?|jerks?) (?:back|up) (?:when|after|on each) (?:fir(?:es|ing)|shot)
+weapon
+(?:reload|reloading|swap(?:s|ping)? (?:the )?mag(?:azine)?)
+(?:glowing|bright) (?:lines|streaks|trails) (?:from|behind) (?:the )?bullets?
+(?:holes|marks|scorch(?: marks)?) (?:left )?(?:on|in) the (?:walls?|surfaces?) (?:where|after)
+(?:show|shows|know) (?:when|that) (?:a|the|my|your) (?:shot|bullet) (?:hit|landed|connected)
+(?:replay|slow[- ]?mo(?:tion)?) of the (?:final|last|killing) (?:hit|shot|blow)
+(?:camera )?follows? the (?:bullet|arrow|projectile) (?:all the way )?(?:to|into)
+(?:special|cinematic|brutal) (?:kill|finishing) (?:move|animation)
+(?:two|both) characters? (?:animated|move|moving) together (?:in sync)?
+(?:enemies?|items?|monsters?) (?:just )?(?:pop|appear|spawn) (?:in|out of nowhere)
+(?:enemies?|bodies|corpses?) (?:fade|dissolve|burst|disappear) (?:away|out|into particles)
+(?:items?|loot|coins?) (?:burst|pop|fly|spill)s? out
+(?:glow|beam|colou?r) (?:shows?|for) (?:the )?rarity
+(?:coins?|items?|xp|orbs?) (?:fly|flies|zoom|get pulled) (?:to|toward|towards) the player
+(?:xp|experience|progress) bar (?:fills?|filling|goes up)
+(?:level(?:s|ing)? up|ranks? up|achievement unlocked)
+(?:feel|make it feel) (?:rewarding|celebratory|satisfying)
+(?:confetti|streamers|party poppers?)
+celebrat(?:e|ion) (?:when|after|for) (?:they|the user|the player|you) (?:win|finish|complete)
+(?:counter|number) (?:that )?(?:goes up|grows|climbs) (?:with each|for every) (?:hit|kill|combo)
+(?:low|almost no|nearly out of) (?:health|hp)
+about to die
+(?:fades?|goes) (?:to )?black (?:when|on|after) (?:you |the player )?(?:die|dies|death|respawn)
+(?:story|cinematic) (?:scene|moment) (?:where|that) (?:the )?player (?:watches|can't control)
+(?:press|hit) (?:the )?(?:button|key) (?:when|as) (?:it|the prompt) (?:appears|shows up)
+(?:rendered|running) (?:live|in real[- ]time) in the (?:game )?engine
+background (?:layers? )?(?:moves?|scrolls?) (?:slower|at different speeds)
+2d
+side[- ]?scroller
+(?:sparks?|flash|burst|star) (?:at|where) (?:the )?(?:hit|impact|punch|sword) (?:lands?|connects?)
+(?:sword|blade|weapon|swing|slash) (?:leaves|leaving|with) (?:a )?(?:trail|arc|streak)
+arms? (?:straight )?out (?:to the sides?|like a T)
+t[- ]?posing
+(?:convert|turn) (?:the )?(?:simulation|physics|constraints?) (?:in)?to keyframes
+(?:handles|controls|sliders) (?:to|for) (?:pose|posing|animate) the (?:character|rig)
+(?:attach|stick|lock) (?:the )?(?:object|prop|weapon|cup) to (?:the|his|her|their) hand
+(?:eyes|head) (?:always )?(?:follow|track|look at) (?:the )?(?:target|player|cursor)
+(?:play|trigger|fire) (?:a |the )?(?:sound|footstep|effect|particles?) (?:at|on) (?:the )?(?:exact|right|specific) frame
+(?:elbows?|knees?|shoulders?) (?:collaps\w*|pinch\w*|bend\w* (?:weird|badly|wrong))
+jump(?:s|ing)? again (?:in|while in) (?:the )?(?:air|mid[- ]?air)
+(?:show|shows|showing) (?:that )?(?:the )?(?:player|character|enemy) is (?:poisoned|burning|frozen|stunned|buffed|slowed|on fire)
+(?:green|purple) (?:bubbles|glow) (?:for|when) poison(?:ed)?
+(?:list|feed) (?:of )?(?:who (?:killed|eliminated) who|recent (?:kills|eliminations))
+(?:ability|skill|icon) (?:refills?|fills? back up|greys? out) (?:until|before) (?:you can|it can be) use
+camera (?:looks|looking) up at
+from below
+look (?:powerful|heroic|strong|epic|intimidating|confident)
+feel (?:powerful|heroic|epic)
+below
+low
+looking up
+upwards?
+villain
+power(?:ful)?
+camera (?:looks|looking) down (?:at|on)
+from above
+look (?:weak|small|vulnerable|helpless|alone)
+feel (?:small|vulnerable|helpless)
+above
+looking down
+high
+weak
+small
+defeat
+straight down
+overhead
+top[- ]down
+tilted camera
+crooked (?:frame|shot|camera)
+feel (?:uneasy|off|wrong|tense|disoriented|unsettling)
+something is wrong
+horizon
+tilted
+tilts?
+angled
+crooked
+slanted
+tense
+thriller
+wide shot of the (?:city|place|building|town)
+show where we are
+show (?:how (?:big|huge|vast)|the scale|the whole place)
+sense of (?:scale|place)
+opening
+start
+wide
+whole (?:city|place|area)
+skyline
+overview
+city
+location
+really close (?:up )?on (?:the |her |his |their )?(?:eyes?|face|mouth|hands?)
+show (?:the )?(?:emotion|tension|intensity)
+feel (?:intense|tense)
+close(?: ?up)?
+tight
+eyes?
+lips
+mouth
+sweat
+tears?
+emotion
+behind (?:his|her|their|the) shoulder
+(?:a |the )?conversation
+talking to each other
+shoulder
+behind
+over
+looking past
+directly (?:above|overhead)
+see (?:everything|the whole thing)
+map[- ]like
+like a pattern
+view
+from the sky
+top
+pattern
+background (?:stretches|warps|grows)
+zooms? (?:in|out) while (?:moving|pulling)
+reali[sz](?:es|ation)
+world closes in
+moment of shock
+room
+hallway
+warps?
+pulls? away
+closes? in
+vertigo
+shock
+realization
+focus (?:shifts|changes|moves) (?:from|to)
+shift (?:the )?(?:attention|focus)
+reveal (?:who|what) is behind
+focus
+shifts?
+changes?
+pulls?
+switches?
+reveal
+camera (?:follows|moves with|runs alongside)
+follow (?:them|him|her|the character|the runner)
+alongside
+behind (?:him|her|them)
+with (?:him|her|them)
+chase
+running
+shaky camera
+wobbly camera
+feel (?:real|raw|gritty|documentary|urgent)
+documentary (?:feel|style|look)
+handheld
+wobbly
+unsteady
+raw
+war
+zooms? in (?:really |super |very )?fast
+quick zoom
+punctuate
+for emphasis
+dramatic beat
+zoom(?:s)?
+snap
+crash
+reaction
+reality
+(?:characters|they) (?:seem to )?(?:swap|switch|flip) sides
+confusing (?:who is where|directions)
+two (?:people|characters)
+cut feels? (?:like a )?(?:jump|jarring) (?:on|between) (?:the )?same (?:person|subject)
+cut(?:s|ting)?
+from (?:way )?up in the (?:air|sky)
+fl(?:y|ies|ying) over the (?:city|town|landscape|forest|mountains?)
+show (?:the )?(?:whole|entire) (?:city|landscape|area|map)
+from (?:the )?(?:mid[- ])?thighs? up
+from the knees up
+western
+standoff
+duel
+camera (?:curves|moves in a curve|swings) around (?:him|her|them|the)
+circles? (?:partly )?around (?:the )?(?:hero|character|subject)
+time (?:freezes|stops) (?:and|while) the camera (?:moves|spins|goes around)
+matrix(?:-style)? (?:shot|effect|dodge)
+camera (?:flies|glides) over the (?:crowd|stadium|field|stage)
+stadium
+concert
+sports?
+just (?:him|her|them|the speaker) alone in (?:the )?frame
+(?:see|show) (?:his|her|their|the) face (?:up )?close
+close on (?:his|her|their|the) face
+show (?:how )?(?:they|he|she) (?:feel|feels|react|reacts)
+feel (?:her|his|their) emotion
+camera (?:slides|moves|glides) sideways
+moves? sideways alongside
+camera (?:rises|lifts|goes) up (?:high )?(?:and|to) (?:reveal|show)
+rises? up above the (?:crowd|people|scene)
+end (?:the )?(?:film|scene|video) (?:big|grandly|with scale)
+quick(?:ly)? (?:cut|show) (?:something else|the surroundings|a detail) (?:then|and) back
+make (?:a )?day(?:time)? (?:shot|footage) look like night
+fake night
+camera (?:flies|soars) (?:up|over|above)
+flying camera
+landscape
+outdoor
+camera at (?:his|her|their|the) eye height
+straight[- ]on at eye height
+feel (?:neutral|honest|equal|relatable)
+(?:looks like|pretend) (?:he|she|they)(?:'s| is| are)? (?:holding|pinching) the (?:sun|moon|tower|building)
+trick to make (?:it|them) look (?:giant|tiny)
+camera (?:dives|weaves|zooms) through (?:the )?(?:gaps?|buildings?|trees|windows?)
+flies? through (?:the )?(?:building|window|gap|crowd)
+(?:feel|make it feel) (?:thrilling|adrenaline|like a ride)
+(?:see|show) (?:the|his|her|their) (?:whole|full|entire) body
+head to toe
+smooth (?:handheld|walking) (?:shot|camera)
+floating camera follows
+camera (?:on|at|near) the (?:ground|floor)
+from the (?:ground|floor) (?:level|up)
+camera at (?:hip|waist) (?:height|level)
+close (?:shot )?(?:of|on) the (?:phone|screen|note|letter|key|watch|object)
+show the detail of the
+camera (?:sweeps|swings) up (?:and over|over)
+camera at knee (?:height|level)
+camera (?:doesn't|does not|never) move
+still camera
+camera stays (?:still|put)
+feel (?:calm|observational|deadpan)
+(?:no|without (?:any )?) cuts
+one (?:continuous|unbroken) (?:shot|take)
+all in one (?:shot|take)
+(?:feel|make it feel) (?:immersive|real[- ]time|unbroken)
+from the (?:chest|shoulders) up
+head and shoulders
+from the waist up
+waist[- ]up
+(?:show|see) (?:them|him|her) and (?:a bit of )?the (?:room|surroundings|space)
+camera (?:circles|spins|goes) (?:all the way |fully )?around
+360(?:-degree)? (?:shot|spin|around)
+show (?:it|the product) from every (?:side|angle)
+past (?:his|her|their) hip
+camera (?:turns|swings|sweeps) (?:slowly )?(?:left|right|across)
+sweeps? across the (?:room|scene|landscape)
+frying
+cook
+camera (?:moves|rises|lowers|goes) straight (?:up|down)
+like an elevator
+(?:through|from) (?:his|her|their|the character's) eyes
+as if we are (?:him|her|them|the character)
+first[- ]person (?:view|camera)
+put (?:the )?(?:viewer|audience) in (?:their|his|her) shoes
+camera (?:moves|pulls|backs) (?:slowly )?(?:back|away)
+pulls? back to (?:reveal|show)
+feel (?:isolated|alone|small)
+really fast
+whip
+(?:back|away) (?:very |super )?(?:fast|quickly)
+camera (?:moves|creeps|drifts|pushes) (?:slowly )?(?:closer|in|toward|towards)
+slowly gets? closer to
+build (?:tension|suspense)
+show (?:a|the) (?:realization|realisation)
+(?:show|see) (?:how )?(?:they|he|she|everyone) react
+(?:his|her|their) reaction to
+slowly (?:show|reveal)s? (?:what|the)
+camera (?:moves|pans|rises) to reveal
+surprise the (?:viewer|audience)
+build up to (?:the )?(?:big )?reveal
+camera (?:walks|moves) backwards in front of
+walk(?:s|ing)? toward(?:s)? the camera (?:while|as) (?:it|the camera) moves
+(?:cut|go)(?:s|ing)? back and forth between (?:the )?two (?:people|characters)
+camera at shoulder (?:height|level)
+(?:slow|subtle|small) (?:smooth )?(?:slide|glide) (?:past|across|along)
+product
+detail
+b-?roll
+table
+camera (?:strapped|attached|mounted) to (?:his|her|their|the actor's) (?:body|chest)
+world (?:spins|lurches) around (?:them|him|her)
+feel (?:drunk|dizzy|disoriented|panicked)
+screen (?:split|divided) (?:in|into) (?:two|half|halves|three|panels)
+side by side on (?:the )?screen
+show (?:two|both) (?:things|places|people) at (?:the same|once)
+camera (?:glides|floats) (?:through|behind|after)
+smoothly follows? (?:them|him|her) through
+all three (?:of them )?in (?:the )?(?:frame|shot)
+camera (?:looks|tips|pivots) (?:slowly )?(?:up|down) (?:to|toward|from)
+from (?:his|her|their) feet up to (?:his|her|their) face
+show (?:how )?(?:tall|huge) (?:it|the building|the tower) is
+(?:clouds|sky|traffic|people) (?:race|rush|zoom) by
+hours (?:pass|go by) in seconds
+sped up (?:footage|video) of the (?:sky|city|day)
+show time passing
+both of them in (?:the )?(?:same )?(?:frame|shot)
+camera (?:snaps|whips|flicks) (?:up|down) (?:really |super )?fast
+(?:show|see) (?:the )?whole (?:room|scene|place|area)
+(?:tiny|small) in the (?:landscape|frame|distance)
+show (?:how )?(?:small|alone|lost) (?:they|he|she) (?:are|is)
+slowly zooms? (?:in|out)
+zooms? in (?:slowly|gradually)
+(?:chin|neck) to (?:the )?forehead
+tighter than a close[- ]?up
+(?:just|only) (?:the|his|her|their) eyes (?:across|filling) the (?:screen|frame)
+standoff (?:close[- ]?up )?on the eyes
+(?:from|seen from) the side
+side[- ]on (?:view|shot|angle)
+(?:turned|angled) (?:slightly|halfway) (?:away|to the side)
+at (?:a|an) (?:angle|45 degrees?) to the camera
+(?:from|see (?:them|him|her)) (?:from )?behind (?:as|while) (?:they|he|she) (?:walk|walks|look|looks)
+back of (?:his|her|their) head
+(?:build|add) mystery
+(?:in|through) (?:the|a) (?:mirror|reflection)
+reflection in the (?:glass|window|water|puddle)
+show (?:a )?(?:double life|inner conflict|two sides)
+camera (?:on|attached to|mounted on) the (?:car|hood|door)
+(?:through|from) the windshield
+car
+driv(?:e|ing|er)
+road
+camera (?:swoops|sweeps) around (?:the )?(?:moving )?car
+camera (?:follows|sits) (?:right )?behind the (?:player|character|car)
+racing
+(?:camera|frame|picture|image) (?:rolls|rotates|turns) (?:upside down|sideways|all the way)
+horizon (?:spins|rotates|turns)
+(?:feel|make it feel) (?:disorienting|dizzy|upside down)
+camera (?:spirals?|corkscrews?) (?:down|up|around)
+(?:from|seen from) (?:straight )?above (?:as|while) (?:they|he|she|it) (?:walk|walks|run|runs|move|moves|drive|drives)
+camera moves (?:the )?opposite (?:way|direction) (?:to|from)
+(?:looks|stares|winks) (?:right )?(?:into|at) the (?:camera|lens|audience)
+(?:talks|speaks) (?:directly )?to the (?:camera|audience|viewer)
+make (?:it|the viewer) feel (?:included|in on the joke)
+(?:look|looks) (?:off|off[- ]screen|at something) (?:and|then) (?:we )?(?:cut|see) (?:to )?what (?:they|he|she)(?:'re| is| are)? (?:looking|seeing)
+(?:fly on the wall|like we(?:'re| are) (?:just )?watching)
+(?:feel|look) (?:observational|documentary|detached)
+(?:security|surveillance|cctv) (?:camera|cam|footage)
+timestamp in the corner
+(?:feel|look) (?:voyeuristic|real|creepy|found)
+(?:like|as if) (?:someone|a character|they) (?:filmed|recorded) it (?:on|with) (?:a|their) (?:phone|camera|camcorder)
+(?:camcorder|home video|blair witch) (?:look|style|footage)
+(?:feel|look) (?:real|raw|terrifying|authentic)
+(?:body|helmet|chest|head)[- ]?(?:cam|camera|mounted camera)
+gopro (?:pov|shot|footage|look)
+(?:feel|look) (?:immersive|raw|chaotic|real)
+(?:dash|dashboard) ?cam(?:era)?
+(?:holding|holds) the (?:camera|phone) (?:out )?(?:at arm's length|facing (?:them|him|her)selves?)
+vlog(?:ging)? (?:style|shot|camera)
+(?:feel|look) (?:personal|casual|authentic|social)
+(?:all|entirely|whole story) (?:on|through) (?:a |the )?(?:computer|laptop|phone) screen
+told through (?:texts|chats|video calls|apps)
+(?:camera|shot|filmed) (?:is )?under(?: the)? ?water
+beneath the (?:surface|waves)
+half (?:above|under|in) (?:and half (?:below|above|out of) )?(?:the )?water
+(?:through|via) (?:a|the) (?:keyhole|peephole|binoculars|scope|crack in the door)
+(?:feel|look) (?:voyeuristic|spying|secretive)
+night[- ]vision
+(?:thermal|infrared|heat) (?:camera|vision|view)
+green grainy (?:footage|view)
+drone (?:pulls?|flies) (?:up and )?(?:back|away) from (?:me|them|him|her|the person)
+show (?:where (?:they|we) are|the whole place)
+(?:fly|flies|flying|glides?) (?:low )?(?:over|across) (?:the )?(?:water|ocean|forest|field|valley|coast|mountains?)
+nature
+(?:exact )?same camera move (?:repeated|twice|again)
+robot (?:arm )?camera
+vfx
+food
+camera (?:whips|flies|zips) around the (?:food|drink|product|bottle) in slow[- ]?(?:mo|motion)
+drink
+(?:clean|final|hero) (?:shot )?of the (?:product|bottle|package|box)
+product (?:shot|beauty shot) at the end
+(?:items|objects|products|things) (?:laid|arranged) (?:out )?(?:neatly )?on (?:a|the) (?:table|floor|surface)
+(?:neatly )?arranged and shot from above
+(?:feel|look) (?:organised|organized|aesthetic|tidy)
+(?:person|someone|I) (?:just )?talking (?:to|into) (?:the )?camera
+sit[- ]down interview
+(?:looks|looking|talks) (?:slightly )?(?:to the side|off camera|at the interviewer)
+(?:looks|looking|talks|talking) (?:straight|directly|right) (?:into|at|down) the (?:lens|camera)
+(?:feel|make it feel) (?:personal|direct|trustworthy)
+(?:footage|clips|shots) (?:of|showing) what (?:they|he|she|I)(?:'re| are| is)? (?:talking about|describing)
+cover (?:the )?(?:talking|interview|jump cuts?) with (?:other )?(?:footage|clips)
+(?:film|shoot) (?:it|the scene) from (?:a few|several|multiple|different) angles
+list of (?:all )?(?:the )?shots (?:I|we) need
+(?:sketch|draw|plan) (?:out )?(?:each|every|the) shots?(?: first)?
+comic[- ]style plan of the shots
+(?:storyboard|sketches|boards) (?:timed|cut) to (?:the )?(?:music|audio|voice)
+rough 3d version (?:of the shots?|to plan)
+plan (?:the )?(?:shots|camera moves) in 3d
+(?:everyone|characters) (?:posed|arranged|lined up) like a (?:painting|photo)
+wes anderson (?:style|shot|look)
+(?:feel|look) (?:storybook|whimsical|deadpan|staged)
+(?:huge|big|massive|whole) crowd
+sea of (?:people|faces)
+(?:drive|driving|filmed) (?:right )?(?:next to|alongside|beside) the (?:car|bike|truck)
+bike
+camera (?:skims|glides|follows) (?:along )?(?:the ground|at ground level|(?:his|her|their) feet)
+follows? the (?:feet|wheels|board)
+starts? (?:out of focus|blurry) (?:and|then) (?:comes|pulls|snaps) into focus
+camera (?:right )?(?:under|in front of|inside) the (?:explosion|crash|jump|impact)
+stunt
+action
+(?:through|down) (?:the|a) (?:rifle |sniper )?scope
+crosshairs?
+(?:looking|look|shot|filmed) up at (?:them|him|her|the (?:subject|character|villain|hero))
+from below (?:looking up)?
+(?:feel|look) (?:powerful|heroic|dominant|intimidating|menacing)
+(?:straight|directly) up from the ground
+from the ground looking (?:straight )?up
+(?:feel|look) (?:towering|monumental|overwhelming)
+(?:tiny|small) (?:figures?|people|person) in (?:a )?(?:huge|vast|massive|enormous) (?:landscape|space|desert|city)
+(?:feel|look) (?:vast|epic|lonely|insignificant)
+(?:close|tight) (?:on|shot of) (?:the )?(?:texture|details?|stitching|fabric|grain)
+(?:the )?(?:big|main|final) (?:payoff|reveal) (?:shot|moment)
+(?:first|opening) (?:shot|image|frame) (?:of the (?:film|video))?
+(?:from|inside) (?:the|a) (?:car )?(?:trunk|boot) (?:looking up)?
+(?:someone|something) (?:is )?(?:watching|stalking|following) (?:them|her|him) (?:from|through) (?:the )?(?:bushes|trees|window|distance)
+(?:feel|look) (?:creepy|watched|paranoid)
+(?:shoot|film) (?:in )?(?:all|every) directions? (?:on|in) the (?:set|room)
+(?:two|three|multiple|several) cameras? (?:at once|filming|on the (?:same|podcast|interview))
+everything (?:in frame|fits)
+see (?:a lot|more) of the room
+more dynamic
+exaggerated perspective
+show how (?:big|huge)
+fit
+whole
+interior
+zoomed in from far away
+background (?:looks|feels) (?:huge|close)
+feel (?:crowded|packed|stacked)
+far away
+distance
+zoomed
+flat(?:ter)?
+compress(?:ed)?
+close together
+crowd
+sun
+moon
+background (?:is )?blurr?(?:y|ed)
+blurr?y background
+feel (?:intimate|dreamy|cinematic)
+dreamy
+intimate
+make (?:the subject|it|them) stand out
+blur(?:ry|red)?
+soft
+out of focus
+bokeh
+portrait
+warped (?:edges|lens)
+bubble (?:lens|look)
+skate video
+90s music video
+curved
+bulging
+round
+skate
+90s
+blue (?:streaks?|flares?)
+long lens flares?
+(?:cinematic|blockbuster|sci-?fi) look
+look (?:cinematic|like a movie)
+light
+flares?
+streaks?
+horizontal
+blue
+sci-?fi
+night
+neon
+blurr?y top and bottom
+look like (?:a )?(?:miniature|toy|model)
+tiny world
+looks?
+people
+cars
+tiny
+toy
+miniature
+timelapse
+super close (?:to|on) (?:a )?(?:small|tiny)
+tiny details
+show (?:the )?(?:texture|tiny detail)
+close
+details?
+detailed
+insects?
+texture
+drops?
+how (?:much|blurry) the background (?:is|gets)
+photo
+(?:wide|tall|square|vertical) (?:frame|format|video)
+cinema(?:tic)? (?:bars|widescreen)
+(?:soft|dreamy) glow (?:around|on) (?:the )?(?:lights|highlights)
+take the (?:digital|sharp) edge off
+(?:feel|look) (?:filmic|dreamy|soft|vintage)
+(?:red and blue|rgb|colou?r(?:ed)?) (?:edges|fringes|outlines|split)
+everything (?:is )?(?:in )?(?:focus|sharp)
+(?:both )?(?:near|foreground) and (?:far|background) (?:both )?(?:sharp|in focus)
+blurr?y
+soft(?:er)? (?:dreamy )?(?:look|image|skin) (?:on|in) camera
+dream-?like
+how much (?:of the (?:scene|world) )?(?:you|the camera) (?:can )?see
+(?:grainy|noisy|old film) (?:look|texture|footage)
+(?:16|35) ?mm (?:look|feel|film)
+(?:feel|look) (?:filmic|analog|vintage|gritty)
+(?:which|what) lens (?:size|length)
+(?:red|orange|warm) (?:glow|halo) around (?:bright|the) (?:edges|lights|highlights)
+(?:feel|look) (?:like film|filmic|analog)
+(?:super )?smooth (?:like|as) (?:a )?(?:video ?game|60 ?fps)
+(?:60|120|240) ?fps
+(?:image|frame) (?:zooms|shifts) (?:slightly )?when (?:the )?focus changes
+(?:sun|light) (?:shining|hitting) (?:into )?the (?:lens|camera)
+(?:rings|streaks|circles) of light (?:from|on) the (?:sun|lens)
+(?:feel|look) (?:sunny|warm|cinematic|epic)
+black bars (?:on|at) (?:the )?top and bottom
+cinema(?:tic)? bars
+(?:feel|look) (?:cinematic|like a movie)
+(?:blurs?|smears?) (?:as|when) (?:it|they) (?:moves?|spins?|passes?)
+(?:blurry|smeared) (?:wheels|motion|movement)
+too bright (?:outside )?(?:to|for) (?:a )?(?:blurry background|shallow focus|wide open)
+(?:in|super|smooth) slow[- ]?(?:motion|mo)
+everything (?:moves|happens) (?:really |super )?slow(?:ly)?
+make (?:the )?moment (?:feel )?(?:epic|dramatic|beautiful)
+stays? in focus (?:while|when) (?:you )?zoom
+zoom
+(?:fixed|non-zoom) lens
+camera (?:goes|moves|travels) (?:right )?(?:inside|between|through) (?:the )?(?:tiny|small|food|miniature|glass)
+bug'?s[- ]eye view
+(?:jelly|jello|wobbly) (?:look|effect|footage)
+(?:buildings|lines|poles) (?:lean|bend|skew) (?:when|while) (?:panning|moving)
+(?:crisp|choppy|staccato|jittery) (?:action|motion|battle footage)
+no motion blur
+(?:feel|make (?:it|the action) feel) (?:chaotic|frantic|like a war film)
+(?:soft|hazy|dreamy) (?:and )?(?:glowy|glowing) (?:image|picture|look)
+(?:feel|look) (?:romantic|dreamy|nostalgic)
+(?:speeds|sped) up (?:and|then) (?:slows|slowed) down
+slows? down (?:right )?(?:at|for) the (?:best|cool|key|important) (?:part|moment)
+(?:make|give) (?:the )?(?:edit|moment|move) (?:more )?(?:impact|punch|style)
+skate|car|sport|dance|transition
+(?:round|circular) bokeh
+(?:one person|someone) (?:close|near) and (?:one|another|someone) far (?:away )?both (?:in focus|sharp)
+show (?:two|both) (?:people|characters|things) (?:in focus|sharp) at once
+(?:natural|normal|like (?:the )?human eye) (?:perspective|view|lens)
+(?:feel|look) (?:natural|honest|documentary)
+(?:sped|speeded) up (?:like|footage)
+(?:fast[- ]forward|benny hill|silent film) (?:look|speed)
+(?:dark|darker|darkened) (?:edges|corners)
+edges? (?:fade|go) (?:dark|darker)
+(?:draw|pull) (?:the )?(?:eye|attention) to the (?:center|centre|subject)
+red
+lens (?:that )?(?:can )?zooms? (?:in and out)?
+(?:proper|real|movie) cinema lens(?:es)?
+(?:old|vintage|retro) lens (?:look|character|feel)
+(?:feel|look) (?:organic|nostalgic|soft|imperfect)
+background (?:swirls|spins|twists) (?:around|behind) (?:the subject|them|her|him)
+(?:lemon|cat(?:'s)?[- ]?eye)[- ]shaped bokeh
+(?:oval|stretched|egg[- ]shaped) (?:bokeh|lights|highlights) in the background
+(?:soft|blurry|glowing) circles of light (?:in the background|behind)
+(?:fairy|city|christmas) lights? (?:blurred|melting) (?:in(?:to)? )?(?:circles|the background)
+(?:feel|look) (?:magical|festive|romantic)
+(?:loose|detached|handheld) lens (?:in front of|off) the camera
+(?:feel|look) (?:dreamy|experimental|music[- ]video)
+(?:only )?one (?:small )?spot (?:is )?(?:sharp|in focus) and (?:everything|the rest) (?:else )?(?:is )?blurr?(?:y|ed)
+pinhole (?:camera|look|photo)
+(?:subject|face) (?:pops|stands out) (?:in 3d|from the background) (?:because of|with) (?:the )?(?:lens|blur)
+keep everything (?:from close up )?(?:to|until) (?:the )?(?:horizon|infinity) (?:sharp|in focus)
+(?:colou?red|red|green) outline (?:shows|showing) what(?:'s| is) (?:in focus|sharp)
+stripes? (?:on|over) (?:the )?(?:bright|blown) (?:parts|areas)
+(?:exposure|brightness) shown (?:as|in) colou?rs?
+graph of (?:the )?brightness (?:across|of) the (?:image|frame)
+grade|grading
+exposure
+graph of (?:how many )?(?:dark|bright) (?:pixels|tones)
+(?:too|really) (?:dark|bright) (?:footage|video|photo|image)
+(?:under|over)[- ]?exposed
+(?:noisy|grainy) (?:in|at) (?:low light|night)
+brighten (?:the )?camera (?:in|for) (?:the )?dark
+(?:sky|window|highlights) (?:blows? out|goes? white) (?:when|while) (?:the )?(?:face|subject|room) (?:is|looks) (?:right|exposed)
+(?:sky|window|highlights?|face) (?:is |are |looks? )?(?:blown out|pure white|completely white)
+dip to white
+(?:big|bigger|large|full[- ]frame) sensor (?:look|feel)
+(?:imax|65 ?mm|70 ?mm|large[- ]format) (?:look|feel|camera|film)
+(?:feel|look) (?:epic|immersive|grand)
+16 ?mm (?:film|look|camera|feel)
+(?:feel|look) (?:indie|raw|nostalgic|documentary)
+(?:super ?8|8 ?mm|home movie) (?:film|look|footage|style|camera)
+old home movies?
+(?:feel|look) (?:like a memory|nostalgic|vintage|childhood)
+(?:look|looks|feel|feels) (?:too )?(?:like a soap opera|too smooth|like video)
+soap opera effect
+(?:feel|look) (?:cinematic|filmic)
+(?:pans?|motion|movement) (?:looks?|is|feels?) (?:jerky|stuttery|choppy|steppy)
+no (?:jello|wobble|skew) (?:on|with) fast (?:motion|pans|action)
+lights? (?:turn|turning) into (?:little )?stars
+(?:starburst|star|sparkly) (?:rays|points) (?:on|from) the lights
+(?:feel|look) (?:glamorous|festive|80s|dreamy)
+(?:long )?(?:horizontal|blue) (?:streaks|lines) (?:from|on) (?:the )?lights
+(?:prism|crystal|glass) (?:in front of|over) the lens
+(?:rainbow|refracted|repeated) (?:edges|reflections) (?:in|across) the (?:frame|image)
+(?:feel|look) (?:dreamy|psychedelic|ethereal)
+(?:cut|remove|kill) (?:the )?(?:reflections?|glare) (?:on|from) the (?:water|glass|window)
+deeper blue sky
+sky (?:is )?too bright (?:compared to|but) the (?:ground|land|foreground)
+(?:misty|foggy|hazy) (?:look|air) (?:without|with no) (?:real )?(?:fog|smoke)
+(?:someone|person) (?:who )?(?:keeps|keeping) (?:things|it) in focus
+block (?:the )?(?:stray )?light (?:from )?(?:hitting|getting into) the lens
+camera on (?:rails|tracks|a track)
+smooth (?:tripod )?(?:pans?|tilts?) (?:that )?(?:start|starts) and (?:stop|stops) (?:smoothly|gently)
+(?:floaty|floating|softened) handheld
+(?:super|ultra|really|extremely) wide (?:lens|angle|shot)
+(?:feel|look) (?:huge|exaggerated|epic|immersive)
+buildings? (?:lean|leaning|tilt|tilting) (?:back|backwards|inward)
+(?:little|small) (?:colou?red )?(?:orbs|circles|hexagons|polygons) (?:across|in) the (?:frame|image) from the (?:sun|light)
+(?:washed out|hazy|milky) (?:from|because of) (?:the )?(?:sun|light) (?:hitting|in) the lens
+(?:more|extra) zoom reach
+focus (?:really )?close without a macro lens
+(?:get|keep) the colou?rs? (?:accurate|right|consistent) (?:between|across) (?:shots|cameras)
+(?:footage|video|skin) (?:looks|is) (?:too )?(?:orange|yellow|blue) (?:on camera|in the footage)
+(?:pink|white|red) (?:trees|leaves|foliage)
+aerochrome
+(?:feel|look) (?:surreal|otherworldly|alien)
+(?:background|moon|sun|buildings?|mountains?) (?:looks?|looming|appears?) (?:huge|giant|massive|right behind)
+(?:feel|look) (?:compressed|crowded|stacked|claustrophobic)
+(?:black|blurred|blurry) bars (?:on|at) the (?:sides|left and right)
+off to the side
+not (?:in the )?cent(?:er|re)d?
+feel (?:balanced|natural)
+subject
+person
+side
+off[- ]cent(?:er|re)
+corner
+lines pointing (?:to|at)
+(?:lead|draw|guide) (?:the )?eye
+draw attention to
+rails
+fence
+leads?
+points?
+draws?
+guides?
+architecture
+perfectly cent(?:er|re)d
+mirrored
+wes anderson
+feel (?:orderly|perfect|uncanny)
+composition
+symmetrical
+balanced
+cent(?:er|re)d
+lots of empty space
+feel (?:lonely|alone|isolated|empty|calm|peaceful)
+loneliness
+empty
+space
+emptiness
+around
+alone
+lots of
+lonely
+minimal
+calm
+through a (?:window|doorway|door|gap)
+feel (?:trapped|watched|boxed in)
+peeking
+through
+framed by
+windows?
+doorways?
+doors?
+arch
+mirror
+watching
+spy
+trapped
+only (?:the )?outline
+dark shape against
+(?:feel |look )?mysterious
+dramatic backlight
+dark
+shadow
+shape
+against (?:the )?(?:sky|light|sun)
+sunset
+mystery
+backlit
+where (?:the )?(?:actors|characters|people) (?:stand|move) in the (?:scene|frame|shot)
+actors?
+(?:comes|pops|sticks|bursts) out of the (?:frame|border|box|panel|screen)
+make (?:it|the design|the thumbnail) (?:pop|jump off the screen)
+subject (?:gets lost|blends in) (?:with|against) the background
+make (?:the )?(?:subject|character|product) pop (?:out )?(?:from|against)
+make (?:the )?(?:subject|character|product) (?:stand out|pop)
+(?:tiny|small) (?:person|figure|character) (?:next to|against|in front of) (?:a )?(?:huge|giant|massive)
+show (?:how )?(?:huge|big|massive|giant) (?:it|the \w+) is
+(?:things|action) happening in the (?:front|foreground) and (?:the )?back(?:ground)?
+make (?:the )?(?:shot|frame|scene) (?:feel )?(?:deep|3d|layered)
+(?:things|mountains) (?:get )?(?:hazier|lighter|bluer) (?:in the distance|further away)
+(?:looks|feels) flat (?:with no|without) depth
+add depth
+(?:lines|shapes|poses) (?:going|cutting) (?:across )?(?:diagonally|corner to corner)
+(?:feel|look|make it feel) (?:dynamic|energetic|tense)
+(?:subject|it|face|product) (?:takes up|fills) the (?:whole|entire) (?:frame|screen|picture)
+make (?:it|the subject) (?:feel )?(?:intense|in your face|impossible to miss)
+(?:shoot|shooting|looking) (?:through|past) (?:leaves|branches|plants|people|objects) in (?:the )?front
+add depth to the (?:shot|frame)
+(?:golden|fibonacci) spiral
+(?:too much|too little|no) (?:space|room) above (?:the|his|her|their) head
+(?:old|rich|happy|nature) (?:next to|beside|against) (?:new|poor|sad|city|concrete)
+(?:separate|multiple|stacked) layers of (?:depth|scenery)
+(?:space|room) in front of (?:them|him|her|where they(?:'re| are) (?:looking|going))
+(?:three|3) (?:of them|objects|items|people) (?:together|in a group)
+(?:looking|facing) (?:toward|at|into) the (?:edge|side) of the frame
+(?:empty|negative) space behind (?:them|him|her)
+feel (?:uneasy|trapped|isolated|tense)
+(?:arranged|grouped|placed) (?:in|into) a (?:triangle|pyramid)
+(?:people|viewers) (?:look|keep looking) at the wrong (?:thing|part)
+(?:too|very) (?:busy|cluttered) (?:to read|frame|layout)
+(?:guide|lead|control) where (?:people|the viewer) looks?
+(?:frame|image|layout) feels? (?:lopsided|off balance|unbalanced|heavy on one side)
+(?:facing|faces) (?:the|a) (?:wall|scene|subject) (?:straight on|head[- ]on|dead on)
+(?:feel|look) (?:quirky|deadpan|storybook|symmetrical)
+(?:right|dead|exactly) in the (?:center|centre|middle) of the frame
+(?:feel|look) (?:confrontational|intense|iconic)
+(?:lines|hallway|corridor|road|tracks) (?:all )?(?:lead|go|converge|vanish) (?:to|into) (?:the )?(?:center|centre|middle|one point)
+(?:feel|look) (?:deep|symmetrical|eerie|imposing)
+(?:seen|shot|viewed) from (?:the|a) corner
+buildings? (?:soar|tower|loom|stretch) (?:up )?(?:above|overhead|into the sky)
+(?:point|spot) where (?:the )?lines (?:meet|converge)
+(?:mostly|lots of|big|huge) sky
+horizon (?:low|high|in the middle|across the middle)
+(?:image|shot|scene) (?:shown|seen|playing) on a (?:screen|tv|monitor|phone) in the (?:shot|frame)
+(?:don't|doesn't|can't) know where to look
+(?:too much going on|too busy|cluttered) in the (?:frame|shot|image)
+make (?:it|the subject|them) (?:stand out|pop|the focus)
+(?:alone|isolated|by (?:themselves|himself|herself)) in (?:the|a) (?:big|huge|empty|vast) (?:space|frame|room|landscape)
+(?:feel|look) (?:lonely|isolated|small|alone)
+(?:show|shows|feel) (?:how )?(?:big|huge|massive|tiny|small) (?:it|the (?:mountain|building|creature|ship)) (?:really )?is
+(?:feel|look) (?:huge|epic|massive|tiny)
+(?:one|a single) (?:thing|person|object|item) (?:that's |is )?different (?:from|than) the rest
+odd one out
+(?:rows?|lines?) of (?:identical|the same|repeating) (?:things|objects|people|windows|chairs)
+(?:eye|brain|viewer) (?:fills in|completes|connects) the (?:shape|gaps|missing part)
+(?:shape|image) (?:hidden|formed) (?:in|by) the (?:negative|empty|background) space
+(?:how|where) (?:the )?eye (?:moves|travels|reads) (?:across|through) the (?:frame|page|layout)
+(?:fibonacci|golden) spiral
+dynamic symmetry
+(?:baroque|sinister) diagonal
+(?:distracting|random|half) (?:things|objects|bits) (?:at|on|near) the edges?
+(?:pole|tree|lamp|post) (?:growing|sticking) out of (?:their|his|her|the) head
+(?:world|scene|action) (?:continues|goes on|extends) beyond the (?:frame|edges)
+everything (?:fits|is contained) (?:inside|within) the frame
+(?:everything|what's|what is) in the (?:frame|shot|set) (?:should|needs to) (?:tell|say|show)
+(?:props|details|objects) (?:in the (?:room|scene|set) )?(?:that )?(?:tell|show|hint at) (?:who|what|the story)
+(?:big|large|bold) (?:blocks|areas|fields) of (?:solid |flat )?colou?r
+(?:feel|look) (?:bold|graphic|fashion|playful)
+(?:eye|viewer) (?:has to|needs to|keeps having to) (?:jump|search|hunt) (?:around )?(?:after|on|at) (?:each|every|the) cut
+(?:vertical|portrait|9:16|tall) (?:video|format|frame|framing)
+(?:tiktok|reels?|shorts) (?:format|framing|safe zones?)
+(?:text|captions|faces?) (?:get|gets|getting) (?:covered|hidden|cut off) by (?:the )?(?:buttons|ui|app|captions)
+(?:keep|keeps) (?:them|the subject|the person) (?:in frame|centred|centered) (?:as|when) (?:they|it) moves?
+(?:one person|someone) (?:close|near|in front) (?:and|while) (?:another|someone else) (?:far|in the back(?:ground)?)
+(?:feels?|looks?) (?:flat|two[- ]dimensional|like a poster) on purpose
+(?:can't|cannot|can not) tell (?:how big|how far|the size|the scale)
+(?:feel|look) (?:disorienting|dreamlike|abstract)
+(?:so close|framed) (?:that )?(?:you can't tell|it looks abstract|it becomes (?:shapes|patterns))
+reflect(?:ed|ion|ions) (?:in|on) (?:the )?(?:water|puddle|glass|window|mirror|lake)
+(?:feel|look) (?:dreamy|symmetrical|layered)
+(?:only|just) (?:see|show) (?:their|the|his|her) shadow
+(?:long|dramatic|graphic) shadows? (?:across|on) the (?:ground|wall|floor)
+(?:tilted|slanted|crooked|angled) horizon
+(?:old|big|calm|rich|light) (?:and|next to|beside) (?:new|small|chaos|chaotic|poor|dark) in the same (?:frame|shot)
+(?:moving|walking|running|driving) (?:left to right|right to left)
+(?:direction|way) (?:they're|they are) (?:moving|walking|facing) (?:flips|changes|switches) (?:between|after) (?:shots|the cut)
+(?:just|only) (?:one|a single) (?:thing|object|subject) (?:in the frame|on screen)
+(?:minimal|simple|uncluttered|clean) (?:shot|frame|composition|layout)
+(?:feel|look) (?:minimal|calm|clean|premium)
+(?:feels?|looks?) (?:random|disjointed|like it doesn't (?:go|belong) together)
+(?:calm|harmonious|peaceful) (?:composition|frame|layout)
+(?:feel|look) (?:calm|resolved|peaceful)
+(?:off[- ]?cent(?:er|re)|asymmetric(?:al)?) (?:but )?(?:balanced|composition|framing)
+(?:feel|look) (?:dynamic|natural|modern)
+(?:things|elements|text|boxes) (?:don't|do not|aren't) line up
+(?:grid|columns) (?:layout|system|structure)
+lay(?:ed)? out (?:on|in) a grid
+(?:how big|size of) (?:the|one) (?:subject|person|thing) (?:is )?(?:compared|relative) to
+(?:organic|flowing|natural|blobby|wavy|curvy) (?:shapes|forms|lines)
+(?:feel|look) (?:soft|natural|friendly|alive)
+(?:circles,? squares,? (?:and )?triangles|geometric (?:shapes|forms|patterns))
+(?:feel|look) (?:ordered|modern|graphic|engineered)
+(?:winding|curving|snaking|s[- ]shaped) (?:road|river|path|line|trail)
+(?:feel|look) (?:graceful|flowing|elegant)
+(?:lines|rays|beams|spokes) (?:radiating|coming|spreading) (?:out )?from the (?:center|centre|middle)
+(?:in|at) (?:their|his|her) (?:workshop|studio|kitchen|office|home|garage|shop) (?:to show|so you see)
+(?:exact|perfect|split) (?:moment|second) (?:when|where) (?:everything|it all) (?:lines up|comes together)
+(?:crop|reframe|convert) (?:a )?(?:wide|widescreen|horizontal) (?:video|shot|film) (?:to|into|for) (?:vertical|4:3|9:16|square)
+(?:slow(?:ly)?|gentle) (?:zoom|pan|move)s? (?:across|into|over) (?:the )?(?:photos?|still images?|pictures?)
+photos?
+slideshow
+archival
+crop (?:in|out|tighter|it)
+(?:cut|trim) (?:off )?(?:the )?(?:edges|sides|clutter)
+(?:feels?|looks?) (?:cramped|crowded|squished) (?:against|at) the (?:edges?|top|sides)
+(?:feels?|looks?) (?:static|boring|stiff) (?:with|because) (?:the subject|it|they) (?:in the middle|centred|centered)
+(?:facing|looking) (?:straight|directly) (?:at|into) (?:the )?(?:camera|lens|viewer)
+(?:perfectly )?mirrored (?:in|by) the (?:water|lake|glass)
+(?:one|top|left) half mirrors the (?:other|bottom|right)
+(?:energetic|dynamic|active|exciting) (?:composition|framing|shot|layout)
+(?:feel|look) (?:energetic|dynamic|exciting|tense)
+(?:little|small) (?:spot of )?light on (?:the|just the) (?:product|detail|object)
+(?:general|overall|soft) light (?:in|filling) the (?:room|space|scene)
+light (?:coming )?from behind (?:them|him|her|the subject)
+lit from behind
+separate (?:the )?(?:subject|character) from the background
+(?:bright|glowing) (?:things|lights|parts) (?:glow|bleed|spill)
+(?:soft|dreamy) glow around (?:the )?(?:lights|bright)
+make (?:the )?lights? (?:feel )?(?:intense|magical|dreamy|hot)
+(?:just )?after (?:the )?sun(?:set| goes down)
+(?:deep|dark) blue (?:sky|evening|dusk)
+(?:feel|look) (?:calm|melancholic|quiet|lonely)
+(?:light )?bounced? off (?:a |the )?(?:wall|ceiling|card|reflector)
+(?:glam|glamour|beauty|hollywood) (?:lighting|light) (?:from )?(?:above|in front)
+beauty
+face
+(?:lit|light) (?:against|on|in) (?:a |pure )?(?:black|dark) (?:void|background|nothing)
+(?:feel|look) (?:dramatic|isolated|theatrical)
+(?:wavy|dancing|rippling) light (?:patterns )?(?:from|through) (?:the )?(?:water|pool|glass)
+pool light (?:on the|patterns)
+(?:deep|heavy) shadows? and (?:bright|strong) light
+like a (?:renaissance|baroque|caravaggio) painting
+(?:feel|look) (?:dramatic|painterly|moody|mysterious)
+(?:warm|orange|yellow) (?:vs|versus|and) (?:cool|cold|blue) light
+mix(?:ed)? (?:warm and cool|warm and cold) light
+(?:shoot|shooting|facing) (?:right )?into the (?:sun|light)
+light (?:from )?both sides
+(?:dappled|leafy|broken|patterned) (?:light|shadows)
+shadows? of (?:leaves|branches|blinds)
+(?:feel|look) (?:natural|textured|noir)
+(?:shadows?|one side of the face) (?:are |is )?too dark
+lift the shadows
+light bounces? (?:around|between) (?:the )?(?:room|surfaces|walls)
+realistic (?:3d )?(?:lighting|render)
+render
+(?:window|blinds|pattern) (?:shadow|light) (?:on|across) the (?:wall|floor|face)
+venetian blind shadows?
+(?:feel|look) (?:noir|mysterious|detective)
+(?:beams|shafts|rays) of (?:sun)?light (?:through|coming through|in) (?:the )?(?:window|trees|clouds|fog|dust)
+sun ?beams
+(?:feel|look) (?:heavenly|holy|magical|epic)
+(?:warm|golden|orange) (?:sunset|evening|late afternoon) light
+(?:at|during) sunset
+sun (?:is )?low (?:in the sky)?
+(?:feel|look) (?:warm|nostalgic|romantic|hopeful)
+light (?:on|catching) (?:the|her|his|their) hair
+(?:sharp|crisp|harsh|hard) shadows?
+harsh (?:sun|light)
+(?:feel|look) (?:harsh|gritty|intense|noir)
+(?:bright|white|airy) and (?:clean|airy|even|shadowless)
+no (?:dark )?shadows
+(?:feel|look) (?:happy|upbeat|clean|fresh|friendly)
+main light (?:on|for) (?:the )?(?:face|subject)
+light (?:skimming|grazing|catching) the (?:side|edge) of (?:the|her|his|their) face
+small shadow (?:from|of) the nose
+(?:dark|shadowy) and moody
+mostly (?:dark|in shadow)
+(?:feel|look) (?:moody|mysterious|scary|tense|dark)
+(?:blue|cool) (?:night|moon) ?light
+lit by the moon
+(?:feel|look) like night
+light (?:should )?(?:come|coming) from the (?:window|lamp|screen|fire|candle)
+(?:feel|look) (?:natural|believable|real)
+(?:just|only) (?:the )?(?:sun|daylight|window light)
+no (?:artificial|studio) lights?
+(?:feel|look) (?:authentic|documentary|organic|real)
+(?:pink|purple|cyan|magenta) and (?:blue|cyan|purple|pink) (?:lights?|glow)
+(?:neon|glowing) signs?
+(?:feel|look) (?:cyberpunk|futuristic|nightlife|synthwave|retro[- ]80s)
+(?:lamps?|candles?|screens?|signs?) (?:in the shot|in frame|visible)
+lit (?:only )?by (?:a |the )?(?:lamp|candle|screen|phone)
+(?:feel|look) (?:cozy|cosy|intimate|lived[- ]in)
+(?:little|small) triangle of light on the (?:cheek|face)
+painterly portrait (?:light|lighting)
+(?:feel|look) (?:painterly|classic|dramatic|serious)
+(?:only|just) the background (?:is )?lit
+(?:soft|gentle|smooth) (?:shadows?|light)
+flattering light
+(?:feel|look) (?:gentle|flattering|calm|beautiful)
+half (?:of )?(?:the|her|his|their) face (?:in (?:the )?)?(?:shadow|dark)
+half (?:lit|in light)
+show (?:a )?(?:dark side|inner conflict|two sides)
+light (?:glowing|shining) through (?:the )?(?:skin|ears|leaves|wax)
+(?:skin|ears) (?:glow|glowing) (?:red|orange) (?:in|against) the light
+skin
+(?:standard|basic|classic) (?:interview|studio) lighting
+studio
+light (?:straight|directly) (?:down )?(?:from )?above
+(?:single|one) (?:hanging|overhead) (?:bulb|light|lamp)
+(?:feel|look) (?:ominous|interrogation|isolated)
+(?:light|lit) from (?:below|underneath)(?: (?:the|his|her|their) (?:face|chin))?
+flashlight under (?:the|his|her|their) chin
+(?:feel|look) (?:creepy|scary|villainous|eerie)
+(?:fog|smoke|haze|dust) (?:in|catching) the (?:light|beams?)
+(?:hazy|smoky|foggy) (?:light|room|air)
+(?:feel|look) (?:atmospheric|mysterious|epic)
+add atmosphere
+(?:shiny|glossy|wet) (?:highlights?|reflections?|glints?)
+(?:sparkle|light|reflection|glint) in (?:their|his|her|the) eyes
+(?:dead|flat|lifeless) eyes
+(?:feel|look) (?:alive|engaging|bright[- ]eyed)
+ring ?light
+makeup
+selfie
+beauty dish
+light (?:from )?above and (?:a |another )?(?:light|reflector|bounce) (?:from )?below (?:the face)?
+(?:feel|look) (?:glamorous|flawless|beauty)
+(?:light|key) on the side of the face (?:closest|nearest|facing) (?:to )?the camera
+(?:light|key) on the (?:far )?side of the face (?:away from|furthest from) the camera
+(?:feel|look) (?:moody|sculpted|cinematic)
+(?:light|key) (?:from|on) the side (?:they're|they are|she's|he's) (?:looking|facing)
+(?:darker|deeper|more) shadows? on (?:one|the other) side (?:of the face)?
+(?:block|remove|take away) (?:the )?(?:bounce|fill) light
+(?:feel|look) (?:moodier|more contrasty|sculpted)
+(?:cut|block|stop) (?:the )?light (?:from )?(?:hitting|spilling (?:onto|on))
+(?:narrow|shape|control) the (?:light )?beam
+(?:small|tight|narrow) (?:spot|pool|circle) of light
+(?:single|lone|one) (?:spot ?light|pool of light) (?:on|in)
+(?:standing|stands) in a (?:spot ?light|pool of light)
+(?:feel|look) (?:theatrical|lonely|dramatic|on stage)
+(?:soft ?box|octa ?box|strip ?box|china ball|lantern light)
+(?:soften|diffuse) the (?:harsh )?(?:sun|sunlight|light)
+(?:harsh|hard|direct) (?:midday )?sun (?:on|hitting) (?:the )?(?:face|subject)
+(?:super|extremely|really) soft (?:wrapping )?light
+light (?:that )?(?:wraps?|wrapping) (?:around )?(?:the )?(?:face|subject)
+(?:light )?(?:drops? off|fades?) (?:quickly|fast|gradually) (?:into|across|behind)
+(?:how much|more|less) (?:difference|contrast) between (?:the )?(?:light|bright) (?:and|side and) (?:the )?(?:dark|shadow) side
+(?:thin|bright) (?:line|outline|edge) of light (?:around|along|on) (?:the )?(?:edge|outline|subject|face|body)
+light (?:coming )?from the side (?:showing|bringing out|revealing) (?:the )?(?:texture|wrinkles|detail)
+raking light
+(?:light|sun|daylight) (?:coming|streaming|pouring) (?:in )?(?:through|from) (?:a |the )?window
+by (?:a|the) window
+(?:feel|look) (?:natural|soft|painterly|intimate)
+(?:sun|light) (?:through|filtering through) (?:the )?(?:leaves|trees|branches)
+leaf shadows
+(?:feel|look) (?:summery|peaceful|dreamy|nostalgic)
+(?:striped|slatted|stripes? of) (?:light|shadows?) (?:from|through) (?:the )?(?:blinds|shutters)
+(?:light|shadows?) through (?:the )?(?:venetian )?blinds
+(?:cloudy|overcast|grey|gray) (?:day|sky|weather)
+(?:feel|look) (?:melancholy|muted|bleak|calm)
+(?:harsh|blazing|hot|high) (?:midday|noon|overhead) sun
+(?:feel|look) (?:hot|harsh|desert|oppressive)
+(?:just )?after (?:the )?sun ?set
+(?:at )?(?:dusk|twilight)
+(?:feel|look) (?:magical|wistful|romantic)
+(?:lit|lighting) (?:only )?by (?:a |the )?(?:fire|candles?|campfire|torches?|fireplace)
+(?:candle|fire|campfire)(?:lit|light)
+(?:feel|look) (?:cozy|intimate|ancient|warm)
+(?:light|bulb|lamp|lights) (?:flickers?|flickering|flashing|buzzing)
+(?:feel|look) (?:creepy|unsettling|eerie)
+strob(?:e|ing) lights?
+(?:club|rave|party) lights?
+(?:feel|look) (?:frantic|chaotic|clubby)
+(?:lightning|storm) (?:flash|flashes|strikes?)
+(?:feel|look) (?:ominous|scary|stormy)
+(?:red and blue|police|cop|siren|emergency) (?:flashing )?lights
+(?:feel|look) (?:tense|urgent|crime)
+(?:lit|face lit) by (?:the )?(?:tv|screen|monitor|phone|laptop)
+(?:glow|light) (?:of|from) (?:the )?(?:tv|screen|monitor|phone)
+(?:feel|look) (?:lonely|late night|isolated)
+(?:under|beneath) (?:a |the )?(?:street ?lights?|street lamps?)
+(?:orange|yellow) street ?lights?
+(?:feel|look) (?:urban|gritty|late night|lonely)
+(?:fluorescent|office|hospital|tube) lights?
+(?:greenish|sickly|harsh) (?:overhead )?light
+(?:feel|look) (?:sterile|uneasy|institutional|liminal)
+(?:black ?light|uv light|ultraviolet|glow[- ]in[- ]the[- ]dark)
+(?:feel|look) (?:psychedelic|rave|otherworldly)
+(?:glowing|bioluminescent) (?:plants|mushrooms|ocean|waves|jellyfish|forest|creatures?)
+(?:feel|look) (?:magical|alien|enchanted)
+(?:glowing|light[- ]emitting) (?:eyes|screens?|lava|runes|lines|material)
+(?:light|lit) (?:by|with|from) a (?:360|panoramic) (?:photo|image)
+hdri
+cg
+(?:realistic|accurate) (?:reflections|shadows|light bounces?) in (?:3d|the render|the game)
+(?:objects?|things?) (?:look|looks|feel|feels) (?:like they're )?(?:floating|pasted on|not grounded)
+contact shadows?
+(?:cg|3d) (?:objects?|characters?) (?:need|needs) (?:to cast )?shadows? (?:on|in) (?:the )?(?:real )?(?:footage|ground|floor)
+(?:lighting|light) (?:changes|doesn't match|looks different) (?:between|from shot to shot|across) (?:shots|cuts|angles)
+liminal (?:space|lighting|feel)
+backrooms
+(?:empty|abandoned|deserted) (?:mall|hallway|pool|office|school)
+(?:feel|look) (?:liminal|uncanny|eerie|dreamlike)
+(?:colou?red|rgb|gelled|pink|purple|blue|red|green) (?:lights?|lighting|gels?) (?:on|across|washing)
+(?:feel|look) (?:stylish|music video|bold|dreamy)
+(?:moody|atmospheric) (?:light|lighting)
+(?:feel|look) (?:moody|intimate|atmospheric)
+(?:giant|huge|big) (?:soft )?(?:overhead )?(?:balloon|glowing) light
+(?:light|headlights?) (?:from a )?passing (?:car|cars|train) (?:sweeps?|moving) (?:across|over)
+colou?rs? (?:that are )?(?:next to each other|close together) on the (?:colou?r )?wheel
+all (?:warm|cool) (?:similar )?colou?rs
+(?:feel|look) (?:harmonious|calm|cohesive)
+(?:silvery|metallic|washed[- ]out) (?:and )?(?:high )?contrast(?:y)?
+like (?:saving private ryan|a war (?:film|movie))
+(?:feel|look) (?:gritty|harsh|war[- ]torn|bleak)
+(?:shots|clips) (?:don't|do not) match
+(?:fix|correct) the (?:colou?rs?|white balance|exposure)
+give (?:it|the (?:video|footage)) a (?:look|mood|colou?r style)
+colou?r (?:style|look|mood) (?:of|for) the (?:video|film|footage)
+(?:feel|look) cinematic
+(?:plan|planning) (?:the )?colou?rs? (?:for|across) (?:each|every|the whole) (?:scene|sequence|film)
+storyboard
+opposite colou?rs?
+colou?rs? (?:that )?clash in a good way
+make (?:the )?colou?rs? pop
+(?:weird|odd|shifted) (?:colou?r )?casts?
+(?:2000s|y2k|indie) (?:photo|music video) (?:look|colou?rs)
+(?:really |super )?(?:deep|inky|pure) blacks?
+no detail in the shadows
+(?:feel|look) (?:punchy|contrasty|bold|moody)
+(?:muted|dull|washed[- ]out|grey(?:ish)?|drained) colou?rs?
+not (?:very |too )?colou?rful
+(?:feel|look) (?:bleak|sad|sombre|somber|serious|realistic)
+(?:only |just )?two colou?rs? (?:for|in) the (?:whole )?(?:image|photo|picture)
+(?:feel|look) (?:graphic|bold|branded|poster[- ]like)
+(?:look like (?:it was )?)?shot on (?:real )?film
+(?:kodak|fuji|portra|cinestill|ektachrome) (?:look|colou?rs|style)
+(?:feel|look) (?:filmic|analog|vintage|organic)
+(?:details?|detail) in both (?:the )?(?:shadows|darks) and (?:the )?(?:highlights|brights)
+(?:super )?bright highlights (?:and|with) detail
+(?:faded|matte|milky|hazy) (?:look|blacks|shadows)
+blacks? (?:look|are) (?:grey|faded)
+(?:feel|look) (?:nostalgic|faded|dreamy|indie)
+(?:flat|grey|washed[- ]out) (?:camera )?(?:footage|profile) (?:for|to) grad(?:e|ing)
+(?:colou?r|film) preset
+one[- ]click (?:colou?r|grade|look)
+no colou?rs? at all
+grey ?scale
+(?:feel|look) (?:timeless|classic|serious|noir)
+(?:soft|light|baby|candy) (?:pink|blue|colou?rs|tones)
+(?:mint|peach|lavender|lilac) (?:and|colou?rs)
+(?:feel|look) (?:soft|gentle|cute|whimsical|friendly)
+(?:bright|bold|vivid|vibrant|super) colou?rs?
+colou?rs? (?:really )?pop
+(?:feel|look) (?:fun|energetic|playful|vibrant|hyper[- ]real)
+(?:old|aged|vintage|antique) (?:brown|yellowed)? ?photo(?:graph)?s? (?:look|colou?r)
+(?:brownish|yellowed) old
+(?:feel|look) (?:old|historical|like a memory)
+(?:cool|blue|teal) shadows (?:and|with) (?:warm|orange|golden) highlights
+(?:blue|teal) and orange (?:look|colou?rs|grade)
+like a (?:michael bay|blockbuster|hollywood) movie
+(?:feel|look) (?:blockbuster|hollywood|action[- ]movie)
+(?:toy|cheap|plastic) camera (?:look|style)
+(?:holga|lomo|disposable camera) (?:look|style|vibe)
+(?:feel|look) (?:retro|lo[- ]fi|candid)
+(?:black and white|monochrome|grey(?:scale)?) except (?:for )?(?:the |one |a )?\w+
+(?:only|just) (?:one thing|the \w+) (?:is|stays|in) colou?r
+make (?:one thing|it|the \w+) stand out
+(?:shots?|clips?|cameras?) (?:don't|do not|doesn't) match
+make (?:the )?(?:shots|clips|cameras) match
+(?:skin|faces?) (?:looks?|look) (?:too )?(?:orange|green|grey|gray|purple|sick|unhealthy|weird)
+(?:scope|graph) (?:for|of) (?:hue|colou?r|saturation)
+(?:shadows|blacks),? (?:mids|midtones),? (?:and )?(?:highlights|whites)
+s[- ]curve
+(?:more|add|boost) contrast (?:in the )?(?:mids|midtones)
+(?:turn|make|change) (?:the )?(?:greens?|grass|leaves|sky|blues?) (?:into |more |look )?(?:yellow|orange|teal|cyan|blue|brown)
+(?:only|just) (?:change|grade|adjust) (?:the )?(?:sky|face|skin|background|one colou?r)
+(?:brighten|lighten|darken) (?:just )?(?:the|their|his|her) face
+(?:darken|darker) (?:the )?(?:edges|corners|background) (?:in the grade)?
+(?:add|change|fix) (?:the )?(?:light|lighting) (?:in|after) (?:post|editing|the edit)
+(?:colou?rs?|footage) (?:look|looks) different (?:on|between) (?:different )?(?:screens|monitors|devices|apps)
+(?:colou?r) (?:palette|scheme|story) (?:for|of) (?:the|this|my|our)
+(?:pick|choose|limited) (?:a )?(?:set of )?colou?rs
+(?:red,? yellow,? and blue|three (?:evenly spaced|primary) colou?rs)
+(?:feel|look) (?:vibrant|playful|bold)
+split complement(?:ary)?
+(?:warm|orange) (?:light|subject|face) (?:and|against|with) (?:cool|blue) (?:shadows?|background)
+(?:feel|look) (?:cinematic|deep|separated)
+(?:warmer|warm(?: and)? golden|more orange|amber) (?:look|tones?|grade|feel)
+(?:feel|look) (?:warm|nostalgic|cozy|summery|inviting)
+(?:cooler|colder|bluer|icy|blue) (?:look|tones?|grade|feel)
+(?:feel|look) (?:cold|lonely|clinical|sad|wintry)
+(?:green|greenish|sickly) (?:tint|cast|grade|look)
+matrix (?:green|look)
+(?:feel|look) (?:sickly|toxic|digital|uneasy)
+(?:pink|magenta|rose|purple)(?:ish)? (?:tint|grade|look|tones?|hue)
+(?:feel|look) (?:dreamy|romantic|pop|soft)
+(?:faded|washed[- ]out|sun[- ]bleached|matte) (?:film|photo|look|colou?rs)
+(?:feel|look) (?:vintage|nostalgic|soft|indie)
+(?:kodachrome|ektachrome|slide film)
+(?:feel|look) (?:vintage|classic|60s|70s)
+portra(?: 400| 160| 800)?
+kodak (?:look|film|colou?rs)
+(?:feel|look) (?:filmic|warm|soft|natural)
+cine ?still|800t
+(?:feel|look) (?:night|neon|filmic|moody)
+technicolou?r
+(?:old|classic) hollywood (?:colou?r|look)
+(?:feel|look) (?:classic|lush|golden age)
+(?:camcorder|home video|90s video) (?:colou?rs?|look|footage)
+(?:feel|look) (?:90s|nostalgic|amateur|found footage)
+(?:make|look) (?:it |the footage )?(?:like|look like) (?:it's )?night(?:time)?
+night (?:look|grade|scene)
+(?:film )?noir(?: look| style| grade)?
+(?:feel|look) (?:noir|mysterious|detective|moody)
+(?:fake|simulated) infrared
+(?:over[- ]?processed|over[- ]?cooked|grungy|crunchy) (?:hdr|look|photo)
+(?:more|extra|add) (?:grit|detail|crunch|texture) (?:to|in) the (?:image|footage|face)
+(?:dreamy|soft) glow (?:on|around) (?:the )?(?:highlights|lights|skin)
+orton effect
+(?:feel|look) (?:dreamy|ethereal|romantic)
+(?:visible )?(?:bands|steps|stripes) in the (?:sky|gradient|background)
+(?:reduced|reduce|only a few|limited) (?:colou?rs|tones|levels) (?:like a )?(?:poster|screen ?print)
+gradient map
+map (?:the )?(?:brightness|tones) to (?:a )?(?:gradient|colou?rs)
+(?:colou?rs?|grade|look) (?:slowly |gradually )?(?:changes?|shifts?|drains?) (?:as|over|throughout|through) (?:the )?(?:story|film|video|scene)
+(?:all|everything) (?:in )?(?:shades|tones) of (?:one|a single|\w+) colou?r
+(?:all|everything) (?:red|blue|green|pink|purple|orange|yellow)
+(?:feel|look) (?:bold|stylised|unified|graphic)
+earth(?:y)? (?:tones|colou?rs|palette)
+(?:browns|ochres?|olives?|terracotta)
+(?:feel|look) (?:natural|grounded|organic|rustic)
+(?:jewel|gem) tones
+(?:emerald|sapphire|ruby|amethyst) (?:and|,)
+(?:feel|look) (?:luxurious|rich|regal)
+(?:neon|electric|fluorescent|cyberpunk) (?:colou?rs|palette|pink|blue|green)
+(?:feel|look) (?:cyberpunk|futuristic|nightlife|80s)
+(?:what )?colou?rs? (?:feel|feels|mean|means|to use) (?:for|to show|to make (?:people|it) feel)
+(?:lighter|darker) (?:versions|shades) of the same colou?r
+(?:muted|dusty|toned[- ]down|soft|subdued) (?:colou?rs|palette|tones)
+(?:feel|look) (?:calm|sophisticated|understated|mature)
+(?:warm|cool|bluish|brownish) gr[ae]ys?
+(?:four|two pairs of) (?:opposite|complementary) colou?rs
+near[- ]complement(?:ary)?
+(?:same|one) colou?r (?:looks|seems) different (?:next to|against|on) (?:a different|another) (?:colou?r|background)
+(?:tiny|small) (?:dots|strokes) of (?:different )?colou?rs? (?:that )?(?:blend|mix) (?:in the eye|from a distance)
+(?:everything|the (?:footage|image|photo)) (?:has|looks) (?:a |an )?(?:weird |strange )?(?:blue|yellow|green|magenta|orange|pink) (?:tint|cast)
+cyanotype
+(?:blueprint|sun ?print)(?: look| style)?
+(?:feel|look) (?:antique|botanical|handmade)
+(?:selectively )?(?:lighten|brighten) (?:some|parts|areas) and (?:darken|burn) (?:others|other parts)
+(?:screen|multiply|overlay|soft light|add) (?:blend(?:ing)? )?mode
+(?:more|boost) colou?r without (?:making|turning) (?:the )?skin (?:orange|too saturated)
+(?:more|less|higher|lower|punchier) contrast
+(?:looks?|feels?) (?:flat|washed out|muddy)
+(?:feel|look) (?:punchy|graphic|bold|soft|gentle)
+(?:all|mostly) (?:mid ?tones|grey tones|similar tones)
+printer (?:lights|points)
+(?:design|develop|create) (?:a|the) (?:look|grade) (?:for|of) the (?:show|film|series|project)
+(?:digital|footage) (?:looks?|feels?) too (?:clean|sharp|digital|crispy)
+(?:feel|look) (?:filmic|organic|analog)
+(?:add|put|place) (?:a )?(?:3d|cg|virtual) (?:object|thing|model) (?:into|in) (?:real|my|the) (?:footage|video|shot)
+stick (?:it )?to the (?:footage|scene) as the camera moves
+green ?screen
+remove the (?:green|blue) background
+(?:replace|change) the background (?:behind|of) (?:me|them|the person)
+shot of the (?:empty|same) (?:scene|background) without (?:the )?(?:actor|person|people|rig)
+paint (?:out|away) (?:the )?(?:rig|wires|person|object)
+(?:cape|flag|curtain|dress|cloth|fabric) (?:flutters?|flows?|ripples?) (?:realistically|in the wind)
+realistic (?:cloth|fabric|cape|dress) (?:movement|motion)
+houdini
+(?:combine|layer|blend) (?:the )?(?:3d|cg|effects?|elements?) (?:with|into|over) (?:the )?(?:real )?footage
+make (?:it|the effects?) look like (?:it(?:'s| is) )?(?:really )?(?:there|in the shot)
+(?:pixels|image) (?:melt|smear|bleed)s? into the next (?:shot|clip)
+(?:melting|smeared|broken) (?:pixel|compression) (?:transition|effect)
+glitch
+(?:building|wall|bridge|tower) (?:collapses|crumbles|breaks apart|explodes)
+(?:smash|break|destroy)(?:es|ing)? (?:the )?(?:wall|building|city) (?:into pieces|apart)
+make (?:the )?(?:destruction|explosion|impact) (?:feel )?(?:massive|real|epic)
+(?:warps?|ripples?|distorts?) (?:the )?(?:image|picture|footage) like (?:water|heat|glass)
+(?:turns|crumbles|breaks|falls apart) (?:in)?to (?:dust|ash|sand|particles)
+(?:fades|blows) away (?:like|as) (?:dust|ash|sand)
+make (?:the )?(?:death|defeat|exit) (?:feel )?(?:dramatic|magical)
+(?:dreamy|trippy|ghostly) (?:trails|copies|echo)
+video (?:trails|echoes)
+(?:feel|look) (?:trippy|psychedelic|disoriented)
+(?:glowing|giant|huge) (?:laser|beam|ray) (?:shoots|fires|blasts)
+(?:shoots|fires|blasts) (?:a )?(?:laser|beam|ray|blast of energy)
+magic
+superhero
+(?:realistic|real[- ]looking) (?:fire|flames)
+(?:engulfed|bursts?|goes up) in flames
+embergen
+(?:smooth|smoother) slow[- ]?(?:motion|mo) (?:from|on) (?:normal|regular|30 ?fps|24 ?fps) footage
+slow[- ]?mo looks? (?:choppy|stuttery)
+(?:realistic|real[- ]looking) (?:water|liquid|splash|pour)
+(?:liquid|water|paint|milk|juice) (?:splash(?:es|ing)?|pour(?:s|ing)|flow(?:s|ing)) (?:around|realistically|everywhere|over)
+(?:air|image) (?:shimmers|wobbles|ripples) (?:from|above|because of) (?:the )?(?:heat|fire|engine|exhaust)
+(?:wavy|shimmery) heat
+(?:feel|look) (?:hot|scorching|desert)
+(?:glowing|see-through|translucent|blue) (?:projection|display|figure|interface)
+holographic (?:display|screen|person)
+future
+mirrored (?:into|in) (?:a )?(?:pattern|circle|segments)
+kaleidoscop(?:e|ic) (?:pattern|look|effect)
+(?:feel|look) (?:trippy|psychedelic|hypnotic)
+(?:image|edges) (?:bulge|bend|warp) (?:out|outward|inward)
+(?:subject|person|cutout) looks? (?:pasted|cut out|stuck) on
+edges? (?:look|are) too (?:sharp|clean) (?:after|on the) (?:key|green ?screen)
+key(?:ing)?
+composit\w*
+(?:little|tiny|magic|glittery) (?:sparkles?|stars|twinkles?|glints)
+sparkl(?:es|ing|y) (?:effect|everywhere)
+(?:feel|look) (?:magical|special|clean|shiny|new)
+painted (?:background|sky|city|landscape) (?:behind|in place of)
+(?:huge|epic|fantasy) (?:background|landscape|city) (?:that )?(?:doesn't|does not) exist
+(?:text|graphic|label|sticker|effect) (?:sticks|stuck|follows) (?:to|on) (?:the )?(?:moving )?(?:object|person|car|hand|face)
+follows? the (?:object|person) as (?:it|they) moves?
+(?:lots of|thousands of|tiny) (?:little )?(?:particles|sparks|embers|specks|dots) (?:floating|flying|drifting)
+(?:floating|drifting) (?:embers|dust|specks)
+add (?:atmosphere|magic|energy)
+(?:pixels|image) (?:stretched|streaked|dripping) into (?:long )?(?:lines|streaks)
+art
+(?:glowing|swirling|magic) (?:doorway|circle|hole|ring) (?:to|into) (?:another|a different) (?:place|world)
+opens? a portal
+cut (?:out )?(?:the )?(?:person|subject|object) from the background (?:without|with no) (?:a )?green ?screen
+(?:mask|cut) (?:around|out) (?:him|her|them|the person) (?:frame by frame|in every frame)
+(?:put|add|replace) (?:the )?(?:content|video|ui|app) (?:on|onto|in) the (?:phone|laptop|tv|monitor) screen
+(?:make|extend) the (?:set|room|building|city) (?:bigger|taller|larger) (?:in post|digitally|with cg)
+(?:stretchy|warped|bending) (?:time|motion) (?:effect|look)
+(?:stargate|2001|tunnel of light) (?:effect|sequence)
+(?:realistic|billowing|thick) (?:smoke|dust cloud|steam)
+smoke (?:billows|swirls|rolls) (?:out|across|around)
+(?:wobbly|wavy|boiling|liquidy) (?:edges|shapes|outlines|distortion)
+motion graphics|mograph
+random (?:jitter|shake|wobble) (?:on|to) (?:the )?(?:position|layer|text)
+expression
+layer
+(?:old|retro|crt|vhs) (?:tv|monitor|screen|tape) (?:look|effect|lines|style)
+vhs (?:look|style|effect|tape)
+(?:feel|look) (?:retro|80s|90s|found footage)
+(?:still|frozen) (?:photo|image|frame) (?:with|where) (?:only )?(?:one|a single|one small) (?:thing|part|element) (?:moving|moves|loops)
+(?:feel|look) (?:magical|hypnotic|subtle)
+(?:vhs|vcr|tape|analog(?:ue)? video) (?:look|effect|style|footage|filter)
+tracking lines
+(?:feel|look) (?:80s|90s|retro|nostalgic|lo-fi|found footage)
+(?:old|retro|tube|crt|vintage) (?:tv|television|monitor|screen) (?:look|effect)
+(?:like|on) an old (?:tv|monitor|television)
+(?:feel|look) (?:retro|arcade|80s|lo-fi)
+(?:led|screen) wall(?:s)? (?:behind|showing|with)
+(?:background|environment) (?:on|displayed on) (?:a )?(?:giant|huge|big) (?:screen|led)
+(?:fake|obviously fake|old[- ]school) driving (?:scene|shot)
+projected (?:background|footage) behind (?:the )?(?:actors|car)
+(?:feel|look) (?:retro|classic hollywood|artificial)
+(?:3d|cg|cgi) (?:object|character|creature|element) (?:in|into) (?:real|live[- ]action) (?:footage|video)
+(?:cg|added|composited) (?:elements?|objects?) (?:look|looks) too (?:clean|sharp|smooth)
+(?:green|blue|white|dark) (?:edge|outline|halo|fringe) (?:around|on) (?:the )?(?:person|subject|keyed)
+(?:remove|cut out|replace) (?:the )?background without (?:a )?green ?screen
+(?:remove|get rid of|erase|paint out) (?:the )?(?:person|people|wires?|rig|logo|object|boom mic|sign) (?:from|in) (?:the )?(?:shot|footage|video|background)
+(?:smooth|retouch|clean up) (?:the )?(?:skin|face|blemishes|wrinkles) (?:in|on) (?:the )?(?:video|footage)
+de[- ]?ag(?:e|ing)
+(?:swap|replace|put) (?:their|his|her|a|my) face (?:on|onto|with)
+(?:cg|digital|3d) (?:version|copy|replica) of (?:the )?(?:actor|person|them)
+(?:thousands of|huge|massive) (?:people|crowd|army|soldiers) (?:in|filling) (?:the )?(?:stadium|field|shot)
+(?:film|shoot) (?:a few|the same) people (?:in different spots|multiple times) to (?:make|fake) a (?:crowd|bigger group)
+(?:same person|myself|themselves) (?:appears? )?(?:twice|multiple times|several times) in the (?:same )?(?:shot|frame|room)
+clone (?:myself|yourself|effect|shot)
+(?:becomes?|turns?|goes) (?:invisible|see[- ]through|transparent)
+(?:invisibility|cloaking) (?:cloak|effect|shimmer)
+(?:shrinks?|grows?|gets) (?:down |up )?(?:tiny|huge|giant|small|big) (?:in front of|while|on camera)
+(?:floats?|floating|levitat(?:es?|ing)|hovers?|hovering) (?:in (?:the )?(?:mid[- ]?)?air|off the ground)
+(?:feel|look) (?:magical|surreal|dreamlike)
+(?:objects?|things|hair|water|everything) (?:floating|floats|drifting) (?:around|in the air|weightlessly)
+(?:feel|look) (?:surreal|dreamy|weightless)
+(?:in )?slow[- ]?mo(?:tion)?
+slowed (?:right )?down
+(?:feel|look) (?:epic|dramatic|dreamy|emotional)
+(?:slow|slowing) (?:down )?(?:normal|regular|30fps|24fps) footage (?:smoothly|without stutter)
+(?:smooth|fake) slow[- ]?mo(?:tion)?
+(?:moving|walking|driving|traveling) time ?lapse
+hyper ?lapse
+(?:feel|look) (?:dynamic|energetic|urban)
+(?:fix|smooth out|stabili[sz]e|remove) (?:the )?(?:shaky|shake|wobble|jitter)
+(?:footage|video|shot) (?:is )?(?:too )?shaky
+(?:make|turn) (?:it|the (?:footage|video|image)) (?:4k|8k|hd|higher res(?:olution)?|sharper)
+upscal(?:e|ing)
+(?:restore|clean up|fix) (?:the )?(?:old|damaged|archival|vintage) (?:footage|film|video|photos?)
+(?:scratches|dust|specks|hairs) (?:on|over) the (?:film|footage|image)
+(?:old|aged|damaged) film (?:look|overlay|effect)
+(?:feel|look) (?:old|vintage|archival|silent film)
+(?:subtle |slight )?(?:wobble|jitter|drift) like (?:old )?film (?:in a projector)?
+(?:in|during|under) (?:the )?(?:pouring |heavy )?rain
+(?:add|fake) rain
+(?:feel|look) (?:melancholy|moody|noir|romantic)
+(?:wet|rain[- ]?slicked|shiny|glistening) (?:streets?|road|pavement|asphalt)
+(?:feel|look) (?:noir|cinematic|neon)
+(?:in|during) (?:the )?(?:falling )?snow
+(?:snow ?flakes?|snowfall|blizzard)
+(?:feel|look) (?:wintry|cozy|lonely|magical|festive)
+(?:hazy|foggy|misty|smoky|dusty) (?:air|room|atmosphere|scene)
+(?:dust|particles|motes) (?:floating|drifting) in the (?:air|light)
+(?:feel|look) (?:moody|mysterious|cinematic|deep)
+(?:embers|sparks|ash) (?:floating|drifting|rising|flying)
+(?:feel|look) (?:epic|apocalyptic|warm|dramatic)
+(?:blows? up|explodes?|explosion|fireball|blast)
+(?:feel|look) (?:explosive|epic|action)
+(?:add|fake) (?:the )?(?:muzzle flash(?:es)?|gunfire|bullet hits)
+(?:light|glow) from the (?:explosion|fire|magic|spell|screen|effect) (?:on|hitting|lighting) (?:their|the) (?:face|actors?|set)
+(?:casts?|casting|shoots?) (?:a )?(?:spell|magic)
+magic (?:sparkles|energy|circles?|runes?|effect)
+(?:feel|look) (?:magical|mystical|fantasy)
+(?:force ?field|energy shield|shield bubble|barrier) (?:around|protecting)
+lasers?(?: beams?| grid| show)?
+(?:feel|look) (?:sci-fi|futuristic|rave)
+(?:glowing|energy|light) (?:sword|blade|staff)
+(?:teleports?|teleporting|beams? (?:in|out|up)|vanishes? and reappears?)
+(?:stars|lights) (?:stretch|stretching|streak|streaking) (?:into lines|past)
+(?:hyperspace|light ?speed|warp speed)
+(?:feel|look) (?:fast|sci-fi|epic)
+(?:streaks|blur) (?:radiating|coming) (?:out )?from the (?:center|centre|middle)
+(?:radial|zoom) blur
+(?:flying|travel(?:l)?ing|moving) (?:through|down) (?:a |an )?(?:endless |infinite )?(?:tunnel|wormhole|vortex)
+(?:feel|look) (?:hypnotic|trippy|sci-fi)
+(?:zooms?|zooming) (?:in|out) (?:forever|endlessly|infinitely)
+(?:zoom|zooms) (?:from|out from) (?:space|the earth) (?:to|down to)
+(?:feel|look) (?:mind-blowing|trippy|epic)
+(?:face|faces) (?:morph|morphs|morphing|turns?|melts?) into (?:another|a different|an older|a younger)
+(?:melts?|melting|drips?|dripping) (?:like (?:wax|ice cream|paint)|away|down)
+(?:feel|look) (?:surreal|trippy|psychedelic)
+(?:shatters?|shattering|breaks? into (?:pieces|shards)|cracks? (?:like|into) glass)
+(?:feel|look) (?:dramatic|violent|explosive)
+(?:light|car|traffic|headlight|tail ?light) (?:trails|streaks)
+long exposure
+light painting
+(?:feel|look) (?:urban|energetic|dreamy)
+(?:make|add) (?:it|the \w+) glow
+(?:glowing|glows) (?:softly|brightly)
+(?:chrome|grey|gray|mirror) ball (?:on set|reference)
+(?:extend|expand|widen) the (?:frame|shot|image|background)
+(?:ai|generative) (?:fill|extend|expand|outpaint(?:ing)?)
+(?:real|practical|mechanical|robotic) (?:puppet|creature|monster|dinosaur) (?:on set)?
+(?:feel|look) (?:tangible|practical|old-school)
+(?:person|actor|someone) (?:in|wearing) a (?:monster|creature|kaiju) (?:suit|costume)
+(?:real|practical|in[- ]camera|no cgi|without cgi) (?:effects?|explosions?|stunts?)
+(?:feel|look) (?:real|tangible|gritty|old-school)
+(?:scale )?models? (?:of|for) (?:the )?(?:city|ship|building|spaceship)
+(?:tiny|small|scale) (?:model|miniature) (?:city|set|ship)
+(?:giant|huge|massive|colossal) (?:monster|creature|robot) (?:stomping|walking|attacking) (?:through )?(?:the )?(?:city|town)
+(?:feel|look) (?:colossal|massive|enormous)
+(?:with|on) (?:a )?transparent background
+no background (?:box|behind it)
+(?:move|fly|push) (?:the )?camera (?:in)?to (?:a )?(?:still )?(?:photo|picture|image)
+(?:3d|parallax) (?:move|effect) (?:on|from) a (?:still )?(?:photo|picture)
+(?:layers|elements) (?:spread|spaced|placed) (?:out )?(?:at different depths|in depth|in 3d space)
+(?:green|blue) (?:tint|glow|edges?|fringe) (?:on|around) (?:the )?(?:hair|edges|person|subject)
+red and (?:blue|cyan) (?:offset|3d|shifted|ghost)
+old(?:-school)? 3d glasses (?:look|effect)
+(?:feel|look) (?:retro|trippy|glitchy)
+(?:add|control) (?:fog|haze|blur|depth of field) (?:in|after|in post|in comp)
+(?:image|picture|screen|frame) (?:swirls?|spins?|twists?) (?:like|into) (?:a )?(?:whirlpool|vortex|drain)
+(?:feel|look) (?:dizzy|disoriented|trippy)
+(?:bulges?|swells?|puffs?) out (?:toward|at) (?:the )?(?:camera|viewer)
+like (?:a|through a) magnifying glass
+(?:world|ground|city|landscape) (?:wrapped|curled|bent) (?:into|around) a (?:little |tiny )?(?:ball|planet|globe|circle)
+(?:feel|look) (?:playful|surreal|whimsical)
+(?:blur|hide|censor|cover) (?:the |their |his |her )?(?:face|faces|license plate|plate|logo)
+(?:big|blocky) (?:square )?pixels
+(?:image|face|picture) (?:melts?|stretches?|smears?) like (?:wax|liquid|goo|taffy)
+(?:animated|moving|evolving) (?:cloudy|smoky|noisy) (?:texture|background|pattern)
+(?:pattern|texture) of (?:cells|bubbles|scales|cracks|crystals)
+(?:select|isolate|grade) (?:just )?one (?:object|material) in (?:the|a) (?:3d )?render
+(?:shrink|grow|tighten) (?:the )?(?:matte|mask|key) edge
+(?:stick|pin|track) (?:a |the )?(?:graphic|image|logo|video) (?:onto|to) (?:a |the )?(?:wall|screen|sign|surface|phone)
+(?:smudges|dust|dirt|fingerprints) (?:on|across) the lens (?:light(?:ing)? up|glow)
+(?:feel|look) (?:gritty|real|physical|cinematic)
+(?:split|break|render) (?:the )?(?:3d )?render (?:in)?to (?:separate )?(?:layers|passes)
+(?:smoke|fog|elements?) (?:correctly )?(?:in front of and behind|between) (?:the )?(?:characters|objects) without mattes
+(?:real|filmed|stock) (?:footage of )?(?:fire|smoke|dust|sparks|debris|flames) (?:layered|added|comped) (?:in|on|over)
+background (?:sounds?|noise) (?:of|from) the (?:city|forest|street|place|room)
+(?:sounds?|feels?) (?:empty|dead|too quiet) (?:in the background)?
+make (?:the )?(?:place|location|world) (?:feel )?(?:real|alive|immersive)
+(?:footsteps|cloth|rustling|props?) (?:sounds?|noises?)
+(?:sounds?|noises?) (?:of|for) (?:every|each) (?:step|movement|action)
+make (?:the )?(?:actions?|movements?) (?:feel )?(?:real|physical|tactile)
+(?:big|heavy|deep) (?:boom|thud|bang|thump) (?:sound|when|on)
+(?:sound|noise) (?:when|as) (?:it|the (?:title|logo|fist|punch)) (?:hits|lands|slams)
+make (?:the )?(?:hit|punch|slam|logo|title) (?:feel|sound) (?:heavy|hard|powerful|huge)
+(?:backwards|reverse(?:d)?) (?:cymbal|crash|swell)
+swell(?:ing)? (?:sound )?(?:into|before) the (?:cut|transition)
+(?:sound|music|tension) (?:builds|rises|climbs) (?:up )?(?:before|to|until)
+build[- ]?up (?:sound|before the)
+build (?:tension|anticipation|hype)
+(?:audio|sound) (?:drops|cuts) (?:out|to (?:dead )?silence) between (?:cuts|lines|clips)
+music (?:dips|lowers|goes down|gets quieter) (?:when|while) (?:someone|they|I|he|she) (?:talk|talks|speak|speaks)
+music (?:is )?too loud (?:over|under) the (?:voice|talking|dialogue)
+(?:short|quick) (?:music(?:al)? )?(?:hit|sting|jingle) (?:on|for|at) the (?:logo|reveal|end|joke)
+(?:air|rushing|swoosh(?:ing)?) sound (?:on|when|as)
+sound (?:of|for) (?:something|it) (?:flying|zooming|rushing) (?:past|by)
+make (?:the )?(?:transitions?|moves?) (?:feel|sound) fast
+heart ?beat(?:ing)?
+(?:thumping|pounding|racing) heart
+(?:feel|build) (?:tense|anxious|suspenseful)
+(?:low|dark|ominous|eerie) (?:hum|rumble|tone|drone)
+(?:feel|sound) (?:ominous|tense|uneasy|eerie)
+(?:inception|trailer) (?:horn|sound|bwah?)
+b(?:r)?w?aa+m
+(?:feel|sound) (?:epic|massive|trailer)
+(?:deep|low|sub) (?:bass )?(?:boom|drop|thud)
+(?:feel|hit) (?:hard|heavy|deep)
+(?:sounds?|sounding) like (?:it's )?(?:through|on|from) (?:a |the )?(?:phone|radio|walkie|wall|old speaker)
+muffled (?:music|voice|sound)
+(?:music|sound|audio) (?:gets|goes|becomes) muffled (?:and then|then) (?:opens|comes back|kicks in)
+(?:feel|sound) (?:dreamy|underwater|dazed|building)
+(?:ears?|ear) (?:ringing|ring)
+(?:deafened|shell[- ]?shocked) (?:sound|audio|effect)
+(?:feel|sound) (?:shocked|disoriented|traumatic)
+(?:hear|hears) (?:only )?what (?:they|he|she|the character) (?:hears?|focus(?:es)? on)
+(?:line|dialogue|voice) from the next scene (?:over|before)
+(?:background|crowd) (?:chatter|murmur|talking|voices)
+(?:re[- ]?record|redo|replace) (?:the )?(?:dialogue|lines|voice) (?:in (?:a|the) studio|later)
+(?:remove|reduce|get rid of) (?:the )?(?:background noise|hum|hiss|echo)
+(?:remove|reduce|fix|clean up) (?:the )?(?:background )?(?:noise|hum|hiss|echo|reverb) (?:in|from|on) (?:the )?(?:audio|voice|dialogue|recording)
+(?:audio|voice|dialogue) (?:sounds? )?(?:noisy|echoey|muddy)
+(?:audio|video|music|voice) (?:is )?(?:too )?(?:quiet|loud|soft) (?:compared|on (?:youtube|tiktok|instagram))
+lufs
+(?:voice|audio|drums?) (?:needs?|should) (?:more )?(?:punch|consistency|presence)
+(?:some parts|it) (?:too )?(?:quiet|loud) (?:and others|then)
+(?:echoes?|echoing|reverb) (?:out|away|into)
+(?:huge|big|long) (?:echo|reverb)
+(?:feel|sound) (?:epic|dreamy|spacious|haunting)
+(?:reverse|backwards) (?:reverb|echo|swell)
+(?:feel|sound) (?:ghostly|eerie|anticipatory)
+(?:music|song|track) (?:slows|winds|grinds) down (?:to a stop|and stops)
+(?:record|tape|turntable) (?:stop|slowing down)
+(?:feel|sound) (?:comedic|abrupt|dramatic)
+(?:music|everything) (?:suddenly )?stops (?:with a scratch|for a joke)
+(?:feel|be) (?:funny|awkward|comedic)
+(?:abstract|weird|textured|alien|metallic) (?:sounds?|soundscape|textures?)
+(?:feel|sound) (?:otherworldly|alien|unsettling|immersive)
+(?:click|tap|pop|tick|notification) (?:sounds?|noises?|sfx)
+sound (?:when|for) (?:you )?(?:tap|click|press)
+(?:typing|keyboard|typewriter|keystroke) (?:sounds?|clicks?|noises?)
+(?:pop|popping|bubble|boop|blip) (?:sounds?|sfx|noise)
+(?:little )?pop (?:when|as) (?:it|they|each) appears?
+(?:ding|chime|bell) (?:sound|when|for)
+(?:boing|slide whistle|bonk|cartoon) (?:sounds?|sfx|noises?)
+cartoon(?:y)? sound effects?
+(?:feel|sound) (?:cartoony|funny|wacky)
+(?:vine boom|bruh|sad trombone|meme) (?:sounds?|effect|sfx)?
+meme
+funny
+(?:glitch|glitchy|digital|static) (?:sounds?|noises?|sfx)
+(?:tv|radio)? ?static (?:noise|sound|hiss)
+white noise
+asmr
+(?:crisp|crunchy|satisfying) (?:close[- ]up )?sounds?
+(?:feel|sound) (?:satisfying|intimate|relaxing)
+sound (?:moves?|moving|comes?) (?:around|from behind|from the (?:left|right)) (?:the )?(?:listener|viewer|you)?
+(?:binaural|surround|atmos|8d) (?:audio|sound)
+(?:zooms?|speeds?|flies?|races?) past (?:with a|the) (?:sound|roar|whoosh)
+(?:heavy|ragged|panicked|held|shaky) breath(?:ing)?
+(?:gasps?|sighs?) (?:loudly|audibly)?
+(?:feel|sound) (?:intimate|panicked|tense)
+(?:loud|noise|music|chaos) (?:suddenly |instantly )?(?:cuts? to|drops? to|goes) (?:complete )?silen(?:ce|t)
+(?:narrat(?:or|ion|ed)|voice[- ]?over|vo) (?:over|explaining|telling)
+someone (?:explaining|talking) over the (?:footage|video)
+(?:ai|robot(?:ic)?|computer|synthetic|text[- ]to[- ]speech) (?:voice|narrator|narration)
+(?:robot(?:ic)?|vocoded|vocoder|mechanical|alien) (?:voice|vocals?)
+(?:quick|light|small|little) (?:air |swoosh )?(?:sound|whoosh) (?:on|for|when)
+(?:big|heavy|loud) (?:whoosh|swoosh)
+(?:flies|zips|zooms) past (?:the )?(?:camera|screen)
+sounds? (?:for|on|with) (?:the |each |my )?transitions?
+sounds? (?:for|on|when) (?:the )?(?:text|titles?|words?|captions?) (?:appears?|pops?|animates?)
+(?:sound|audio|jingle) (?:for|under|with) (?:the|our|my) logo
+sonic (?:logo|branding)
+(?:punch|kick|hit|fight) (?:sounds?|sfx|noises?)
+(?:sound of )?(?:someone|a body|them) (?:falling|hitting the (?:ground|floor))
+(?:glass|window|bottle) (?:breaking|smash(?:ing)?|shatter(?:ing)?) (?:sound|noise)?
+(?:bits|rubble|rocks|debris) (?:falling|settling|raining down) (?:after|sound)
+(?:explosion|blast|bomb) (?:sounds?|sfx|noise)
+(?:gunshot|gunfire|gun) (?:sounds?|sfx|noises?)
+(?:sword|blade|metal) (?:clang|clash|swish|scrape|draw)(?:s|ing)?
+(?:magic|magical|spell|sparkle|sparkly|shimmer(?:ing)?) (?:sounds?|sfx|noise)
+(?:sci[- ]?fi|futuristic|laser|spaceship|robot|tech) (?:sounds?|sfx|noises?)
+(?:power[- ]?up|pick[- ]?up|level[- ]?up|reward|coin) (?:sounds?|jingle|sfx)
+(?:sound|something|noise) when (?:the )?(?:coins?|items?|points?|gems?) (?:get |are )?(?:collected|picked up|grabbed)
+(?:8[- ]?bit|retro (?:game|arcade)|chiptune|nes|gameboy) (?:sounds?|sfx|music|bleeps)
+(?:feel|sound) (?:retro|arcade|nostalgic)
+(?:robot|machine|mech) (?:moving|movement|joints?) (?:sounds?|noise)
+(?:whirr?ing|whir) (?:motors?|servos?)
+(?:monster|creature|dragon|alien|zombie) (?:roar|growl|scream|sounds?|noises?)
+(?:creepy|scary|spooky|horror|haunted) (?:sounds?|sfx|noises?|audio)
+(?:feel|sound) (?:creepy|scary|haunted)
+(?:cha|ka)[- ]?ching
+(?:money|cash|coins?) (?:sound|sfx)
+(?:camera|shutter|photo) (?:click|snap|sound)
+(?:notification|message|text|phone) (?:sound|ping|chime|buzz|ding)
+(?:error|wrong|fail|denied|incorrect) (?:sound|buzz|beep|noise)
+(?:sound of )?(?:footsteps|steps|walking) (?:on|in|across)
+(?:clothes|jacket|fabric|clothing) (?:rustl(?:e|es|ing)|swish(?:es|ing)?)
+(?:sound of )?(?:keys|cups?|paper|phone|bag) (?:being )?(?:picked up|put down|handled|jingling|rustling)
+(?:door|car|engine|alarm|phone) (?:slams?|starts?|rings?|sounds?) (?:on screen|in the scene)
+(?:keep|use) the (?:real|original|natural|location) (?:sound|audio)
+(?:sounds? of|sound like) (?:a |the )?(?:busy )?(?:city|forest|jungle|ocean|beach|spaceship|cafe|rain)
+(?:feel|sound) (?:immersive|alive|real)
+(?:city|street|traffic|urban) (?:noise|sounds?|ambience|atmosphere)
+(?:birds?|birdsong|crickets|insects|wind|waves|forest|stream) (?:sounds?|chirping|ambience|in the background)
+(?:howling|whistling|cold|strong) wind
+wind (?:sounds?|noise|howl)
+(?:feel|sound) (?:lonely|cold|desolate|empty)
+(?:rain|thunder|storm) (?:sounds?|noise|ambience|on the (?:window|roof))
+(?:feel|sound) (?:cozy|melancholy|calm)
+(?:sounds? )?(?:underwater|under water|submerged|bubbling)
+(?:silent|silence|no sound) in (?:outer )?space
+(?:buzzing|humming) (?:lights?|fridge|machines?|electricity)
+(?:layer|stack|combine) (?:a few |several |multiple )?sounds?
+(?:feel|sound) (?:bigger|richer|fuller|punchier)
+(?:sharp|crisp|snappy) (?:start|attack|click) (?:of|to|on) the (?:sound|hit)
+(?:extra|subtle) sound (?:under|to (?:heighten|enhance|sell))
+(?:pitch(?:ed)?|lower|deeper|higher) (?:it )?(?:down|up|voice|sound)
+chipmunk voice
+(?:stretch|stretched|slow(?:ed)? down) (?:the )?(?:sound|audio|song) (?:without changing (?:the )?pitch|into)
+granular
+(?:synth|synthesi[sz]ed|electronic) (?:sounds?|sfx|effects?)
+(?:voice|audio|sound|music) (?:sounds? )?(?:muddy|boomy|tinny|harsh|thin)
+(?:too much|more|less) bass
+(?:distorted|crunchy|gritty|blown[- ]out|overdriven) (?:sound|audio|bass|voice)
+(?:feel|sound) (?:aggressive|gritty|raw)
+sound (?:moves?|going) from (?:the )?(?:left|right) to (?:the )?(?:left|right)
+(?:left|right) (?:speaker|ear|channel)
+(?:sound|audio|everything) (?:drops?|cuts?|sucks?) out (?:right )?before the (?:hit|impact|explosion|drop)
+(?:sound|audio|noise) (?:played |playing )?(?:backwards|in reverse|reversed)
+(?:word|sound|beat) (?:stutters?|repeats?) (?:quickly|rapidly|like a glitch)
+(?:walkie[- ]?talkie|radio|comms|pilot|police radio) (?:voice|chatter|sound)
+(?:megaphone|bullhorn|loudspeaker|pa system|tannoy) (?:voice|announcement|sound)
+whisper(?:s|ing|ed)?
+(?:crowd|audience) (?:cheers?|cheering|gasps?|laughs?|laughter|applause|applauds)
+(?:laugh track|applause)
+(?:clock|timer|countdown) (?:ticking|ticks|beeps?|sound)
+tick[- ]?tock
+(?:feel|sound) (?:urgent|tense|rushed)
+(?:alarm|siren|klaxon|warning beeps?)(?:s)? (?:going off|blaring|sounding)?
+(?:record|vinyl) (?:crackle|pops|hiss|noise)
+(?:stock|library|free|royalty[- ]free) (?:sound effects|sfx|sounds)
+(?:record|recording) (?:real|my own|original) sounds? (?:outside|on location|in the field)
+(?:music|sound|audio) (?:changes|reacts|adapts) (?:to|with|based on) (?:what the player does|the action|gameplay)
+(?:same|repeated) sound (?:every time|over and over) (?:gets|feels|sounds) (?:annoying|robotic|repetitive)
+(?:people|viewers) (?:watch|watching) (?:with the )?sound off
+muted autoplay
+(?:hear|hearing|heard) (?:something|a (?:sound|voice|noise)) (?:but )?(?:can't|cannot|don't) see (?:it|what|where)
+off[- ]?screen (?:sound|noise|voice)
+(?:feel|sound) (?:mysterious|ominous|suspenseful)
+(?:sound|audio) (?:makes|making) (?:it|the (?:hit|punch|image)) (?:feel|look|seem) (?:bigger|harder|heavier|stronger)
+(?:any|a random|a weird) sound (?:that )?(?:matches|synced to|lined up with) the (?:action|movement|hit)
+(?:happy|cheerful|upbeat|cute) (?:music|song) (?:over|during|while) (?:something )?(?:violent|dark|sad|horrible|bad)
+(?:feel|be) (?:unsettling|ironic|disturbing)
+(?:voice|dialogue|speech) (?:always )?(?:on top|clear|above) (?:the )?(?:music|effects|everything)
+(?:hear|sound of) (?:the )?(?:city|beach|forest|café|cafe|street|crowd) (?:before|first|to set)
+(?:exaggerated|over[- ]the[- ]top|bigger than (?:life|real)) (?:sounds?|foley|punches)
+(?:sound|feel) (?:heightened|cinematic|punchy|larger than life)
+(?:audio|sound) (?:recorded )?(?:on set|on location|while filming)
+(?:music|sound) (?:that )?sounds? like (?:it is |its |it.s )?(?:really )?(?:in the room|coming from (?:a|the) (?:speaker|radio|next room))
+whoosh(?:es)? (?:that )?(?:ends?|lands?|builds?) (?:in|into|on) (?:a |an )?(?:hit|impact|slam)
+(?:feel|sound) (?:trailer|cinematic|punchy)
+(?:sound|tone|note) (?:that )?(?:falls|drops|sweeps down|dives) (?:in pitch|away|after the hit)
+(?:feel|sound) (?:ominous|heavy|final)
+(?:reversed|backwards) whoosh (?:into|before) (?:the )?(?:hit|impact|cut)
+(?:squish(?:y|ing)?|fleshy|gory|gross) (?:sounds?|noises?)
+(?:bones?|flesh) (?:breaking|cracking|tearing) sounds?
+(?:feel|sound) (?:gross|visceral|gory)
+(?:when|where) the (?:beat|bass|music) (?:drops|kicks in|hits)
+on the drop
+make (?:the )?(?:reveal|moment|transition) (?:hit|land) (?:hard|with the music)
+(?:cuts?|transitions?|flashes?|moves?) (?:land |happen |hit )?(?:on|to|with) the (?:beat|music|rhythm)
+in (?:sync|time) with the (?:music|beat|song)
+(?:feel|make it feel) (?:rhythmic|musical|hype)
+music (?:copies|mimics|matches|follows) every (?:move|step|action)
+(?:everything|all (?:the )?sound|the music) (?:goes|cuts|drops) (?:to )?(?:silent|quiet|silence)
+moment of (?:total )?silence
+make (?:the )?(?:moment|reveal|hit) (?:land|hit) harder
+(?:music|strings|sound) (?:swells?|builds?|rises?) (?:up )?(?:as|when|into)
+(?:feel|sound) (?:emotional|uplifting|moving)
+(?:play|use|drop in) (?:a |an )?(?:famous|popular|licensed|known|classic) song
+(?:background|film|original) (?:music|score) (?:for|under|that)
+(?:theme|tune|melody) (?:that )?(?:plays|comes back|returns) (?:whenever|every time|when) (?:they|he|she|the \w+) (?:appears?|shows up)
+(?:music|sound) (?:that )?(?:the )?characters? (?:can )?hear
+(?:music|song) (?:from|on) the (?:radio|speaker|phone|band) (?:becomes|turns into|swells into) (?:the )?(?:soundtrack|score|full)
+(?:pumping|breathing) (?:effect|music|bass)
+sidechain(?:ed|ing)?
+edm
+dance
+(?:end|ending|cut) (?:the )?(?:song|music|track) (?:cleanly|naturally|on the beat)
+(?:music|song) (?:ends?|cuts? off) (?:awkwardly|abruptly|mid[- ]?bar)
+(?:clean|final|big) (?:hit|note|button) (?:at|to) (?:the )?end
+(?:screeching|scraping|tense|high) strings
+psycho strings
+(?:feel|sound) (?:tense|scary|dreadful|suspenseful)
+lo[- ]?fi
+vinyl crackle
+(?:feel|sound) (?:chill|cozy|nostalgic|relaxed)
+(?:land|lands|hit|hits|time|line up) (?:the )?(?:reveal|cut|hit|punch|action|logo) (?:on|with) the (?:beat|drop|downbeat)
+(?:fast|slow|upbeat|chill)[- ]paced (?:music|song|track)
+\d{2,3} ?bpm
+(?:on|land on) the (?:one|first beat|downbeat)
+(?:cut|cuts|cutting) (?:between|off) (?:the )?beats?
+syncopat(?:ed|ion)
+(?:video|edit|it) (?:feels?|is) (?:too )?(?:slow|draggy|rushed|fast|long)
+(?:drags?|dragging) in the middle
+(?:feel|be) (?:tighter|faster|snappier|more energetic)
+(?:music|song|track) (?:should |will )?(?:build|builds|building) (?:up )?(?:to|towards|before|into)
+snare roll
+build (?:up )?(?:hype|anticipation|energy|tension)
+(?:quiet|calm|stripped[- ]back) (?:part|section) of the (?:song|track|music)
+(?:music|song) (?:slowly )?fades? (?:out|away|down)
+(?:blend|mix|transition) (?:from )?one (?:song|track) into (?:another|the next)
+(?:remove|mute|separate) (?:the )?(?:vocals|drums|bass) (?:from|in) the (?:song|track)
+instrumental version
+(?:make|fit) the (?:song|music|track) (?:fit|match) the (?:video|length|edit)
+(?:shorten|extend|lengthen) the (?:song|music|track)
+(?:repeating|repetitive|driving|pulsing) (?:pattern|rhythm|riff|motif)
+(?:feel|sound) (?:driving|urgent|relentless)
+(?:happy|cheerful|upbeat|cute) (?:music|song) (?:over|during|while) (?:something )?(?:violent|sad|dark|terrible|scary)
+(?:feel|be) (?:ironic|unsettling|darkly funny)
+(?:sad|emotional|soft|heartfelt) (?:piano|strings|music)
+(?:feel|make (?:people|them) feel) (?:emotional|sad|moved|touched)
+(?:epic|cinematic|trailer|orchestral) (?:music|soundtrack|score)
+(?:feel|sound) (?:epic|heroic|massive)
+(?:trending|viral|popular) (?:sound|audio|song) (?:on )?(?:tiktok|reels|instagram)?
+(?:mime|miming|lip[- ]?sync(?:ing)?) (?:to|along with) (?:the )?(?:song|track|music)
+(?:placeholder|temporary|for now) music (?:until|before)
+(?:decide|figure out|plan) where (?:the )?music (?:goes|should go|starts|comes in)
+list of (?:all )?(?:the )?(?:songs|music cues|tracks) (?:used|in the (?:film|video))
+metronome (?:to|that matches|locked to) the (?:picture|edit|cuts)
+(?:no|without a) (?:strict |steady )?(?:tempo|beat) (?:so it )?(?:floats|follows the picture)
+(?:feel|sound) (?:floating|dreamy|unhurried)
+(?:quiet|subtle|soft|light) (?:background )?music (?:under|behind) (?:the )?(?:voice|talking|narration|dialogue)
+(?:short|quick) (?:music|jingle|clip) (?:between|before|after) (?:segments|sections|ads|chapters)
+(?:let|have) the (?:song|music) (?:carry|take over|play out)
+(?:montage|sequence) (?:cut |set )?to (?:a |one )?song
+training montage
+(?:beat|drums|music) (?:suddenly )?(?:feels?|goes|switches to) half (?:speed|time)
+(?:feel|sound) (?:heavier|slower|weighty)
+(?:beat|drums|music|rhythm) (?:doubles|gets twice as fast|speeds up) (?:for|into|at)
+(?:feel|sound) (?:urgent|frantic|energetic)
+(?:music|song|chorus) (?:goes|shifts|jumps|moves) up a key
+(?:feel|sound) (?:triumphant|uplifting|climactic)
+(?:verse|chorus|bridge|intro|outro) of the (?:song|track)
+(?:music|song) (?:ends|stops) (?:abruptly|suddenly|dead|on (?:a|the) (?:final )?hit)
+(?:loop|repeat) (?:a )?(?:section|part) of the (?:music|song) until
+(?:notes|beat|music) leading (?:in|into) the (?:first|down) ?beat
+music (?:starts?|comes? in|kicks? in) (?:just )?before the (?:cut|scene|shot|visual)
+gritty|raw|real|authentic|documentary
+epic|grand|heroic|powerful|bold|blockbuster
+premium|luxur(?:y|ious)|elegant|high[- ]end|sleek|polished|minimal(?:ist)?|clean
+cute|playful|fun|whimsical|friendly|cartoony|bubbly
+tense|suspense(?:ful)?|thriller|horror|creepy|eerie|dark|ominous|unsettling
+calm|peaceful|serene|dreamy|soft|gentle|nostalgic|melancholy|lonely
+intense|aggressive|hard[- ]hitting|impactful|punchy|action|combat|fight(?:ing)?
+funny|comedy|comedic|humou?r(?:ous)?|meme
+anime|manga|shonen
+retro|vintage|vhs|80s|90s|y2k
+tech|techy|cyber(?:punk)?|futuristic|sci-?fi|digital|hacker
+hand[- ]drawn|sketch(?:y)?|doodle|organic|handmade|stop[- ]motion|paper
+cinematic|filmic|film look|movie
+wes anderson|symmetrical|storybook|whimsical framing
+kinetic|typograph(?:y|ic)|lyric video|text[- ]heavy|captions?
+skate|street|music video|hip[- ]hop
+miniature|toy|diorama
+product|commercial|ad|unboxing
+fast[- ]paced|fast|energetic|high[- ]energy|quick cuts|hype|snappy
+slow[- ]paced|slow|lingering|contemplative|relaxed|meditative
