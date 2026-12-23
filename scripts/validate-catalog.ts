@@ -45,7 +45,7 @@ const PLAIN = [
   'Book a table for two at seven and remind me to call mom.',
 ];
 for (const s of PLAIN) {
-  const hits = find(s, terms, { triggers, recipes, guides, level: 'eager' });
+  const hits = find(s, terms, { triggers, recipes, guides, level: 'eager', meaning: false }); // cue patterns only; meaning matches are scored in research/eval (npm run eval)
   if (hits.length) errors.push(`false positive on "${s}": ${hits.map(h => `${h.phrase} -> ${h.recipe?.id || h.guide?.id || h.terms.map(t => t.id).join('/')}`).join(', ')}`);
 }
 

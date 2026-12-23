@@ -10,6 +10,7 @@
    The level sets how sure the coach must be before it speaks. */
 import type { Guide, Medium, Recipe, Term, TermTriggers, Triggers } from '@motion-lingo/catalog';
 import type { ProjectContext, ProjectPick } from './context.ts';
+import { byMeaning, meaningIndex, type MeaningHit } from './meaning.ts';
 
 export type Level = 'light' | 'balanced' | 'eager';
 export type HitKind = 'recipe' | 'term' | 'goal' | 'guide' | 'pair';
@@ -46,10 +47,12 @@ export interface FindOptions {
   projectPicks?: ProjectPick[];
   /** Most terms to offer per phrase (default: the level's own limit). */
   max?: number;
+  /** Also match by meaning (shared rare words with a term's explanation), as loose matches. Default true. */
+  meaning?: boolean;
 }
 
 interface Cand { term?: Term; recipe?: Recipe; guide?: Guide; score: number; why: string[] }
-interface Span { start: number; end: number; phrase: string; kind: HitKind; cands: Cand[] }
+interface Span { start: number; end: number; phrase: string; kind: HitKind; cands: Cand[]; meaning?: boolean }
 interface Prepared { term: RegExp[]; goal: RegExp[]; pairs: [RegExp, RegExp][]; ctx: RegExp[]; not: RegExp | null; medium?: Medium[]; known: RegExp | null }
 
 const re = (src: string) => new RegExp('\\b(?:' + src + ')\\b', 'gi');
@@ -134,18 +137,21 @@ export function find(text: string, terms: Term[], opts: FindOptions = {}): Hit[]
   const projPick = new Map((opts.projectPicks || []).map(p => [p.term.id, p.why]));
   const avoid = new Set(project ? project.avoid : []);
   const spans = new Map<string, Span>();
-  const add = (start: number, end: number, phrase: string, kind: HitKind, cand: Cand) => {
-    const key = start + ':' + end + ':' + kind;
-    const span = spans.get(key) || { start, end, phrase, kind, cands: [] };
+  const add = (start: number, end: number, phrase: string, kind: HitKind, cand: Cand, byMeaningOnly = false) => {
+    const key = start + ':' + end + ':' + kind + (byMeaningOnly ? ':m' : '');
+    const span = spans.get(key) || { start, end, phrase, kind, cands: [], meaning: byMeaningOnly };
     if (!span.cands.some(c => c.term === cand.term && c.recipe === cand.recipe && c.guide === cand.guide)) span.cands.push(cand);
     spans.set(key, span);
   };
 
   for (const r of opts.recipes || []) for (const rx of cues(r))
-    scan(text, rx, (s, e, ph) => add(s, e, ph, 'recipe', { recipe: r, score: BASE.recipe, why: ['the phrase “' + ph + '”'] }));
+    scan(text, rx, (s, e, ph) => { if (!negated(text, s)) add(s, e, ph, 'recipe', { recipe: r, score: BASE.recipe, why: ['the phrase “' + ph + '”'] }); });
 
   for (const g of opts.guides || []) for (const rx of cues(g))
-    scan(text, rx, (s, e, ph) => add(s, e, ph, 'guide', { guide: g, score: BASE.guide, why: ['“' + ph + '” could mean several things'] }));
+    scan(text, rx, (s, e, ph) => { if (!negated(text, s)) add(s, e, ph, 'guide', { guide: g, score: BASE.guide, why: ['“' + ph + '” could mean several things'] }); });
+
+  const byTerm = new Map<string, MeaningHit[]>();
+  if (opts.meaning !== false) for (const m of byMeaning(text, meaningIndex(terms))) { const l = byTerm.get(m.term.id) || []; l.push(m); byTerm.set(m.term.id, l); }
 
   for (const term of terms) {
     const p = prep(term, T.terms[term.id]);
@@ -173,6 +179,7 @@ export function find(text: string, terms: Term[], opts: FindOptions = {}): Hit[]
       if (avoid.has(term.id)) { sc -= 5; why.push('your brief says to avoid it'); }
       const nw = firstMatch(p.not, sentenceAt(text, s, e));
       if (nw) { sc -= 3; why.push('but “' + nw + '” suggests something else'); }
+      if (negated(text, s)) { sc -= 4; why.push('you said not to'); }
       return { term, score: sc, why };
     };
     const already = (ph: string) => !!p.known && p.known.test(ph);
@@ -191,15 +198,25 @@ export function find(text: string, terms: Term[], opts: FindOptions = {}): Hit[]
         add(s, e, ph, 'pair', score('pair', s, e, ph));
       }
     }
+    // By meaning: the sentence shares rare words with how this term is explained.
+    for (const m of byTerm.get(term.id) || []) {
+      const ph = text.slice(m.start, m.end);
+      if (already(ph)) continue;
+      const c = score('pair', m.start, m.end, ph);
+      c.score += m.strength >= MEANING_STRONG ? 2 : m.strength >= MEANING_OK ? 1 : 0;
+      c.why[0] = '“' + ph + '” matches how it is described (' + m.words.slice(0, 3).join(', ') + ')';
+      add(m.start, m.end, ph, 'pair', c, true);
+    }
   }
 
-  const hits: Hit[] = [];
+  const hits: Hit[] = [], byMeaningHits: Hit[] = [];
   for (const h of spans.values()) {
     const ok = h.cands.filter(c => c.score >= level.min).sort((a, b) => b.score - a.score)
       .slice(0, h.kind === 'recipe' || h.kind === 'guide' ? 1 : opts.max || level.max);
     if (!ok.length) continue;
-    hits.push({ start: h.start, end: h.end, phrase: h.phrase, kind: h.kind, score: ok[0].score, recipe: ok[0].recipe, guide: ok[0].guide,
-      terms: ok.flatMap(c => (c.term ? [c.term] : [])), why: ok.map(c => c.why) });
+    const hit: Hit = { start: h.start, end: h.end, phrase: h.phrase, kind: h.kind, score: ok[0].score, recipe: ok[0].recipe, guide: ok[0].guide,
+      terms: ok.flatMap(c => (c.term ? [c.term] : [])), why: ok.map(c => c.why) };
+    (h.meaning ? byMeaningHits : hits).push(hit);
   }
   // Overlaps: higher score wins; on a tie an exact phrase beats a loose pair, then the longer span wins,
   // then recipe > term > goal > guide > pair.
@@ -217,7 +234,25 @@ export function find(text: string, terms: Term[], opts: FindOptions = {}): Hit[]
       if (k.terms.length < room && !k.terms.some(x => x.id === t.id)) { k.terms.push(t); k.why.push(['also matches “' + h.phrase + '”', ...(h.why[j] || [])]); }
     });
   }
+  // Meaning matches only fill gaps: they never replace or block a phrase a cue matched.
+  byMeaningHits.sort((a, b) => b.score - a.score || (a.end - a.start) - (b.end - b.start) || a.start - b.start);
+  for (const h of byMeaningHits) {
+    const k = kept.find(k => h.start < k.end && k.start < h.end);
+    if (!k) kept.push(h);
+  }
   return kept.sort((a, b) => a.start - b.start);
+}
+
+/** How strong a by-meaning match must be (sum of rare-word weights) to count as a loose match, and as a strong one. Tuned on research/eval. */
+const MEANING_OK = 12, MEANING_STRONG = 14;
+const NEGATION = /\b(?:no|not|don['’]?t|do not|never|without|avoid|hate|stop|skip|less|nothing)\b/i;
+/** Is the match at `at` in a clause that says not to ("I don't want any glitch", "no lens flares")? */
+export function negated(text: string, at: number): boolean {
+  let a = at;
+  while (a > 0 && !/[.!?\n;,]/.test(text[a - 1]!)) a--;
+  const before = text.slice(a, at);
+  if (/\bbut\b/i.test(before)) return NEGATION.test(before.slice(before.toLowerCase().lastIndexOf('but')));
+  return NEGATION.test(before);
 }
 
 /** Adds other terms the writer could mean by the same phrase, up to `n` options: only terms whose own cues or

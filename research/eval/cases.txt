@@ -1,0 +1,341 @@
+# Coach test prompts, written the way non-experts say things.
+# Format: prompt | expected ; expected | !unwanted, !unwanted
+# An expected item is term names (or ids) split by "/": any one of them counts. "-" alone = expect no suggestions.
+# Expected = should be the top pick of some phrase (strict) or at least an option (loose).
+
+## Animation
+The ball squishes when it hits the ground and stretches when it flies up. | squash and stretch
+The character crouches down a bit before jumping. | anticipation
+After the punch his arm keeps moving and then settles. | follow-through/overlapping action
+Her hair keeps swinging after she stops running. | overlapping action/follow-through
+The box starts slow and then speeds up as it slides across. | ease in/slow in and slow out
+The car slows down gently before it stops. | ease out/slow in and slow out/cushion
+The arm moves in a curve, not a straight line. | arcs
+The cartoon character looks rubbery like old 1930s cartoons. | rubber hose
+Make the walk loop so he keeps walking forever. | walk cycle/loop
+The animation looks choppy like it's on every other frame. | animating on twos/stepped animation
+Add a blurry stretched frame when he moves super fast. | smear frame
+The mascot breathes slowly while standing still. | idle animation/breathing
+The jelly wobbles after it lands. | jiggle/secondary action/overlapping action
+His eyes blink every few seconds so he feels alive. | blink/secondary action
+The ball bounces lower each time until it stops. | bouncing ball/decay
+The character overshoots the pose a little and comes back. | overshoot
+Make the motion feel heavy, like the object weighs a lot. | weight
+The puppet's body is split into parts that move separately like paper cut-outs. | cutout animation
+Draw the key poses first and then fill in the frames between. | inbetweening/pose to pose
+The flag flaps in the wind. | secondary action/overlapping action/cloth simulation
+The character's head turns first and the body follows. | overlapping action/follow-through/successive breaking of joints
+The animation looks floaty and has no snap to it. | snap/timing
+Everything moves at the same speed and feels robotic. | ease in/ease in / ease out/linear | 
+The logo spins once and settles back into place. | overshoot/settle/spin
+The coin flips over in the air. | flip/rotation
+
+## Kinetic type
+The words appear one at a time as she speaks. | word-by-word reveal/kinetic typography/stagger
+Text types itself out letter by letter. | typewriter
+Each letter drops in a little after the one before. | stagger/character offset
+The title slides up from behind an invisible line. | mask reveal/text reveal
+The text wobbles and wiggles like it's alive. | wiggle/jitter
+The numbers count up from zero to a thousand. | number ticker/count up
+The headline scrambles random letters before showing the real word. | text scramble/decode effect
+The letters bounce in one after another. | stagger/bounce
+The word gets bigger and smaller to the beat. | pulse/beat sync/scale bounce
+The text is written on like someone is drawing it by hand. | write-on/handwriting reveal/stroke reveal
+The quote fades in line by line. | stagger/line-by-line reveal
+Make the words fly in from all directions and lock into place. | assemble/fly-in
+The title glitches in. | glitch
+The words follow a curved path across the screen. | text on a path
+The letters stretch tall then snap back. | squash and stretch/stretch
+Highlight each word as it's spoken, like karaoke. | karaoke/word highlight/captions
+The text splits in half and slides apart to reveal the next scene. | split/slice transition/text split
+
+## UI motion
+Cards show up one by one when the page loads. | stagger
+The button grows a little when you hover over it. | hover state/hover effect/scale on hover
+The menu slides in from the side. | slide-in/drawer/off-canvas menu/side drawer
+The page dims behind the popup. | scrim/modal/backdrop
+When you tap the button it ripples out from your finger. | ripple
+The list items move to their new spots smoothly when you sort them. | layout animation/reorder/FLIP
+A grey shimmering box shows while the content loads. | skeleton screen/shimmer
+The spinner keeps going round while it loads. | loading spinner/spinner
+The image expands from the thumbnail into full screen. | shared element transition/container transform/hero animation
+Pull down to refresh the feed. | pull to refresh
+The toggle slides over and turns green. | toggle/switch
+The notification pops up at the bottom and disappears after a few seconds. | toast/snackbar
+The header shrinks as you scroll down. | sticky header/shrinking header/scroll-linked animation
+Things fade in as you scroll down the page. | scroll-triggered animation/scroll reveal
+The background moves slower than the foreground when scrolling. | parallax
+The button shakes when the password is wrong. | shake/error shake
+The heart pops and bursts when you like the post. | micro-interaction/like animation/burst
+The tabs slide an underline to the one you picked. | tab indicator/sliding underline
+Swipe the card away to dismiss it. | swipe to dismiss/swipe
+The checkmark draws itself when the task is done. | checkmark animation/stroke reveal/line drawing
+The app bounces when you scroll past the end. | overscroll/rubber banding/bounce
+One screen fades out while the next one fades in, crossing over. | cross-fade/cross dissolve/fade through
+
+## Editing
+We cut from the door closing to a door opening in another house. | match cut
+The sound of the next scene starts before we see it. | J-cut/sound bridge
+We keep hearing him talk while we already see the next shot. | L-cut/sound bridge
+Quick cuts of her getting ready, like a montage. | montage
+Cut back and forth between the two people talking. | shot reverse shot/cross-cutting/cutting on dialogue
+Show two things happening at the same time in different places by cutting between them. | cross-cutting/parallel editing/intercutting
+The picture jumps forward in time in the same shot. | jump cut
+The screen fades to black at the end. | fade to black/fade out
+One shot slowly blends into the next. | cross dissolve/dissolve
+Wipe the next scene across like a sliding door. | wipe
+Cut right when he moves so the cut is hidden. | cut on action/match on action
+Show a close-up of the clock in the middle of the scene. | cutaway/insert shot
+The scene is shown from many angles at once in boxes. | split screen
+The whole scene is one long shot with no cuts. | long take/oner
+The cuts happen exactly on the music beats. | cutting on the beat/beat sync
+Speed up the boring part of the video. | time-lapse/speed ramp/fast motion
+It goes from normal speed to slow motion smoothly. | speed ramp
+Cut out the pauses and ums. | jump cut/tightening
+We see the same moment again from another angle. | instant replay/overlapping action/match cut | 
+The camera spins and we cut on the blur to the next place. | whip pan transition/whip pan/whip transition
+
+## Camera
+The camera slides away really fast to the next shot. | whip pan
+The camera follows her down the hallway. | tracking shot/follow shot
+The camera spins around the hero. | orbit shot/arc shot/360 shot
+We look up at him so he looks powerful. | low angle/hero shot
+We look down on her so she seems small. | high angle
+The camera is tilted so the horizon slants and it feels uneasy. | dutch angle
+The camera zooms in while moving back so the room seems to stretch. | dolly zoom
+Show the whole city first so we know where we are. | establishing shot
+Really close on her eyes. | extreme close-up
+The camera rises up high over the crowd. | crane shot/jib shot/pedestal
+The shot is shaky like someone is holding the camera. | handheld/shaky cam
+Shoot it from over his shoulder looking at her. | over-the-shoulder shot
+We see what the character sees. | POV shot/point of view
+The camera slowly pushes in on his face. | push in/dolly in/slow push
+The camera pulls back to reveal how big the room is. | pull out/dolly out/pull back reveal
+Fly over the mountains from above. | aerial shot/drone shot
+The camera turns left to follow the car. | pan
+The camera tilts up the tall building. | tilt
+The camera moves sideways along the table. | truck/lateral tracking shot/crab
+Shot from directly above looking straight down. | bird's eye view/top shot/overhead shot
+Keep both people in the frame as they walk and talk. | two shot/walk and talk
+Smooth floating camera moving through the house. | steadicam/gimbal shot
+The camera snaps zoom fast onto his face. | crash zoom/snap zoom
+Show his full body from head to toe. | full shot/wide shot
+The camera is right on the ground looking up. | worm's eye view/low angle/ground level shot
+
+## Lenses
+The background is blurry and only she is sharp. | shallow depth of field
+Everything from front to back is in focus. | deep focus/deep depth of field
+The focus moves from the cup to her face. | rack focus/focus pull
+The lights in the back turn into soft round circles. | bokeh
+The edges bend outward like a peephole. | fisheye/barrel distortion
+The picture is super wide and makes the room look huge. | wide angle lens/ultra-wide
+Squash the background so it looks close behind him. | telephoto compression/long lens
+There are streaks of light when the flashlight hits the lens. | lens flare/anamorphic flare
+The picture is stretched wide like a movie with oval blurry lights. | anamorphic
+The edges of the frame get darker. | vignette
+Make it look like a tiny toy model town. | tilt-shift/miniature effect
+The image has colored fringes on the edges. | chromatic aberration
+Shoot really close so we see the tiny details of the bug. | macro
+The picture looks soft and dreamy with glowing highlights. | diffusion/soft focus/bloom/halation
+
+## Composition
+Put her on the left third of the frame. | rule of thirds
+There's lots of empty space around him so he feels alone. | negative space
+The road lines pull your eye to the house. | leading lines
+Frame her inside the doorway. | frame within a frame
+Everything is perfectly balanced left and right. | symmetry/symmetrical composition
+Leave space in front of him where he's looking. | lead room/look room/nose room
+Show something in the front, middle and back so it feels deep. | depth layers/foreground interest/layering
+She's tiny in the corner and the sky fills the rest. | negative space/extreme wide shot/scale
+Put the most important thing right in the center. | center composition/centered framing
+The horizon is low so the sky takes up most of the frame. | low horizon/rule of thirds
+Cut off the top of his head, really tight. | tight framing/extreme close-up/choker
+The shapes repeat across the frame like a pattern. | pattern/repetition/rhythm
+Show how huge the city behind them is. | establishing shot/scale/extreme wide shot
+
+## Lighting
+Her face is lit from one side so half is in shadow. | split lighting/side lighting/chiaroscuro
+Light from behind so there's a glowing outline. | rim light/backlight
+Soft warm sunlight just before sunset. | golden hour
+Dark and moody with strong shadows like an old detective movie. | low key lighting/film noir/chiaroscuro
+Bright and even with almost no shadows. | high key lighting/flat lighting
+Light shining through the window in beams through dust. | god rays/volumetric light/light shafts
+A small triangle of light on the cheek under the eye. | Rembrandt lighting
+The light is a cool blue like just after sunset. | blue hour
+The person is a dark shape against a bright sky. | silhouette
+Neon signs light up the street in pink and blue. | neon lighting/practical lights/cyberpunk
+The light flickers like a broken bulb. | flicker/light flicker
+Light from below the face makes it scary. | underlighting/horror lighting
+A big soft light so the shadows are gentle. | soft light/softbox/diffused light
+Hard light with sharp-edged shadows. | hard light
+Lamps in the room that you can see in the shot light the scene. | practical lights/practicals
+
+## Color and grade
+Make it look like an old film with grain and scratches. | film grain/film emulation/vintage film look
+The colors look washed out and faded. | desaturated/faded look/low contrast/matte look
+Everything is black and white except the red coat. | color isolation/selective color
+Teal shadows and orange skin like a blockbuster. | teal and orange
+Make the colors pop more. | saturation/vibrance/contrast
+It should feel cold, all blue. | cool color temperature/cool grade/color temperature
+Warm, cozy, yellowish tones. | warm grade/warm color temperature
+The blacks look milky grey instead of deep black. | lifted blacks/matte look/faded look
+Make shot two match the colors of shot one. | color matching/shot matching
+Only a few colors, all in the same family. | monochromatic/analogous colors/limited palette
+Two colors opposite each other on the wheel, like blue and orange. | complementary colors
+Old sepia brown photo look. | sepia
+Bright highlights glow and bleed. | bloom/halation
+The sky turns orange and pink right before sunset. | golden hour/sunset/gradient
+
+## Illustration
+Flat shapes with no shading, like a modern app illustration. | flat design/flat illustration
+Thick outlines around everything like a comic. | line art/ink outlines/comic style
+Shading made of tiny dots like an old comic book. | halftone/Ben-Day dots
+Shading with lots of crossed little lines. | cross-hatching/hatching
+Looks like it was painted with watercolor. | watercolor
+Made of chunky pixels like old video games. | pixel art
+Soft grainy texture like risograph prints. | risograph/grain texture/noise texture
+3D looking but made of simple shapes and soft colors. | isometric/claymorphism/3D illustration
+Shown at an angle from above with no perspective, like a game map. | isometric
+Lines that look like hand drawn pencil. | sketch/pencil/hand-drawn
+Big eyes and cute small body. | chibi/kawaii/cute style
+Shapes cut out of paper layered on top of each other. | paper cut/papercraft/cutout
+Only the outline of the shape, no fill. | line art/outline/stroke
+Colors blend smoothly from one to another. | gradient
+Looks like an anime. | anime style/cel shading
+
+## Game animation
+The screen shakes when the bomb goes off. | screen shake/camera shake
+Everything freezes for a split second when the hit lands. | hit-stop/hit stop/freeze frame
+The enemy flashes white when you hit it. | hit flash/damage flash
+Numbers pop up showing how much damage you did. | damage numbers
+The coin pops up with a little sparkle when you collect it. | pickup/collect effect/sparkle
+The character can still jump a moment after walking off the ledge. | coyote time
+The character leans into the turn when running. | lean/banking
+Dust kicks up when he lands. | landing dust/impact dust/dust puff
+The enemy gets knocked back when hit. | knockback
+The sword swing leaves a bright trail. | weapon trail/swoosh trail/slash effect
+The menu buttons bounce in when the game starts. | stagger/UI juice/bounce
+Make the game feel juicy and satisfying. | juice/game feel
+The character blinks and is invincible after getting hurt. | invincibility frames/i-frames/damage blink
+The level-up bursts with light and particles. | level up effect/particle burst
+The idle character looks around when you don't press anything. | idle animation
+Controller rumbles when you crash. | haptic feedback/rumble
+
+## VFX
+Sparks fly when the metal hits. | sparks/particle effects
+Put him in front of a green background and replace it. | green screen/chroma key
+Smoke rises from the chimney. | smoke simulation/smoke
+The glass shatters into pieces. | shatter/destruction
+Track the sign so the text sticks to it as the camera moves. | motion tracking/camera tracking/planar tracking
+Remove the wire holding the actor. | wire removal/rig removal/paint out
+Make a magic glowing aura around her hands. | glow/energy effect/aura
+The picture breaks up with colored bands like a bad signal. | glitch/datamosh/VHS effect
+Fire comes out of the dragon's mouth. | fire simulation/fire
+Rain falling over the city at night. | rain effect/particles/weather effects
+Explosion with debris flying. | explosion/debris
+He becomes invisible with a wavy distortion. | heat distortion/refraction/cloaking
+Put the real actor into a fully computer-made world. | compositing/virtual production/CG environment
+The object dissolves into tiny particles. | disintegration/particle dissolve
+Make it look like it was shot on an old VHS tape. | VHS effect/analog video
+Freeze the moment and the camera moves around it. | bullet time/frozen moment
+
+## Sound
+A whoosh when the title flies in. | whoosh
+A deep boom when the logo lands. | boom/impact/sub drop
+The music gets quieter whenever someone talks. | ducking/sidechain
+A rising sound that builds up before the drop. | riser/build-up
+The sound echoes like in a big hall. | reverb/echo
+Footsteps added later to match the walking. | foley/footsteps
+The noise of the room quietly in the background. | room tone/ambience
+The music swells at the emotional moment. | swell/crescendo
+A quick click when you press the button. | UI click/click sound
+The music stops suddenly for effect. | hard stop/music cut/silence
+The sound pans from left to right as the car passes. | panning/stereo panning/doppler
+A low rumbling sound under the scene to make it tense. | drone/rumble/low frequency drone
+The sound fades in slowly. | fade in/audio fade
+Slow the sound down so it gets deep and stretched. | time stretch/pitch shift/slow down
+Music that plays in the scene, like from a radio. | diegetic sound/source music
+A cymbal crash on the cut. | crash/cymbal hit/impact
+
+## Music and rhythm
+Cut to the beat of the song. | cutting on the beat/beat sync/beat matching
+The song builds up and then drops. | build-up/drop
+Upbeat fast music for the intro. | tempo/upbeat
+A short catchy tune for the brand. | jingle/sonic logo/audio logo
+The music loops seamlessly. | loop/seamless loop
+Slow sad piano music. | tempo/mood/minor key
+
+## Mixed and context
+When the hero punches the robot, I want the hit to feel hard. | anticipation/hit-stop/impact frame/make a hit feel hard
+Logo intro for my channel, I want it bold and punchy. | 
+A spinning logo pops in from the left, then it settles with a little bounce. | pop-in/overshoot/settle
+The cards slide in one by one and the price counts up. | stagger ; number ticker/count up
+The video should feel nostalgic, like an old home movie. | film grain/super 8/vintage film look/home video
+A calm, slow product video, everything moves gently. | ease in / ease out/slow motion/slow push/ease in
+Make the transitions snappy and energetic. | whip pan transition/snap/speed ramp/hard cut
+The game menu should feel bouncy and playful. | bounce/overshoot/elastic/UI juice
+Website hero section where the headline reveals as you scroll. | scroll-triggered animation/text reveal/mask reveal/scroll reveal
+TikTok edit with fast zooms on the beat. | crash zoom/zoom transition/beat sync/punch in
+Horror trailer, the camera creeps slowly toward the door. | slow push/push in/dolly in
+The chart bars grow up from the bottom one after another. | stagger/grow/bar chart animation
+In the podcast clip, add captions that pop in word by word. | word-by-word reveal/captions/karaoke
+The mobile app onboarding screens slide from one to the next. | slide transition/carousel/page transition/swipe
+
+## Plain sentences (should get nothing)
+I need this video done by Friday. | -
+Please export it as an MP4 at 1080p. | -
+The client wants three versions of the ad. | -
+Our brand colors are navy and yellow. | -
+My name is Sam and I run a coffee shop. | -
+Send me the files when you're done. | -
+The video is for our YouTube channel. | -
+Can you make it 30 seconds long? | -
+Use our logo from the website. | -
+We sell handmade candles online. | -
+The script is in the attached document. | -
+It should work on phones and laptops. | -
+I want to show our new menu items. | -
+The meeting is at 3pm tomorrow. | -
+Please keep it family friendly. | -
+We're launching the product next month. | -
+The voiceover will be recorded later. | -
+Make sure the text is easy to read. | -
+I liked the last version better. | -
+Can you fix the spelling mistake in the title? | -
+The music should be royalty free. | -
+I'm not sure what style I want yet. | -
+He walks into the kitchen and makes coffee. | -
+She opens the door and says hello. | -
+The dog runs across the park. | -
+They sit at the table and talk about their day. | -
+The sun is shining and the birds are singing. | -
+I want the video to be really good. | -
+The kids play in the backyard. | -
+Our office is in downtown Chicago. | -
+
+## Negatives (wrong-medium or wrong-reading traps)
+The music should fade out at the end. | fade out/audio fade | !fade to black
+The screen shakes when the bomb goes off. | screen shake | !shake
+Zoom the camera into her face slowly. | slow push/push in/zoom in | !crash zoom
+I don't want any glitch effects. | - | !glitch
+No lens flares please. | - | !lens flare
+Avoid shaky camera, keep it steady. | steadicam/tripod/locked-off shot | !handheld
+The website button should feel bouncy when you press it. | bounce/press state/squash and stretch | !bouncing ball
+Not too fast, keep the camera slow. | slow push | !whip pan, !crash zoom
+
+## Notes and brainstorm (looser writing)
+ideas: intro with logo bouncing in?? maybe glitchy. outro fades to black | bounce/pop-in/overshoot ; glitch ; fade to black
+need b-roll of the coffee being poured, slow mo | slow motion/b-roll
+scene 3 - hero walks in, camera low looking up, make him look huge | low angle/hero shot
+todo: fix audio levels, music too loud under the talking | ducking
+brainstorm: what if the whole thing was one shot, no cuts | long take/oner
+note to self: colors feel too blue, warm it up | warm grade/color temperature
+maybe the text could type itself out like a terminal | typewriter
+mood: lonely, empty streets, lots of space around her | negative space
+thumbnail idea: big face, bright colors | -
+call with Ana went well, she wants the first draft monday | -
+remember to rename the files before sending | -
+budget is tight this month | -
+brainstorm names for the channel | -
+grocery list: eggs, milk, bread | -
+lunch with the team at 1 | -
