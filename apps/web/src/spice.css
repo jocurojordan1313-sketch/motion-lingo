@@ -71,5 +71,5 @@
   .buys { grid-template-columns: 1fr 1fr; }
   .spice__foot { padding-block: var(--space-2); }
   .spice__foot .btn { padding-inline: var(--space-3); font-size: var(--font-size-sm); }
-  .spice__out { max-height: 64px; }
+  .spice__out { max-height: 92px; }
 }

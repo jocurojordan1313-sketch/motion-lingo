@@ -22,6 +22,8 @@ interface Host {
   /** Save these terms to a word (Pro). */
   save(termIds: string[], phrase: string): void;
 }
+/** "3 pairs (6 extras)" */
+const limitText = `${spiceLimit / 2} pairs (${spiceLimit} extras)`;
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
 export function mountSpice(host: HTMLElement, o: Host): { open(order: SpiceOrder): void } {
@@ -54,7 +56,7 @@ export function mountSpice(host: HTMLElement, o: Host): { open(order: SpiceOrder
   const target = () => `<div class="spice__for">${slot(order.term, 'sm')}<div><span class="small">You're spicing up</span><b>${esc(order.term.name)}</b><span>on <q>${esc(order.phrase)}</q></span></div></div>`;
   function footHTML() {
     const n = picks.length;
-    return `${n ? `<div class="spice__count"><b>${cooking ? `Your recipe: ${plural(n, 'extra')}` : `${n} of ${spiceLimit} extras`}</b></div>` : `<p class="spice__hint">Tap + to add up to ${spiceLimit} extras.</p>`}
+    return `${n ? `<div class="spice__count"><b>${cooking ? `Your recipe: ${plural(n, 'extra')}` : `${n} of ${spiceLimit} extras`}</b></div>` : `<p class="spice__hint">Tap + to add up to ${limitText}.</p>`}
       <div class="spice__out">Your prompt would say: <q>${esc(order.phrase)}<mark>${esc(result())}</mark></q></div>
       <div class="row"><button class="btn btn--primary" type="button" data-do="add">Add to my prompt</button><button class="btn btn--ghost" type="button" data-do="save">Save to a word <span class="pro">Pro</span></button></div>`;
   }
@@ -66,12 +68,12 @@ export function mountSpice(host: HTMLElement, o: Host): { open(order: SpiceOrder
   function drawMeal() {
     const ok = access.canBuildRecipe(), over = isMeal(picks), extra = picks.length - spiceLimit;
     dlg.innerHTML = `${bar('Oh so you want a whole meal??')}<div class="spice__body">
-      <p>${!over ? 'Back to a snack. These are ready to go.' : `That's more than ${spiceLimit} extras, so it counts as a recipe. ${ok ? (access.isPro() ? 'You have PRO, so cook away.' : 'Adding it uses your free recipe.') : `The greyed-out ${extra > 1 ? 'ones need' : 'one needs'} another recipe.`}`}</p>
+      <p>${!over ? 'Back to a snack. These are ready to go.' : `That's more than ${limitText}, so it counts as a recipe. ${ok ? (access.isPro() ? 'You have PRO, so cook away.' : 'Adding it uses your free recipe.') : `The greyed-out ${extra > 1 ? 'ones need' : 'one needs'} another recipe.`}`}</p>
       <ul class="meal">${picks.map((id, i) => { const t = byId.get(id)!;
         return `<li class="meal__it${!ok && i >= spiceLimit ? ' is-off' : ''}">${slot(t, 'sm')}<b>${esc(t.name)}</b><button class="ritem__x" type="button" data-drop="${i}" aria-label="Remove ${esc(t.name)}">×</button></li>`; }).join('')}</ul>${planRow()}</div>
       <div class="spice__foot"><div class="row">${!over ? '<button class="btn btn--primary" type="button" data-do="add">Add to my prompt</button><button class="btn btn--ghost" type="button" data-do="back">Back to the shop</button>'
-        : `<button class="btn btn--primary" type="button" ${ok ? 'data-do="cook">Yes, build the recipe' : 'data-do="upsell">See PRO'}</button><button class="btn btn--ghost" type="button" data-do="trim">Remove the extras</button>`}</div></div>
-      ${over && !ok && upsell ? upsellHTML('Upgrade to get another recipe with PRO', `You've used your free recipe. Upgrade, or go back to the first ${spiceLimit} you picked.`, '<button class="btn" type="button" data-do="trim">Remove the extras</button>') : ''}`;
+        : `<button class="btn btn--primary" type="button" ${ok ? 'data-do="cook">Yes, build the recipe' : 'data-do="upsell">See PRO'}</button><button class="btn btn--ghost" type="button" data-do="trim">Keep the first ${spiceLimit}</button>`}</div></div>
+      ${over && !ok && upsell ? upsellHTML('Upgrade to get another recipe with PRO', `You've used your free recipe. Upgrade, or go back to the first ${spiceLimit} you picked.`, `<button class="btn" type="button" data-do="trim">Keep the first ${spiceLimit}</button>`) : ''}`;
     lockBehind(dlg);
   }
   function draw(focus?: string) {

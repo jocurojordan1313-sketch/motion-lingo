@@ -27,8 +27,8 @@ export interface SpicePair {
   mood?: 'loud' | 'soft';
 }
 
-/** Effects that can be added to one phrase before it counts as a recipe. */
-export const spiceLimit = 3;
+/** Effects that can be added to one phrase before it counts as a recipe: 3 pairs, in any mix. */
+export const spiceLimit = 6;
 
 /** Words that make a sentence calm, or loud. */
 export const spiceMoods: { calm: Pattern[]; loud: Pattern[] } = {
