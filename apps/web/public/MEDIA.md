@@ -2,7 +2,9 @@
 
 Every place a demo plays is an empty labeled square until this folder has a video for it.
 
-To add one:
+Most demos are vector loops drawn in code: see `packages/loops/README.md`. `npm run loops` writes them here and fills in `media.json`, so do not edit those files by hand.
+
+To add a video instead:
 1. Put the file in `public/media/` (for example `media/hitstop.mp4`). Square, 1:1, 4 to 8 second loop, muted, under 2 MB works best.
 2. Add a line to `media.json`, keyed by the term id:
 

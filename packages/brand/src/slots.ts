@@ -6,11 +6,11 @@
 // To add videos later, only media.json changes: no page or component edits.
 
 export interface MediaEntry {
-  /** mp4/webm URL, an image/gif, or an audio file (mp3/wav/m4a/ogg). */
+  /** An animated svg, an mp4/webm URL, an image/gif, or an audio file (mp3/wav/m4a/ogg). */
   src: string;
   /** Optional sound to go with a video demo (adds a small speaker button). */
   audio?: string;
-  /** Optional still shown before the video loads. */
+  /** Optional still: shown before a video loads, and in place of a vector loop when motion is turned off. */
   poster?: string;
   /** Optional alt text; defaults to the term name. */
   alt?: string;
@@ -25,7 +25,7 @@ export interface SlotOptions {
 }
 
 const isAudio = (src: string) => /\.(mp3|wav|m4a|aac|ogg|oga|flac)(\?|$)/i.test(src);
-const isImage = (src: string) => /\.(gif|png|jpe?g|webp|avif)(\?|$)/i.test(src);
+const isImage = (src: string) => /\.(svg|gif|png|jpe?g|webp|avif)(\?|$)/i.test(src);
 
 /** Fill one slot: a video when the manifest has one, otherwise the labeled square. */
 export function fillSlot(el: HTMLElement, media: MediaManifest, opts: SlotOptions = {}): void {
@@ -48,8 +48,11 @@ export function fillSlot(el: HTMLElement, media: MediaManifest, opts: SlotOption
     el.innerHTML = '';
     if (isImage(entry.src)) {
       const img = document.createElement('img');
-      img.src = entry.src; img.alt = ''; img.loading = 'lazy';
+      // Vector loops move by themselves, so people who turn motion off get the still.
+      const calm = entry.poster && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      img.src = calm ? entry.poster! : entry.src; img.alt = ''; img.loading = 'lazy';
       el.append(img);
+      if (entry.audio) el.append(soundButton(entry.audio, name, 'mini'));
     } else {
       const v = document.createElement('video');
       Object.assign(v, { src: entry.src, loop: true, muted: true, autoplay: true, playsInline: true, preload: 'metadata' });
