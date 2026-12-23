@@ -2,12 +2,12 @@
    Plain data, so a native app can read it from exports/native. The matching is in packages/coach/src/spice.ts.
 
    Each pair belongs to an action the writer already described (`cues`), and each effect carries the wording
-   that ties it to that action: "a ball drops in" -> "a ball drops in with a smear frame and a burst of dust". */
+   that ties it to that action: "a ball drops in" -> "a ball drops in (ease-in, plus a smear frame and a burst of dust)". */
 import type { Medium, Pattern } from './types.ts';
 
 export interface SpiceEffect {
   term: string;
-  /** What reads after "with": "a short screen shake on impact". */
+  /** What reads after "plus": "a short screen shake on impact". */
   with: string;
 }
 export interface SpicePair {
@@ -27,10 +27,8 @@ export interface SpicePair {
   mood?: 'loud' | 'soft';
 }
 
-/** How much can be added before it counts as a recipe. `unit: 'pair'` would make the limit 3 pairs (6 effects). */
-export const spiceLimit: { count: number; unit: 'effect' | 'pair' } = { count: 3, unit: 'effect' };
-/** Pairs shown at once. */
-export const spiceShown = 3;
+/** Effects that can be added to one phrase before it counts as a recipe. */
+export const spiceLimit = 3;
 
 /** Words that make a sentence calm, or loud. */
 export const spiceMoods: { calm: Pattern[]; loud: Pattern[] } = {

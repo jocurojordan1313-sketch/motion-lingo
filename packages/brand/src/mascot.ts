@@ -32,7 +32,7 @@ const puffs = (x: number, y: number, turn: number, flip: number) =>
   `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${flip} 1)">${[0, 1, 2, 3, 4].map(i =>
     `<g class="fuming__puff" style="--n:${i}"><path d="M-6 14C-24 14 -26 -6 -11 -9C-9 -25 14 -27 19 -13C36 -15 41 8 25 14Z"/></g>`).join('')}</g>`;
 const stand = (x: number, y: number) => `<path class="mascot__leg" d="M${x} ${y}q-16 30 -6 60l24 8"/>`;
-/** The red, overheated chameleon from "Spice it up": a chili on its tongue and steam jetting out both ears.
+/** The red, overheated chameleon from "Spice it up": a worried face, a tongue that gets redder to the tip, and steam jetting out both ears.
     Decorative; CSS in ui.css, "fuming". */
 export const fuming = () => `<svg class="fuming" viewBox="10 -40 500 360" aria-hidden="true">
 <g class="mascot__far">${stand(214, 232)}${stand(330, 222)}</g>
@@ -43,13 +43,14 @@ ${puffs(392, 62, -12, 1)}
 <clipPath id="fuming-body"><path d="${BODY}"/></clipPath>
 <g clip-path="url(#fuming-body)"><path d="M110 262C190 214 280 252 350 186L440 178V300H110Z" fill="var(--color-orange)"/>
 <path d="M176 98C160 130 162 160 176 186M216 82C200 118 202 154 218 186M256 76C242 114 244 152 260 182" fill="none" stroke="var(--color-yellow)" stroke-width="15" stroke-linecap="round"/></g>
-<path d="M430 148C410 160 378 162 340 150C346 190 372 206 398 200C420 194 432 174 430 148Z" fill="var(--color-navy)" stroke="var(--color-navy)" stroke-width="5" stroke-linejoin="round"/>
-<path d="M426 154C406 164 376 166 347 157L351 168C378 176 406 174 424 164Z" fill="var(--color-cream)"/>
-<g class="fuming__tongue"><path d="M392 188C404 206 400 232 418 240S446 236 452 246" fill="none" stroke="var(--color-pink)" stroke-width="13" stroke-linecap="round"/>
-<path d="M440 246C456 232 476 240 482 262C486 282 480 298 462 312C464 290 440 274 440 246Z" fill="var(--color-red)" stroke="var(--color-navy)" stroke-width="5" stroke-linejoin="round"/><path d="M458 240C456 230 460 222 470 218" fill="none" stroke="var(--color-teal)" stroke-width="9" stroke-linecap="round"/></g>
-<circle cx="352" cy="106" r="36" fill="var(--color-cream)" stroke="var(--color-navy)" stroke-width="5"/>
-<g class="fuming__pupil"><circle cx="362" cy="112" r="13" fill="var(--color-navy)"/><circle cx="367" cy="107" r="4.5" fill="var(--color-cream)"/></g>
-<path d="M308 82C324 56 372 58 398 112C372 98 344 90 314 98Z" fill="var(--skin)" stroke="var(--color-navy)" stroke-width="5" stroke-linejoin="round"/>
+<path d="M430 160C420 150 412 168 401 160S383 168 372 160 356 172 350 178" fill="none" stroke="var(--color-navy)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<linearGradient id="fuming-tongue" gradientUnits="userSpaceOnUse" x1="398" y1="166" x2="452" y2="262"><stop offset="0" stop-color="var(--color-cream)"/><stop offset=".35" stop-color="var(--color-pink)"/><stop offset=".8" stop-color="var(--color-red)"/></linearGradient>
+<g class="fuming__tongue" fill="none" stroke-linecap="round"><path d="M398 168C410 192 400 222 420 238S452 238 456 256" stroke="var(--color-navy)" stroke-width="25"/><path d="M398 168C410 192 400 222 420 238S452 238 456 256" stroke="url(#fuming-tongue)" stroke-width="16"/></g>
+<circle cx="352" cy="108" r="36" fill="var(--color-cream)" stroke="var(--color-navy)" stroke-width="5"/>
+<g class="fuming__pupil"><circle cx="362" cy="104" r="10" fill="var(--color-navy)"/><circle cx="366" cy="100" r="3.5" fill="var(--color-cream)"/></g>
+<path d="M317 116C312 84 336 68 362 73C346 82 330 96 317 116Z" fill="var(--skin)" stroke="var(--color-navy)" stroke-width="5" stroke-linejoin="round"/>
+<path class="fuming__brow" d="M312 74C326 66 342 44 372 42" fill="none" stroke="var(--color-navy)" stroke-width="9" stroke-linecap="round"/>
+<path class="fuming__sweat" d="M258 44C270 60 276 68 275 78A15 15 0 0 1 245 78C244 68 249 58 258 44Z" fill="var(--color-cream)" stroke="var(--color-navy)" stroke-width="4" stroke-linejoin="round"/>
 <ellipse cx="296" cy="112" rx="8" ry="13" transform="rotate(-14 296 112)" fill="var(--color-navy)"/>
 ${puffs(290, 104, 24, -1)}
 </g>

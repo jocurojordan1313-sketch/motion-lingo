@@ -9,6 +9,7 @@ writer's own words. Everything runs in the page: no network, no account, no per-
 ```js
 import { attachCoach } from '@motion-lingo/coach-ui';      // or dist/chamotion-coach.js (one ES module, no build step)
 import '@motion-lingo/coach-ui/coach-ui.css';
+import '@motion-lingo/coach-ui/followups.css';
 
 const coach = attachCoach(document.querySelector('textarea'), {
   panel: document.querySelector('#suggestions'),

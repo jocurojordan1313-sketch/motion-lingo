@@ -8,8 +8,10 @@
    Every candidate is scored from several signals: the phrase itself, context words anywhere in the prompt,
    what the prompt is about (game, video, UI, illustration), the project brief, and words that rule it out.
    The level sets how sure the coach must be before it speaks. */
-import type { Guide, Medium, Recipe, Term, TermTriggers, Triggers } from '@motion-lingo/catalog';
+import { questions as allQuestions } from '@motion-lingo/catalog';
+import type { FollowUp, Guide, Medium, Recipe, Term, TermTriggers, Triggers } from '@motion-lingo/catalog';
 import type { ProjectContext, ProjectPick } from './context.ts';
+import { closeDetails, detailRe } from './followups.ts';
 
 export type Level = 'light' | 'balanced' | 'eager';
 export type HitKind = 'recipe' | 'term' | 'goal' | 'guide' | 'pair';
@@ -89,7 +91,7 @@ const escRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /** The term's own name and synonyms: if the writer already used one, there is nothing to suggest. */
 function knownRe(term: Term): RegExp | null {
   const words = [term.name.replace(/\s*\(.*\)$/, ''), ...term.aliases].map(w => w.trim().toLowerCase()).filter(w => w.length >= 4);
-  return words.length ? new RegExp('\\b(?:' + words.map(escRe).join('|') + ')\\b', 'i') : null;
+  return words.length ? new RegExp('\\b(?:' + words.map(escRe).join('|') + ')\\b', 'gi') : null;
 }
 /** Whether the text already names this term, by its name or a synonym. */
 export function namesTerm(term: Term, text: string): boolean {
@@ -130,6 +132,32 @@ function sentenceAt(text: string, start: number, end: number): string {
   return text.slice(a, rest < 0 ? text.length : end + rest);
 }
 
+const wording = new WeakMap<Term[], { names: [string, Term][]; adds: string[] }>();
+/** Stretches of the prompt the coach already wrote (", using shape morph from a circle to a star", "(low-angle hero shot)").
+    They, and the phrase right in front of them, are dealt with and get no new suggestions. */
+export function placedRanges(text: string, terms: Term[], questions: Record<string, FollowUp> = allQuestions, extra: string[] = []): [number, number][] {
+  const out: [number, number][] = [], low = text.toLowerCase();
+  if (!low.includes(', using ') && !low.includes(' (')) return out;
+  let w = wording.get(terms);
+  if (!w) {
+    const names = terms.map(t => [t.name.replace(/\s*\(.*\)$/, '').toLowerCase(), t] as [string, Term]).sort((a, b) => b[0].length - a[0].length);
+    w = { names, adds: [...names.map(n => n[0]), ...terms.flatMap(t => (t.add ? [t.add.toLowerCase()] : []))] };
+    wording.set(terms, w);
+  }
+  for (let at = low.indexOf(', using '); at >= 0; at = low.indexOf(', using ', at + 1)) {
+    const from = at + 8, n = w.names.find(([name]) => low.startsWith(name, from) && !/[a-z0-9]/.test(low[from + name.length] || ''));
+    if (!n) continue;
+    let end = from + n[0].length;
+    for (const id of n[1].asks || []) { const q = questions[id], m = q && detailRe(q).exec(text.slice(end)); if (m) end += m[0].length; }
+    out.push([at, end]);
+  }
+  for (let at = low.indexOf(' ('); at >= 0; at = low.indexOf(' (', at + 1)) {
+    const close = low.indexOf(')', at), body = low.slice(at + 2, close);
+    if (close > 0 && (/^(?:subtle|light|clear|strong|extreme) intensity\b/.test(body) || [...w.adds, ...extra].some(a => body.startsWith(a.toLowerCase())))) out.push([at, close + 1]);
+  }
+  return out;
+}
+
 const EMPTY_TRIGGERS = { media: {}, catMedium: {}, terms: {} } as unknown as Triggers;
 
 export function find(text: string, terms: Term[], opts: FindOptions = {}): Hit[] {
@@ -141,7 +169,9 @@ export function find(text: string, terms: Term[], opts: FindOptions = {}): Hit[]
   const projPick = new Map((opts.projectPicks || []).map(p => [p.term.id, p.why]));
   const avoid = new Set(project ? project.avoid : []);
   const spans = new Map<string, Span>();
+  const placed = placedRanges(text, terms, allQuestions, (opts.guides || []).flatMap(g => g.options.map(o => o.phrase)));
   const add = (start: number, end: number, phrase: string, kind: HitKind, cand: Cand) => {
+    if (placed.some(([a, b]) => end === a || (start < b && a < end))) return;
     const key = start + ':' + end + ':' + kind;
     const span = spans.get(key) || { start, end, phrase, kind, cands: [] };
     if (!span.cands.some(c => c.term === cand.term && c.recipe === cand.recipe && c.guide === cand.guide)) span.cands.push(cand);
@@ -182,8 +212,16 @@ export function find(text: string, terms: Term[], opts: FindOptions = {}): Hit[]
       if (nw) { sc -= 3; why.push('but “' + nw + '” suggests something else'); }
       return { term, score: sc, why };
     };
-    const already = (ph: string) => !!p.known && p.known.test(ph);
-    for (const kind of ['term', 'goal'] as const) for (const rx of p[kind]) scan(text, rx, (s, e, ph) => { if (!already(ph)) add(s, e, ph, kind, score(kind, s, e, ph)); });
+    /** The match contains, or is part of, the term's own name ("morph" in "shape morph"). */
+    const already = (s: number, e: number) => {
+      if (!p.known) return false;
+      const from = Math.max(0, s - 40), near = text.slice(from, e + 40);
+      p.known.lastIndex = 0;
+      let m: RegExpExecArray | null;
+      while ((m = p.known.exec(near))) if (from + m.index < e && s < from + m.index + m[0].length) return true;
+      return false;
+    };
+    for (const kind of ['term', 'goal'] as const) for (const rx of p[kind]) scan(text, rx, (s, e, ph) => { if (!already(s, e)) add(s, e, ph, kind, score(kind, s, e, ph)); });
     // Pairs: one word from each group, either order, same sentence, close together.
     for (const [ra, rb] of p.pairs) {
       const A: [number, number][] = [], B: [number, number][] = [];
@@ -195,7 +233,7 @@ export function find(text: string, terms: Term[], opts: FindOptions = {}): Hit[]
         if (a[0] < b[1] && b[0] < a[1]) continue;
         if (e - s > 60 || /[.!?\n]/.test(text.slice(s, e))) continue;
         const ph = text.slice(s, e);
-        if (already(ph)) continue;
+        if (already(s, e)) continue;
         add(s, e, ph, 'pair', score('pair', s, e, ph));
       }
     }
@@ -268,21 +306,27 @@ const altCompiled = new WeakMap<Term, RegExp[]>();
 function altCues(t: Term): RegExp[] { let c = altCompiled.get(t); if (!c) { c = compile(t.alt); altCompiled.set(t, c); } return c; }
 
 /** What a pick adds to the prompt. */
-export function addition(hit: Hit, term: Term): string {
-  if (hit.kind === 'term') return 'using ' + term.name.replace(/\s*\(.*\)$/, '').toLowerCase();
+export function addition(hit: Hit, term: Term, detailed = false): string {
+  const name = term.name.replace(/\s*\(.*\)$/, '').toLowerCase();
+  if (hit.kind === 'term') return 'using ' + name;
+  if (detailed && term.plainAdd) return name;
   return term.add || term.name.toLowerCase();
 }
 
-/** The writer's phrase with the term tied to it, so their own words stay in the prompt. */
-export function weave(phrase: string, hit: Hit, term: Term): string {
-  return hit.kind === 'term' ? phrase + ', ' + addition(hit, term) : phrase + ' (' + addition(hit, term) + ')';
+/** The writer's phrase with the term tied to it, so their own words stay in the prompt.
+    `details` is the wording from follow-up answers (see followups.ts) and sits right after the term. */
+export function weave(phrase: string, hit: Hit, term: Term, details = ''): string {
+  const add = addition(hit, term, !!details) + (details ? ' ' + details : '');
+  return hit.kind === 'term' ? phrase + ', ' + add : phrase + ' (' + add + ')';
 }
 
 /** The text with each pick applied next to the phrase it belongs to. Recipes and guides have their own helpers. */
-export function apply(text: string, picks: { hit: Hit; term: Term }[]): string {
+export function apply(text: string, picks: { hit: Hit; term: Term; details?: string }[]): string {
   let out = text;
-  for (const { hit, term } of [...picks].sort((a, b) => b.hit.start - a.hit.start))
-    out = out.slice(0, hit.start) + weave(hit.phrase, hit, term) + out.slice(hit.end);
+  for (const { hit, term, details = '' } of [...picks].sort((a, b) => b.hit.start - a.hit.start)) {
+    const rest = out.slice(hit.end);
+    out = out.slice(0, hit.start) + weave(hit.phrase, hit, term, hit.kind === 'term' ? closeDetails(details, rest) : details) + rest;
+  }
   return out;
 }
 

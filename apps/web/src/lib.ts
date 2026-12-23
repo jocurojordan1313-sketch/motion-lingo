@@ -1,8 +1,8 @@
-import { terms, recipes, guides, triggers, strength, areas, sources, type Term } from '@motion-lingo/catalog';
+import { questions, terms, recipes, guides, triggers, strength, areas, sources, type Term } from '@motion-lingo/catalog';
 import type { MediaManifest } from '@motion-lingo/brand';
 import { slotHTML, toast } from '@motion-lingo/brand';
 
-export { terms, recipes, guides, triggers, strength, areas, sources };
+export { questions, terms, recipes, guides, triggers, strength, areas, sources };
 export const byId = new Map<string, Term>(terms.map(t => [t.id, t]));
 export const cats = [...new Set(terms.map(t => t.cat))];
 

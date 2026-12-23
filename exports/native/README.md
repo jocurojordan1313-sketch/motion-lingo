@@ -6,15 +6,17 @@ Made for Bin Wizard (Rust + egui), usable by any app. Regenerate with `npm run e
 | File | What it holds |
 | --- | --- |
 | `terms.json` | 1,318 terms: id, name, category, description, prompt_wording, also_called, replaces_vague_wording, adds_after_goal, tools, related, learn_url |
+| `followups.json` | Optional follow-up questions ("What shape to what shape?"): wording, ready answers, patterns that mean it was already said, and how to place the answer. Terms point to them with `follow_ups` |
 | `recipes.json` | Effect recipes: goal, cues, phases with steps (term id + note), and the 5 intensity words |
 | `guides.json` | Guided picks for vague words like "bold": options, strength, areas |
 | `rules.json` | The matching rules as data: every pattern per term (cues, goals, alt, pairs, ctx, not, medium), media words, category media, levels, scores, tie order, rewrite templates, project brief words (project_lex), and the scoring steps in plain words |
-| `examples.json` | 25 prompts with the exact suggestions this engine gives (spans, kinds, scores, term options, rewrite) and the spice pairs. Use as a conformance test |
-| `spice.json` | "Spice it up": 28 pairs of effects, the actions they suit, the wording to insert, the limit before it counts as a recipe, and the matching steps |
+| `examples.json` | 25 prompts with the exact suggestions this engine gives (spans, kinds, scores, term options, rewrite) and what Spice it up offers for each. Use as a conformance test |
+| `spice.json` | "Spice it up": 28 pairs of effects, the actions they suit, the wording to insert, how the shop is ranked, and how many extras count as a recipe |
+| `saved-words.json` | Saved words (Pro): the shape to store, the matching steps, and worked examples |
 | `patterns.txt` | Every pattern once, one per line, for a regex compile check |
 
 ## Regex in Rust
-All 3,460 patterns compile with the `regex` crate (no lookaround, no backreferences; the export refuses any that
+All 3,464 patterns compile with the `regex` crate (no lookaround, no backreferences; the export refuses any that
 would need them), and on every example prompt they match exactly the same text as in JavaScript.
 `scripts/check-rust-regex` is the check (`cargo run --release -- ../../exports/native`). The recipe:
 wrap each pattern as `\b(?:PATTERN)\b`, replace `\b` with `(?-u:\b)`, `\w` with `[0-9A-Za-z_]` and `\d` with `[0-9]`
