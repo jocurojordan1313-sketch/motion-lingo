@@ -1,6 +1,7 @@
-import { INTENSITY, LEVELS, apply, padOptions, buildContext, buildGuide, find, guideAreas, parseHandoff, projectPicks, recipeClause, weave, weaveRecipe, type Hit, type Level, type Project, type ProjectContext, type ProjectPick, type RecipeChoice } from '@motion-lingo/coach';
-import type { Recipe, Term } from '@motion-lingo/catalog';
+import { INTENSITY, LEVELS, apply, padOptions, buildContext, buildGuide, find, guideAreas, outsideSpice, parseHandoff, projectPicks, recipeClause, weave, weaveRecipe, type Hit, type Level, type Project, type ProjectContext, type ProjectPick, type RecipeChoice } from '@motion-lingo/coach';
+import { spices, type Recipe, type Term } from '@motion-lingo/catalog';
 import { sprint, startSprint, toast } from '@motion-lingo/brand';
+import { mountSpice } from '../spice.ts';
 import { areas, byId, copy, esc, guides, load, recipes, save, slot, strength, terms, termLink, triggers } from '../lib.ts';
 
 const SAMPLE = 'Logo intro for my channel. I want it to be bold. The letters show up one by one, then a ball drops in, squishes when it lands, and the title slides up and slows down at the end. Then we see the hero on a cliff. When the hero punches the robot, I want the hit to feel hard. I want them to look powerful, and I want to show how huge the city behind them is. The camera slides away really fast to the next shot, which fades into the end card. The ending should feel lonely and a little dreamy.';
@@ -54,6 +55,7 @@ export function renderCoach(main: HTMLElement): () => void {
         </details>
         <div class="pending" id="pending" role="status" hidden><span id="pendingText"></span><button class="btn btn--ghost btn--sm" type="button" id="pendingX">Cancel</button></div>
         <div class="editor"><div class="editor__bd" id="bd" aria-hidden="true"></div><textarea class="editor__ta" id="prompt" spellcheck="false" aria-label="Your prompt"></textarea></div>
+        <div id="spice"></div>
         <div class="legend"><span><mark class="hl"></mark>Term</span><span><mark class="hl hl--goal"></mark>Goal</span><span><mark class="hl hl--recipe"></mark>Recipe</span><span><mark class="hl hl--guide"></mark>Too vague</span><span><mark class="hl hl--pair"></mark>Loose match</span></div>
         <div class="row">
           <button class="btn btn--primary" id="applyAll" type="button">Apply all picks</button>
@@ -242,10 +244,13 @@ export function renderCoach(main: HTMLElement): () => void {
     old.replaceWith(card);
   }
 
+  const spice = mountSpice($('spice'), { text: () => ta.value, project: () => pctx, apply: text => { ta.value = text; active = -1; analyse(); } });
   function grow() { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; }
   function analyse() {
     grow();
-    matches = padOptions(find(ta.value, terms, { triggers, recipes, guides, level, project: pctx, projectPicks: ppicks, max: OPTIONS }), terms, OPTIONS, pctx?.avoid, triggers, ta.value);
+    const found = padOptions(find(ta.value, terms, { triggers, recipes, guides, level, project: pctx, projectPicks: ppicks, max: OPTIONS }), terms, OPTIONS, pctx?.avoid, triggers, ta.value);
+    matches = outsideSpice(ta.value, found, spices);
+    spice.refresh();
     if (active >= matches.length) active = -1;
     drawBackdrop(); drawSugs(); save('prompt', ta.value);
   }
