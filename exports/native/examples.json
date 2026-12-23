@@ -6,6 +6,29 @@
  "examples": [
   {
    "prompt": "The letters show up one by one, then a ball drops in and squishes when it lands.",
+   "spice": [
+    {
+     "pair": "dust-and-thump",
+     "phrase": "lands",
+     "start": 74,
+     "end": 79,
+     "rewrite": "The letters show up one by one, then a ball drops in and squishes when it lands with a dust puff at the base and a deep impact hit."
+    },
+    {
+     "pair": "windup-and-wobble",
+     "phrase": "drops in",
+     "start": 44,
+     "end": 52,
+     "rewrite": "The letters show up one by one, then a ball drops in with a quick anticipation beat first and an overshoot and settle and squishes when it lands."
+    },
+    {
+     "pair": "letters-with-attitude",
+     "phrase": "letters show up one by one",
+     "start": 4,
+     "end": 30,
+     "rewrite": "The letters show up one by one with a little bounce on every letter and a soft pop sound on each, then a ball drops in and squishes when it lands."
+    }
+   ],
    "suggestions": [
     {
      "phrase": "one by one",
@@ -41,6 +64,22 @@
   },
   {
    "prompt": "The title slides up and slows down at the end.",
+   "spice": [
+    {
+     "pair": "blur-and-settle",
+     "phrase": "slides up",
+     "start": 10,
+     "end": 19,
+     "rewrite": "The title slides up with motion blur on the move and a small overshoot and settle and slows down at the end."
+    },
+    {
+     "pair": "glint-and-sting",
+     "phrase": "title slides up",
+     "start": 4,
+     "end": 19,
+     "rewrite": "The title slides up with a shimmer sweep across it and a short logo sting and slows down at the end."
+    }
+   ],
    "suggestions": [
     {
      "phrase": "slows down at the end",
@@ -61,6 +100,22 @@
   },
   {
    "prompt": "When the hero punches the robot, I want the hit to feel hard.",
+   "spice": [
+    {
+     "pair": "freeze-and-shake",
+     "phrase": "punches the robot",
+     "start": 14,
+     "end": 31,
+     "rewrite": "When the hero punches the robot with a few frames of hit stop on contact and a short screen shake, I want the hit to feel hard."
+    },
+    {
+     "pair": "sparks-and-shove",
+     "phrase": "punches the robot",
+     "start": 14,
+     "end": 31,
+     "rewrite": "When the hero punches the robot with hit sparks at the point of contact and a hard knockback, I want the hit to feel hard."
+    }
+   ],
    "suggestions": [
     {
      "phrase": "hit to feel hard",
@@ -77,6 +132,22 @@
   },
   {
    "prompt": "I want them to look powerful, and I want to show how huge the city behind them is.",
+   "spice": [
+    {
+     "pair": "low-and-loud",
+     "phrase": "look powerful",
+     "start": 15,
+     "end": 28,
+     "rewrite": "I want them to look powerful with a low-angle hero shot and a rising music swell, and I want to show how huge the city behind them is."
+    },
+    {
+     "pair": "size-it-up",
+     "phrase": "how huge the city behind them is",
+     "start": 49,
+     "end": 81,
+     "rewrite": "I want them to look powerful, and I want to show how huge the city behind them is with a slow pull out and a single braam."
+    }
+   ],
    "suggestions": [
     {
      "phrase": "look powerful",
@@ -111,6 +182,22 @@
   },
   {
    "prompt": "The camera slides away really fast to the next shot, which fades into the end card.",
+   "spice": [
+    {
+     "pair": "glint-and-sting",
+     "phrase": "end card",
+     "start": 74,
+     "end": 82,
+     "rewrite": "The camera slides away really fast to the next shot, which fades into the end card with a shimmer sweep across it and a short logo sting."
+    },
+    {
+     "pair": "whip-the-cut",
+     "phrase": "next shot",
+     "start": 42,
+     "end": 51,
+     "rewrite": "The camera slides away really fast to the next shot with a whip pan transition and a transition sound on the cut, which fades into the end card."
+    }
+   ],
    "suggestions": [
     {
      "phrase": "slides away really fast",
@@ -146,6 +233,22 @@
   },
   {
    "prompt": "The ending should feel lonely and a little dreamy.",
+   "spice": [
+    {
+     "pair": "air-and-light",
+     "phrase": "feel lonely and a little dreamy",
+     "start": 18,
+     "end": 49,
+     "rewrite": "The ending should feel lonely and a little dreamy with soft god rays and dust drifting in the air."
+    },
+    {
+     "pair": "slow-breath",
+     "phrase": "feel lonely and a little dreamy",
+     "start": 18,
+     "end": 49,
+     "rewrite": "The ending should feel lonely and a little dreamy with a very slow push in and only room tone underneath."
+    }
+   ],
    "suggestions": [
     {
      "phrase": "feel lonely",
@@ -183,6 +286,7 @@
   },
   {
    "prompt": "The background is blurry and the colours look washed out.",
+   "spice": [],
    "suggestions": [
     {
      "phrase": "background is blurry",
@@ -215,6 +319,22 @@
   },
   {
    "prompt": "Logo intro for my channel. I want it to be bold.",
+   "spice": [
+    {
+     "pair": "title-slam",
+     "phrase": "Logo intro for my channel",
+     "start": 0,
+     "end": 25,
+     "rewrite": "Logo intro for my channel with a text slam into frame and a sub drop underneath. I want it to be bold."
+    },
+    {
+     "pair": "glint-and-sting",
+     "phrase": "Logo intro for my channel",
+     "start": 0,
+     "end": 25,
+     "rewrite": "Logo intro for my channel with a shimmer sweep across it and a short logo sting. I want it to be bold."
+    }
+   ],
    "suggestions": [
     {
      "phrase": "bold",
@@ -231,6 +351,7 @@
   },
   {
    "prompt": "The camera follows her down the hallway and then spins around her.",
+   "spice": [],
    "suggestions": [
     {
      "phrase": "camera follows",
@@ -249,6 +370,29 @@
   },
   {
    "prompt": "Cards show up one by one when the page loads, and the button bounces when you hover it.",
+   "spice": [
+    {
+     "pair": "windup-and-wobble",
+     "phrase": "bounces",
+     "start": 61,
+     "end": 68,
+     "rewrite": "Cards show up one by one when the page loads, and the button bounces with a quick anticipation beat first and an overshoot and settle when you hover it."
+    },
+    {
+     "pair": "press-and-ripple",
+     "phrase": "hover it",
+     "start": 78,
+     "end": 86,
+     "rewrite": "Cards show up one by one when the page loads, and the button bounces when you hover it with a squashy press state and a ripple from the touch point."
+    },
+    {
+     "pair": "cards-in-step",
+     "phrase": "Cards show up one by one",
+     "start": 0,
+     "end": 24,
+     "rewrite": "Cards show up one by one with a staggered reveal and a gentle tilt on hover when the page loads, and the button bounces when you hover it."
+    }
+   ],
    "suggestions": [
     {
      "phrase": "one by one",
@@ -293,6 +437,15 @@
   },
   {
    "prompt": "The screen shakes when the bomb goes off and everything freezes for a second.",
+   "spice": [
+    {
+     "pair": "crack-and-ring",
+     "phrase": "goes off",
+     "start": 32,
+     "end": 40,
+     "rewrite": "The screen shakes when the bomb goes off with a shockwave ring and a single white flash frame and everything freezes for a second."
+    }
+   ],
    "suggestions": [
     {
      "phrase": "shakes",
@@ -311,6 +464,15 @@
   },
   {
    "prompt": "A whoosh when the title flies in, then a deep boom on the logo.",
+   "spice": [
+    {
+     "pair": "title-slam",
+     "phrase": "title flies in",
+     "start": 18,
+     "end": 32,
+     "rewrite": "A whoosh when the title flies in with a text slam into frame and a sub drop underneath, then a deep boom on the logo."
+    }
+   ],
    "suggestions": [
     {
      "phrase": "deep boom",
@@ -330,14 +492,17 @@
   },
   {
    "prompt": "The music gets quieter whenever someone talks.",
+   "spice": [],
    "suggestions": []
   },
   {
    "prompt": "Make the shot look like an old film with grain and scratches.",
+   "spice": [],
    "suggestions": []
   },
   {
    "prompt": "The camera zooms in while moving back so the room seems to stretch.",
+   "spice": [],
    "suggestions": [
     {
      "phrase": "zooms in while moving",
@@ -369,18 +534,30 @@
   },
   {
    "prompt": "We cut from the door closing to the door opening in another house.",
+   "spice": [],
    "suggestions": []
   },
   {
    "prompt": "Her face is lit from one side so half of it is in shadow.",
+   "spice": [],
    "suggestions": []
   },
   {
    "prompt": "The sky turns orange and pink right before sunset.",
+   "spice": [
+    {
+     "pair": "air-and-light",
+     "phrase": "sunset",
+     "start": 43,
+     "end": 49,
+     "rewrite": "The sky turns orange and pink right before sunset with soft god rays and dust drifting in the air."
+    }
+   ],
    "suggestions": []
   },
   {
    "prompt": "Text types itself out letter by letter on the screen.",
+   "spice": [],
    "suggestions": [
     {
      "phrase": "letter by letter",
@@ -399,10 +576,12 @@
   },
   {
    "prompt": "The character leans back before jumping forward.",
+   "spice": [],
    "suggestions": []
   },
   {
    "prompt": "The scene goes black and white except for the red coat.",
+   "spice": [],
    "suggestions": [
     {
      "phrase": "black and white except for the red",
@@ -422,6 +601,7 @@
   },
   {
    "prompt": "Everything moves in slow motion as the glass shatters.",
+   "spice": [],
    "suggestions": [
     {
      "phrase": "shatters",
@@ -440,6 +620,15 @@
   },
   {
    "prompt": "The camera is tilted so the horizon slants and it feels uneasy.",
+   "spice": [
+    {
+     "pair": "dread",
+     "phrase": "feels uneasy",
+     "start": 50,
+     "end": 62,
+     "rewrite": "The camera is tilted so the horizon slants and it feels uneasy with a slight dutch angle and a deep drone tone."
+    }
+   ],
    "suggestions": [
     {
      "phrase": "tilted so the horizon",
@@ -458,6 +647,22 @@
   },
   {
    "prompt": "The menu slides in from the side and the rest of the page dims.",
+   "spice": [
+    {
+     "pair": "blur-and-settle",
+     "phrase": "slides in from the side",
+     "start": 9,
+     "end": 32,
+     "rewrite": "The menu slides in from the side with motion blur on the move and a small overshoot and settle and the rest of the page dims."
+    },
+    {
+     "pair": "open-and-dim",
+     "phrase": "menu slides in from the side",
+     "start": 4,
+     "end": 32,
+     "rewrite": "The menu slides in from the side with a container transform from the tapped element and a soft spring at the end and the rest of the page dims."
+    }
+   ],
    "suggestions": [
     {
      "phrase": "menu slides in from the side",
@@ -477,6 +682,15 @@
   },
   {
    "prompt": "The coin pops up with a little sparkle when you collect it.",
+   "spice": [
+    {
+     "pair": "pop-and-burst",
+     "phrase": "pops up",
+     "start": 9,
+     "end": 16,
+     "rewrite": "The coin pops up with a quick spring in size, a small confetti burst and a little sparkle when you collect it."
+    }
+   ],
    "suggestions": [
     {
      "phrase": "pops",
