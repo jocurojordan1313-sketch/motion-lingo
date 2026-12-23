@@ -2,6 +2,7 @@ export * from './types.ts';
 import { terms as coreTerms } from './terms.ts';
 import { triggers as coreTriggers } from './triggers.ts';
 import { libraryTerms, libraryTriggers, extraAliases, extraCues } from './library/index.ts';
+import { asks, askProblems, plainWhenDetailed, questions } from './followups.ts';
 import type { Term, Triggers } from './types.ts';
 import { CATEGORIES } from './types.ts';
 
@@ -17,6 +18,8 @@ for (const t of terms) {
 }
 // Extra phrasings only add a term as another option on a phrase; they never decide the top pick.
 for (const t of terms) { const c = extraCues[t.id]; if (c) t.alt = c; }
+for (const t of terms) { const a = asks[t.id]; if (a) t.asks = a; if (plainWhenDetailed.has(t.id)) t.plainAdd = true; }
+export { asks, askProblems, questions };
 export const triggers: Triggers = { ...coreTriggers, terms: { ...coreTriggers.terms, ...libraryTriggers } };
 export { coreTerms };
 export { recipes } from './recipes.ts';

@@ -1,7 +1,8 @@
-import { INTENSITY, LEVELS, apply, padOptions, buildContext, buildGuide, find, guideAreas, parseHandoff, projectPicks, recipeClause, weave, weaveRecipe, type Hit, type Level, type Project, type ProjectContext, type ProjectPick, type RecipeChoice } from '@motion-lingo/coach';
+import { INTENSITY, LEVELS, addDetails, apply, padOptions, buildContext, buildGuide, detailText, find, guideAreas, namedTerms, parseHandoff, projectPicks, questionsForHit, recipeClause, weave, weaveRecipe, type Answers, type Hit, type Level, type NamedTerm, type Project, type ProjectContext, type ProjectPick, type RecipeChoice } from '@motion-lingo/coach';
+import { followUpsHTML, wireFollowUps } from '@motion-lingo/coach-ui/followups';
 import type { Recipe, Term } from '@motion-lingo/catalog';
 import { sprint, startSprint, toast } from '@motion-lingo/brand';
-import { areas, byId, copy, esc, guides, load, recipes, save, slot, strength, terms, termLink, triggers } from '../lib.ts';
+import { areas, byId, copy, esc, guides, load, questions, recipes, save, slot, strength, terms, termLink, triggers } from '../lib.ts';
 
 const SAMPLE = 'Logo intro for my channel. I want it to be bold. The letters show up one by one, then a ball drops in, squishes when it lands, and the title slides up and slows down at the end. Then we see the hero on a cliff. When the hero punches the robot, I want the hit to feel hard. I want them to look powerful, and I want to show how huge the city behind them is. The camera slides away really fast to the next shot, which fades into the end card. The ending should feel lonely and a little dreamy.';
 const SAMPLE_BRIEF = 'Rust Knight launch trailer. A gritty, fast-paced action trailer for our indie game, 60 seconds, for YouTube and TikTok. Combat should feel heavy and impactful. Style guide: dark palette, cinematic lighting, anime-inspired impact frames on the biggest hits. Avoid glitch effects and fisheye lenses, but keep it punchy. No cute bouncy stuff.';
@@ -14,8 +15,12 @@ const blankProject = (): ProjState => ({ name: '', brief: '', source: 'manual', 
 const HANDOFF_ASK = 'Write a handoff document for this project that I can give to a creative prompt tool. Include: a title, the goal, the audience, tone and mood, visual style, references, deliverables, and anything to avoid. Leave out code, set-up steps and file lists.';
 /** How many terms each phrase offers to choose from. */
 const OPTIONS = 4;
+/** Most "add a detail" cards for terms the prompt already names. */
+const NAMED = 3;
 const SEL_NOTE = 'Select or click the word in your prompt that it belongs to.';
 type GuideState = { option?: number; strength?: number; area?: number };
+
+const strs = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : undefined);
 
 export function renderCoach(main: HTMLElement): () => void {
   main.innerHTML = `
@@ -87,6 +92,15 @@ export function renderCoach(main: HTMLElement): () => void {
   const rstate = new Map<string, RecipeChoice & { skip: string[]; extra: string[]; intensity: number }>();
   const rget = (m: Hit) => { const k = hkey(m); if (!rstate.has(k)) rstate.set(k, { skip: [], extra: [], intensity: 3 }); return rstate.get(k)!; };
   const picked = (m: Hit) => m.terms[Math.min(choice.get(hkey(m)) || 0, m.terms.length - 1)]!;
+  /** Follow-up answers per phrase and term, and terms whose questions are dealt with (answered, or passed over). */
+  const answers = new Map<string, Answers>();
+  const aget = (key: string) => { if (!answers.has(key)) answers.set(key, {}); return answers.get(key)!; };
+  const akey = (m: Hit, t: Term) => hkey(m) + '|' + t.id;
+  const asksFor = (m: Hit, t: Term) => questionsForHit(ta.value, m, t, questions, pctx);
+  const details = (m: Hit, t: Term) => detailText(asksFor(m, t), aget(akey(m, t)));
+  const asked = new Set<string>(load<string[]>('asked', []));
+  const settle = (ids: string[]) => { ids.forEach(id => asked.add(id)); save('asked', [...asked]); };
+  let spots: NamedTerm[] = [];
   /** A term waiting for the writer to point at the phrase it belongs to. */
   let pending: Term | null = null;
   let lastSel: [number, number] = [0, 0];
@@ -94,7 +108,7 @@ export function renderCoach(main: HTMLElement): () => void {
   function rebuildProject() {
     const x = project.extra || {};
     const brief = [project.brief, ...project.docs.map(d => d.text)].filter(x => x.trim()).join('\n\n');
-    const base = buildContext({ name: project.name, brief, source: project.source, medium: x.medium, moods: x.moods, styles: x.styles, pace: x.pace, avoid: x.avoid, removed: project.removed }, terms);
+    const base = buildContext({ name: project.name, brief, source: project.source, medium: x.medium, moods: x.moods, styles: x.styles, pace: x.pace, avoid: x.avoid, colors: x.colors, fonts: x.fonts, removed: project.removed }, terms);
     base.medium = base.medium.filter(m => !project.removed.includes('medium:' + m));
     base.avoid = base.avoid.filter(id => !project.unavoid.includes(id));
     const has = base.brief.trim() || base.medium.length || base.moods.length || base.styles.length || base.avoid.length;
@@ -109,6 +123,7 @@ export function renderCoach(main: HTMLElement): () => void {
     if (document.activeElement !== $('projText')) $<HTMLTextAreaElement>('projText').value = project.brief;
     if (!pctx) { $('params').innerHTML = ''; $('picksWrap').hidden = true; $('projSum').textContent = 'Add a brief or style guide so suggestions fit your project'; return; }
     const chip = (label: string, key: string, cls = '') => `<span class="chip ${cls}">${esc(label)}<button class="chip__x" type="button" data-rm="${esc(key)}" aria-label="Remove ${esc(label)}">×</button></span>`;
+    const fact = (label: string) => `<span class="chip chip--fact">${esc(label)}</span>`;
     const line = (name: string, items: string[]) => (items.length ? `<div><b>${name}</b>${items.join('')}</div>` : '');
     const live = (l: string) => !project.removed.includes(l);
     $('params').innerHTML =
@@ -116,6 +131,7 @@ export function renderCoach(main: HTMLElement): () => void {
       line('Mood', pctx.moods.filter(live).map(l => chip(l, l))) +
       line('Style', pctx.styles.filter(live).map(l => chip(l, l))) +
       line('Pace', pctx.pace && live(pctx.pace) ? [chip(pctx.pace, pctx.pace)] : []) +
+      line('Colours', pctx.facts.colors.map(fact)) + line('Fonts', pctx.facts.fonts.map(fact)) + line('Tempo', pctx.facts.bpm.map(fact)) + line('Frame', pctx.facts.ratios.map(fact)) +
       line('Avoid', pctx.avoid.map(id => chip(byId.get(id)?.name || id, 'avoid:' + id, 'chip--avoid'))) ||
       '<div class="muted">No mood, style or medium found yet. Add words like gritty, premium, anime, fast-paced, or "avoid glitch effects".</div>';
     $('picksWrap').hidden = !ppicks.length;
@@ -128,7 +144,7 @@ export function renderCoach(main: HTMLElement): () => void {
     if (t.startsWith('{')) {
       try {
         const j = JSON.parse(t);
-        project = { name: j.name || name || '', brief: [j.brief, j.styleGuide].filter(Boolean).join('\n\n'), source: j.source || 'bin-wizard', removed: [], unavoid: [], docs: project.docs, extra: { medium: j.medium, moods: j.moods, styles: j.styles, pace: j.pace, avoid: j.avoid } };
+        project = { name: j.name || name || '', brief: [j.brief, j.styleGuide].filter(Boolean).join('\n\n'), source: j.source || 'bin-wizard', removed: [], unavoid: [], docs: project.docs, extra: { medium: j.medium, moods: j.moods, styles: j.styles, pace: j.pace, avoid: j.avoid, colors: strs(j.colors), fonts: strs(j.fonts) } };
         rebuildProject(); analyse(); toast('Project loaded' + (j.source ? ' from ' + j.source : '')); return;
       } catch { toast("That JSON file couldn't be read"); return; }
     }
@@ -198,9 +214,21 @@ export function renderCoach(main: HTMLElement): () => void {
         <div class="small"><b>Example prompt:</b> ${esc(t.snippet)}</div>
         <div class="row"><a class="btn btn--ghost btn--sm" href="${termLink(t)}">Open the full page</a><button class="btn btn--ghost btn--sm" type="button" data-act="snip" data-i="${i}" data-j="${j}">Copy example</button></div>
       </details>
-      <div class="gres"><div>Your prompt would say: <q>${esc(weave(m.phrase, m, t))}</q></div>
+      ${followUpsHTML(asksFor(m, t), aget(akey(m, t)), 'hit:' + i, 'chip chip--brand')}
+      <div class="gres"><div>Your prompt would say: <q>${esc(weave(m.phrase, m, t, details(m, t)))}</q></div>
       <div class="row"><button class="btn btn--primary btn--sm" type="button" data-act="swap" data-i="${i}" data-j="${j}">Add to “${esc(short(m.phrase))}”</button></div></div>
     </div>`;
+  }
+
+  /** A term the prompt already names, with room for more detail. */
+  const nameAt = (s: NamedTerm) => ta.value.slice(s.start, s.end);
+  function spotHTML(s: NamedTerm, k: number) {
+    const key = 'named:' + s.term.id, d = detailText(s.asks, aget(key));
+    return `<div class="card sug sug--named enter" data-named="${k}" style="--i:${matches.length + k}">
+      <div class="small sug__lead">You already use <b>${esc(nameAt(s))}</b>. Want to pin it down?</div>
+      ${followUpsHTML(s.asks, aget(key), key, 'chip chip--brand')}
+      <div class="gres"><div${d ? '' : ' hidden'}>Your prompt would say: <q>${esc(nameAt(s) + ' ' + d)}</q></div>
+      <div class="row"><button class="btn btn--primary btn--sm" type="button" data-nadd="${k}"${d ? '' : ' disabled'}>Add detail</button><button class="btn btn--ghost btn--sm" type="button" data-nskip="${k}">It's fine as is</button></div></div></div>`;
   }
 
   function guideHTML(m: Hit, i: number) {
@@ -224,9 +252,9 @@ export function renderCoach(main: HTMLElement): () => void {
     const n = matches.length;
     $('sgTitle').textContent = n ? `${n} phrase${n > 1 ? 's' : ''} to sharpen` : 'Suggestions';
     const open = new Set([...main.querySelectorAll<HTMLDetailsElement>('.sug__more[open]')].map(d => d.closest<HTMLElement>('.card')!.dataset.i));
-    $('sugs').innerHTML = n ? matches.map((m, i) => m.kind === 'guide' ? guideHTML(m, i)
+    $('sugs').innerHTML = n || spots.length ? matches.map((m, i) => m.kind === 'guide' ? guideHTML(m, i)
       : m.kind === 'recipe' ? `<div class="card rcard enter${i === active ? ' is-active' : ''}" data-i="${i}" style="--i:${i}">${recipeHTML(m, i)}</div>`
-      : termHTML(m, i, i)).join('')
+      : termHTML(m, i, i)).join('') + spots.map(spotHTML).join('')
       : '<div class="empty">No vague motion phrases or goals found yet. Try words like bounces, fades into, look powerful, feel lonely or show how huge.</div>';
     for (const i of open) main.querySelector<HTMLDetailsElement>(`.sugs > [data-i="${i}"] .sug__more`)?.setAttribute('open', '');
   }
@@ -246,6 +274,9 @@ export function renderCoach(main: HTMLElement): () => void {
   function analyse() {
     grow();
     matches = padOptions(find(ta.value, terms, { triggers, recipes, guides, level, project: pctx, projectPicks: ppicks, max: OPTIONS }), terms, OPTIONS, pctx?.avoid, triggers, ta.value);
+    const low = ta.value.toLowerCase();
+    for (const id of asked) { const t = byId.get(id); if (!t || ![t.name.replace(/\s*\(.*\)$/, ''), ...t.aliases].some(x => low.includes(x.toLowerCase()))) asked.delete(id); }
+    spots = namedTerms(ta.value, terms, questions, { ctx: pctx, skip: asked, taken: matches }).slice(0, NAMED);
     if (active >= matches.length) active = -1;
     drawBackdrop(); drawSugs(); save('prompt', ta.value);
   }
@@ -260,9 +291,10 @@ export function renderCoach(main: HTMLElement): () => void {
     const p = ta.selectionStart;
     setActive(matches.findIndex(m => p >= m.start && p <= m.end), true);
   }
+  const recipeIds = (m: Hit) => [...m.recipe!.phases.flatMap(p => p.items.flatMap(([id]) => (id ? [id] : []))), ...rget(m).extra];
   function addRecipe(i: number) {
     const m = matches[i]!;
-    ta.value = weaveRecipe(ta.value, m, terms, rget(m));
+    ta.value = weaveRecipe(ta.value, m, terms, rget(m)); settle(recipeIds(m));
     active = -1; analyse(); toast('Recipe added to “' + short(m.phrase) + '”');
   }
   /** Tie a term to the phrase the writer points at, or ask them to point at one. */
@@ -326,9 +358,14 @@ export function renderCoach(main: HTMLElement): () => void {
       const m = matches[+d.guse]!, st = gstate.get(gkey(m))!;
       const r = buildGuide(m.guide!, { option: st.option!, strength: st.strength, area: st.area }, strength, areas, byId);
       ta.value = ta.value.slice(0, m.start) + m.phrase + ' (' + r.text + ')' + ta.value.slice(m.end);
-      gstate.delete(gkey(m)); active = -1; analyse(); toast('Prompt updated'); return;
+      settle(r.terms.map(t => t.id)); gstate.delete(gkey(m)); active = -1; analyse(); toast('Prompt updated'); return;
     }
     if (d.pick != null) { choice.set(hkey(matches[+d.pick]!), +d.j!); active = +d.pick; drawCard(+d.pick); return; }
+    if (d.nadd != null || d.nskip != null) {
+      const s = spots[+(d.nadd ?? d.nskip)!]!;
+      if (d.nadd != null) { ta.value = addDetails(ta.value, s, detailText(s.asks, aget('named:' + s.term.id))); toast('Detail added to ' + s.term.name.toLowerCase()); }
+      answers.delete('named:' + s.term.id); settle([s.term.id]); active = -1; analyse(); return;
+    }
     const card = b.closest<HTMLElement>('.sugs > .card'), ci = card ? +card.dataset.i! : -1;
     if (d.rtoggle != null) { const st = rget(matches[ci]!); st.skip = st.skip.includes(d.rtoggle) ? st.skip.filter(x => x !== d.rtoggle) : [...st.skip, d.rtoggle]; drawCard(ci); return; }
     if (d.rdrop != null) { const st = rget(matches[ci]!); st.extra = st.extra.filter(x => x !== d.rdrop); drawCard(ci); return; }
@@ -336,8 +373,18 @@ export function renderCoach(main: HTMLElement): () => void {
     if (d.act === 'recipe') { addRecipe(+d.i!); return; }
     if (d.act !== 'swap' && d.act !== 'snip') return;
     const hit = matches[+d.i!]!, term = hit.terms[+d.j!]!;
-    if (d.act === 'swap') { ta.value = apply(ta.value, [{ hit, term }]); active = -1; analyse(); toast(term.name + ' added to “' + short(hit.phrase) + '”'); }
+    if (d.act === 'swap') { ta.value = apply(ta.value, [{ hit, term, details: details(hit, term) }]); settle([term.id]); answers.delete(akey(hit, term)); active = -1; analyse(); toast(term.name + ' added to “' + short(hit.phrase) + '”'); }
     else copy(term.snippet, 'Example');
+  });
+  const unwire = wireFollowUps($('sugs'), key => {
+    if (key.startsWith('named:')) return aget(key);
+    const m = matches[+key.slice(4)]!; return aget(akey(m, picked(m)));
+  }, (key, block) => {
+    const card = block.closest<HTMLElement>('.card')!, out = card.querySelector('.gres q')!;
+    if (!key.startsWith('named:')) { const m = matches[+key.slice(4)]!, t = picked(m); out.textContent = weave(m.phrase, m, t, details(m, t)); return; }
+    const s = spots.find(x => 'named:' + x.term.id === key)!, d = detailText(s.asks, aget(key));
+    out.textContent = nameAt(s) + ' ' + d; out.parentElement!.hidden = !d;
+    card.querySelector<HTMLButtonElement>('[data-nadd]')!.disabled = !d;
   });
   const byName = new Map<string, Term>();
   for (const t of terms) { byName.set(t.name.toLowerCase(), t); for (const a of t.aliases) if (!byName.has(a.toLowerCase())) byName.set(a.toLowerCase(), t); }
@@ -360,13 +407,15 @@ export function renderCoach(main: HTMLElement): () => void {
     card.querySelector('.rint label span')!.textContent = word; el.setAttribute('aria-valuetext', word);
     card.querySelector('.gres q')!.textContent = m.phrase + ' (' + recipeClause(m.recipe!, terms, st) + ')';
   });
-  $('sugs').addEventListener('pointerover', e => { const s = (e.target as HTMLElement).closest<HTMLElement>('.sugs > .card'); if (s) setActive(+s.dataset.i!, false); });
+  $('sugs').addEventListener('pointerover', e => { const s = (e.target as HTMLElement).closest<HTMLElement>('.sugs > .card[data-i]'); if (s) setActive(+s.dataset.i!, false); });
   $('applyAll').addEventListener('click', () => {
     if (!matches.length) return toast('Nothing to apply');
     const n = matches.length;
-    for (const h of [...matches].sort((a, b) => b.start - a.start)) {
-      if (h.kind === 'recipe') ta.value = weaveRecipe(ta.value, h, terms, rget(h));
-      else if (h.kind !== 'guide') ta.value = apply(ta.value, [{ hit: h, term: picked(h) }]);
+    // Work out every detail first: it is read from the prompt as the writer left it.
+    const todo = [...matches].sort((a, b) => b.start - a.start).map(h => ({ h, d: h.terms.length ? details(h, picked(h)) : '' }));
+    for (const { h, d } of todo) {
+      if (h.kind === 'recipe') { ta.value = weaveRecipe(ta.value, h, terms, rget(h)); settle(recipeIds(h)); }
+      else if (h.kind !== 'guide') { ta.value = apply(ta.value, [{ hit: h, term: picked(h), details: d }]); if (d) settle([picked(h).id]); }
     }
     active = -1; analyse(); toast(`${n} suggestion${n > 1 ? 's' : ''} applied`);
   });
@@ -423,5 +472,5 @@ export function renderCoach(main: HTMLElement): () => void {
   if (pctx) $<HTMLDetailsElement>('proj').open = true;
   analyse();
 
-  return () => { stopSprint(); ro.disconnect(); removeEventListener('resize', onResize); removeEventListener('message', onMsg); };
+  return () => { unwire(); stopSprint(); ro.disconnect(); removeEventListener('resize', onResize); removeEventListener('message', onMsg); };
 }

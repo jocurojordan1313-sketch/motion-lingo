@@ -7,6 +7,7 @@
   "dependencies": {
     "@motion-lingo/brand": "0.1.0",
     "@motion-lingo/catalog": "0.1.0",
-    "@motion-lingo/coach": "0.1.0"
+    "@motion-lingo/coach": "0.1.0",
+    "@motion-lingo/coach-ui": "0.1.0"
   }
 }

@@ -2,11 +2,12 @@
    attachCoach(textarea, { panel }) highlights vague wording in the textarea and fills `panel` with suggestion cards.
    Picking a suggestion rewrites the prompt around the writer's own words. No framework, no network:
    everything runs in the page. Colors and fonts come from the host's CSS variables (see coach-ui.css). */
-import { areas, guides as allGuides, recipes as allRecipes, strength, terms as allTerms, triggers, type Term } from '@motion-lingo/catalog';
+import { areas, guides as allGuides, questions, recipes as allRecipes, strength, terms as allTerms, triggers, type Term } from '@motion-lingo/catalog';
 import {
-  INTENSITY, LEVELS, apply, buildContext, buildGuide, find, guideAreas, padOptions, parseHandoff, projectPicks, recipeClause, weave, weaveRecipe,
-  type Hit, type Level, type Project, type ProjectContext, type RecipeChoice
+  INTENSITY, LEVELS, apply, buildContext, buildGuide, detailText, find, guideAreas, padOptions, parseHandoff, projectPicks, questionsForHit, recipeClause, weave, weaveRecipe,
+  type Answers, type Hit, type Level, type Project, type ProjectContext, type RecipeChoice
 } from '@motion-lingo/coach';
+import { followUpsHTML, wireFollowUps } from './followups.ts';
 
 export type { Hit, Level, Project, Term };
 export { LEVELS };
@@ -69,6 +70,11 @@ export function attachCoach(ta: HTMLTextAreaElement, opts: CoachOptions): CoachH
   const gstate = new Map<string, { option?: number; strength?: number; area?: number }>();
   const key = (m: Hit) => m.kind + ':' + m.phrase.toLowerCase();
   const rget = (m: Hit) => { const k = key(m); if (!rstate.has(k)) rstate.set(k, { skip: [], extra: [], intensity: 3 }); return rstate.get(k)!; };
+  /** Follow-up answers per phrase and term. */
+  const answers = new Map<string, Answers>();
+  const aget = (m: Hit, t: Term) => { const k = key(m) + '|' + t.id; if (!answers.has(k)) answers.set(k, {}); return answers.get(k)!; };
+  const asksFor = (m: Hit, t: Term) => questionsForHit(ta.value, m, t, questions, ctx);
+  const details = (m: Hit, t: Term) => detailText(asksFor(m, t), aget(m, t));
   const picked = (m: Hit) => m.terms[Math.min(choice.get(key(m)) || 0, m.terms.length - 1)]!;
   panel.classList.add('cl-panel');
 
@@ -121,7 +127,8 @@ export function attachCoach(ta: HTMLTextAreaElement, opts: CoachOptions): CoachH
         <div class="cl-small"><b>Why it fits:</b> ${esc((m.why[j] || []).join(' · ') || 'It matches your wording.')}</div>
         ${t.aliases.length ? `<div class="cl-small"><b>Also called:</b> ${esc(t.aliases.slice(0, 6).join(', '))}</div>` : ''}
         <div class="cl-small"><b>Example prompt:</b> ${esc(t.snippet)}</div></details>
-      <div class="cl-res"><div>Your prompt would say: <q>${esc(weave(m.phrase, m, t))}</q></div><button type="button" class="cl-btn" data-use="${i}">Add to “${esc(short(m.phrase))}”</button></div></div>`;
+      ${followUpsHTML(asksFor(m, t), aget(m, t), String(i), 'cl-chip')}
+      <div class="cl-res"><div>Your prompt would say: <q>${esc(weave(m.phrase, m, t, details(m, t)))}</q></div><button type="button" class="cl-btn" data-use="${i}">Add to “${esc(short(m.phrase))}”</button></div></div>`;
   }
   function recipeCard(m: Hit, i: number) {
     const r = m.recipe!, st = rget(m);
@@ -180,7 +187,7 @@ export function attachCoach(ta: HTMLTextAreaElement, opts: CoachOptions): CoachH
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button'); if (!b || !panel.contains(b)) return;
     const d = b.dataset, ci = +(b.closest<HTMLElement>('.cl-card')?.dataset.i ?? -1);
     if (d.pick != null) { choice.set(key(hits[+d.pick]!), +d.j!); redraw(+d.pick); return; }
-    if (d.use != null) { const m = hits[+d.use]!; rewrite(apply(ta.value, [{ hit: m, term: picked(m) }])); return; }
+    if (d.use != null) { const m = hits[+d.use]!, t = picked(m); rewrite(apply(ta.value, [{ hit: m, term: t, details: details(m, t) }])); return; }
     if (d.rtoggle != null) { const st = rget(hits[ci]!); st.skip = st.skip.includes(d.rtoggle) ? st.skip.filter(x => x !== d.rtoggle) : [...st.skip, d.rtoggle]; redraw(ci); return; }
     if (d.rdrop != null) { const st = rget(hits[ci]!); st.extra = st.extra.filter(x => x !== d.rdrop); redraw(ci); return; }
     if (d.raddgo != null) { addStep(+d.raddgo); return; }
@@ -207,6 +214,10 @@ export function attachCoach(ta: HTMLTextAreaElement, opts: CoachOptions): CoachH
   const onInput = () => { drawBackdrop(); clearTimeout(timer); timer = window.setTimeout(analyse, opts.debounce ?? 120); };
   ta.addEventListener('input', onInput); ta.addEventListener('scroll', onScroll);
   panel.addEventListener('click', onClick); panel.addEventListener('keydown', onKey); panel.addEventListener('input', onRange);
+  const unwire = wireFollowUps(panel, k => { const m = hits[+k]!; return aget(m, picked(m)); }, (k, block) => {
+    const m = hits[+k]!, t = picked(m);
+    block.closest<HTMLElement>('.cl-card')!.querySelector('.cl-res q')!.textContent = weave(m.phrase, m, t, details(m, t));
+  });
   analyse();
 
   return {
@@ -216,14 +227,15 @@ export function attachCoach(ta: HTMLTextAreaElement, opts: CoachOptions): CoachH
     hits: () => hits,
     applyAll() {
       let text = ta.value;
-      for (const h of [...hits].sort((a, b) => b.start - a.start)) {
+      const todo = [...hits].sort((a, b) => b.start - a.start).map(h => ({ h, d: h.terms.length ? details(h, picked(h)) : '' }));
+      for (const { h, d } of todo) {
         if (h.kind === 'recipe') text = weaveRecipe(text, h, allTerms, rget(h));
-        else if (h.kind !== 'guide') text = apply(text, [{ hit: h, term: picked(h) }]);
+        else if (h.kind !== 'guide') text = apply(text, [{ hit: h, term: picked(h), details: d }]);
       }
       rewrite(text);
     },
     destroy() {
-      clearTimeout(timer); ro?.disconnect();
+      clearTimeout(timer); ro?.disconnect(); unwire();
       ta.removeEventListener('input', onInput); ta.removeEventListener('scroll', onScroll);
       panel.removeEventListener('click', onClick); panel.removeEventListener('keydown', onKey); panel.removeEventListener('input', onRange);
       panel.innerHTML = ''; panel.classList.remove('cl-panel');

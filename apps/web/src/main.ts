@@ -1,5 +1,6 @@
 import '@motion-lingo/brand/tokens.css';
 import '@motion-lingo/brand/ui.css';
+import '@motion-lingo/coach-ui/followups.css';
 import './app.css';
 import { loadMedia, mountSlots, restoreTheme, ripples, setTheme, syncTabs, turnPage, type Transition } from '@motion-lingo/brand';
 import { byId, media } from './lib.ts';

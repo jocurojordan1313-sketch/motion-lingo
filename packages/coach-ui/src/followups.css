@@ -1,0 +1,15 @@
+/* Follow-up questions on a suggestion card. Uses the coach panel's variables when there is one, else the brand tokens. */
+.fu { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 12px; }
+.fu__head { font-weight: 700; font-size: 14px; }
+.fu__head span { font-weight: 400; color: var(--_soft, var(--color-ink-soft, #4a5383)); margin-left: 4px; }
+.fu__q { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.fu__ask { font-size: 14px; }
+.fu__opts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.fu__opts button { min-height: 36px; max-width: 100%; text-align: left; flex-wrap: wrap; }
+.fu__opts small { font-weight: 400; font-size: 12px; opacity: .8; margin-left: 6px; }
+.fu__dot { flex: none; display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; border: 1px solid currentColor; }
+.fu__in { flex: 1 1 130px; min-width: 0; min-height: 36px; box-sizing: border-box; font: inherit; font-size: 14px; padding: 4px 12px; border-radius: 999px; border: 1.5px solid var(--_line, var(--color-line, #e3d3a6)); background: var(--_surface, var(--color-surface, #FFF4D6)); color: var(--_ink, var(--color-ink, #14215C)); }
+.fu__in::placeholder { color: var(--_soft, var(--color-ink-soft, #4a5383)); opacity: .85; }
+.fu__in:focus-visible { outline: 2px solid var(--_ink, var(--color-ink, #14215C)); outline-offset: 1px; }
+.fu__pair { display: flex; min-width: 0; flex: 1 1 100%; gap: 8px; align-items: center; }
+@media (pointer: coarse) { .fu__in { font-size: 16px; min-height: 44px; } .fu__opts button { min-height: 44px; } }

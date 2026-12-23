@@ -1,5 +1,5 @@
 import { triggers } from '@motion-lingo/catalog';
-import { copy, byId, esc, readable, recipes, relatedTerms, slot, terms, termLink, guides } from '../lib.ts';
+import { copy, byId, esc, questions, readable, recipes, relatedTerms, slot, terms, termLink, guides } from '../lib.ts';
 
 export function renderTerm(main: HTMLElement, id: string): () => void {
   const t = byId.get(id);
@@ -30,6 +30,7 @@ export function renderTerm(main: HTMLElement, id: string): () => void {
           ${block('Helps you', tags((t.goals || []).map(readable)))}
           ${block('More likely when the prompt mentions', tags((trig.ctx || []).map(readable)))}
           ${block('Not suggested when the sentence mentions', tags((trig.not || []).map(readable), 'tag--no'))}
+          ${block('Good to add', tags((t.asks || []).map(id => questions[id]!.ask)))}
           ${block('Best for', tags(medium.map(m => (m === 'ui' ? 'UI' : m))))}
           ${block('Used in', tags(t.tools))}
           ${block('Part of these recipes', inRecipes.length ? `<div class="tags">${inRecipes.map(r => `<a class="tag" href="#/recipes#${esc(r.id)}">${esc(r.goal)}</a>`).join('')}</div>` : '')}
