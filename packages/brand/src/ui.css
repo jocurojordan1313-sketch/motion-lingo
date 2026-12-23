@@ -188,6 +188,29 @@ mark.hl.is-active { background: color-mix(in srgb, var(--color-brand) 45%, trans
   .sprint__wind i { left: auto; right: 8%; } .sprint__wind i:nth-child(even) { right: 58%; }
 }
 
+/* ---------- red chameleon (mascot.ts, "fuming"): about to blow, steam jetting out both sides ---------- */
+.fuming { --skin: var(--color-red); display: block; width: 100%; height: auto; overflow: visible; }
+.fuming .mascot__leg, .fuming .mascot__far .mascot__leg { transform: none; animation: none; }
+.fuming .mascot__tail { animation-duration: .5s; }
+.fuming__body { transform-origin: 250px 290px; animation: fume 1.6s ease-in-out infinite; }
+.fuming__puff path { fill: var(--color-cream); stroke: var(--color-navy); stroke-width: 4; stroke-linejoin: round; }
+.fuming__puff { opacity: 0; animation: steam 1.6s cubic-bezier(.15, .6, .4, 1) infinite; animation-delay: calc(var(--n) * .11s - 1.6s); }
+.fuming__puff:nth-child(even) { --dy: -62px; } .fuming__puff:nth-child(3) { --dy: 6px; }
+.fuming__tongue { transform-origin: 398px 168px; animation: pant .8s ease-in-out infinite alternate; }
+.fuming__pupil { animation: jitter 1.6s steps(1) infinite; }
+.fuming__brow { animation: fret 1.6s ease-in-out infinite; }
+.fuming__sweat { animation: sweat 1.6s ease-in infinite; }
+@keyframes fret { 0%, 100% { transform: none; } 30%, 45% { transform: translateY(-6px); } }
+@keyframes sweat { 0% { opacity: 0; transform: translateY(-12px) scale(.6); } 20%, 60% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(46px); } }
+@keyframes fume { 0%, 100% { transform: scale(1.03, .96); } 26% { transform: scale(.97, 1.05); } 32% { transform: translateX(-4px) scale(1.04, .97); } 37% { transform: translateX(4px) scale(1.04, .97); } 42% { transform: translateX(-3px) scale(1.03, .98); } 47% { transform: translateX(3px); } 60% { transform: none; } }
+@keyframes steam { 0%, 18% { opacity: 0; transform: translate(-12px, 0) scale(.3); } 24% { opacity: 1; } 62% { opacity: 1; } 100% { opacity: 0; transform: translate(84px, var(--dy, -26px)) scale(1.35); } }
+@keyframes pant { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
+@keyframes jitter { 0%, 100% { transform: none; } 30% { transform: translate(-4px, -3px); } 38% { transform: translate(5px, 2px); } 46% { transform: translate(-3px, 3px); } 54% { transform: none; } 80% { transform: translate(0, 7px); } }
+@media (prefers-reduced-motion: reduce) {
+  .fuming * { animation: none !important; }
+  .fuming__puff:nth-child(1) { opacity: 1; transform: translate(12px, -6px) scale(.8); } .fuming__puff:nth-child(2) { opacity: 1; transform: translate(50px, -34px) scale(1.15); }
+}
+
 /* ---------- tabs with a sliding underline ---------- */
 .tabs { display: flex; gap: var(--space-4); position: relative; border-bottom: 1px solid var(--color-line); }
 .tabs a, .tabs button { background: none; border: 0; padding: var(--space-3) 0; cursor: pointer; text-decoration: none; font-weight: var(--font-weight-medium); color: var(--color-ink-soft); transition: color var(--motion-duration-fast); }

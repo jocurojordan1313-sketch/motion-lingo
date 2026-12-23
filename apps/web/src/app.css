@@ -192,7 +192,6 @@ a.tag:hover { background: var(--color-line); transform: translateY(var(--motion-
 .pending[hidden] { display: none; }
 
 /* Compact form for other AI agents (Pro) */
-.pro { font-size: var(--font-size-xs, .72rem); font-weight: var(--font-weight-bold, 700); letter-spacing: .04em; text-transform: uppercase; background: var(--color-navy, #14215C); color: var(--color-yellow, #FFDD00); border-radius: 999px; padding: 1px 7px; margin-left: 6px; vertical-align: middle; }
 .compact { margin-top: var(--space-3); }
 .crows { display: grid; gap: var(--space-2); margin: var(--space-2) 0; }
 .crow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }

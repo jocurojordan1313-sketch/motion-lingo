@@ -1,8 +1,8 @@
 // Checks the term catalog: unique ids, valid categories, regexes that compile, links that resolve,
 // and no suggestions on plain sentences that have nothing to do with motion.
 // Run: npm run validate
-import { CATEGORIES, areas, askProblems, asks, guides, questions, recipes, terms, triggers } from '../packages/catalog/src/index.ts';
-import { find, namedTerms } from '../packages/coach/src/index.ts';
+import { CATEGORIES, areas, askProblems, asks, guides, questions, recipes, spiceMoods, spiceNegations, spices, terms, triggers } from '../packages/catalog/src/index.ts';
+import { find, findSpice, namedTerms } from '../packages/coach/src/index.ts';
 
 const errors: string[] = [], warnings: string[] = [];
 const ids = new Set<string>();
@@ -33,6 +33,12 @@ for (const [id, tr] of Object.entries(triggers.terms)) {
 for (const c of CATEGORIES) if (!(c in triggers.catMedium)) errors.push(`catMedium missing ${c}`);
 for (const r of recipes) for (const p of r.phases) for (const [id] of p.items) if (id && !ids.has(id)) errors.push(`recipe ${r.id}: unknown term ${id}`);
 for (const g of guides) for (const o of g.options) for (const id of o.terms) if (!ids.has(id)) errors.push(`guide ${g.id}: unknown term ${id}`);
+for (const p of spices) {
+  if (spices.filter(x => x.id === p.id).length > 1) errors.push(`duplicate spice pair: ${p.id}`);
+  for (const e of p.effects) if (!ids.has(e.term)) errors.push(`spice ${p.id}: unknown term ${e.term}`);
+  [...p.cues, ...(p.not || [])].forEach(c => re(c, `spice ${p.id}`));
+}
+[...spiceMoods.calm, ...spiceMoods.loud, ...spiceNegations].forEach(c => re(c, 'spice words'));
 for (const a of areas) for (const c of a.cats || []) if (!CATEGORIES.includes(c)) errors.push(`area ${a.label}: unknown category ${c}`);
 
 // Follow-up questions: every id resolves, wording has its blanks, patterns compile.
@@ -61,6 +67,7 @@ const PLAIN = [
   'Book a table for two at seven and remind me to call mom.',
 ];
 for (const s of PLAIN) {
+  for (const h of findSpice(s, spices, terms, { triggers })) errors.push(`spice false positive on "${s}": ${h.phrase} -> ${h.pair.id}`);
   const hits = find(s, terms, { triggers, recipes, guides, level: 'eager', meaning: false }); // cue patterns only; meaning matches are scored in research/eval (npm run eval)
   const named = namedTerms(s, terms, questions);
   if (named.length) errors.push(`follow-up on plain sentence "${s}": ${named.map(n => n.term.id).join(', ')}`);

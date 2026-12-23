@@ -11,3 +11,7 @@ export { questionsFor, questionsForHit, detailText, answerText, answerFor, named
 export type { Ask, Answer, Answers, NamedTerm } from './followups.ts';
 export { buildGuide, guideAreas } from './guide.ts';
 export type { GuidePicks, GuideResult } from './guide.ts';
+export { findSpice, spiceShop, spiced, leadWording, extraWording, isMeal } from './spice.ts';
+export type { SpiceHit, SpiceOptions, SpiceTarget, Shop, ShopItem, ShopOptions, RecipeAccess } from './spice.ts';
+export { findSaved, applySaved, savedText, usesSaved, parseWords } from './saved.ts';
+export type { SavedWord, SavedUse } from './saved.ts';

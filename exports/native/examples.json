@@ -23,7 +23,27 @@
      "guide": null,
      "rewrite": "one by one, using staggered reveal",
      "subject": "letters",
-     "detail": null
+     "detail": null,
+     "spice": {
+      "pairs": [
+       "letters-with-attitude"
+      ],
+      "first_items": [
+       "accordion",
+       "textreveal",
+       "tilthover",
+       "skeleton",
+       "easing",
+       "megamenu",
+       "morph",
+       "maskreveal",
+       "revealonscroll",
+       "infinitescroll",
+       "wavetext",
+       "choreography"
+      ],
+      "rewrite": "one by one (staggered reveal, plus a little bounce on every letter and a soft pop sound on each)"
+     }
     },
     {
      "phrase": "squishes when it lands",
@@ -39,7 +59,27 @@
      "guide": null,
      "rewrite": "squishes when it lands, using squash and stretch",
      "subject": "ball",
-     "detail": null
+     "detail": null,
+     "spice": {
+      "pairs": [
+       "dust-and-thump"
+      ],
+      "first_items": [
+       "landsquash",
+       "arcs",
+       "overshoot",
+       "weight",
+       "slapstick",
+       "followthrough",
+       "cartoonphysics",
+       "doublebounce",
+       "exaggeration",
+       "anticipation",
+       "easeoutbounce",
+       "claydough"
+      ],
+      "rewrite": "squishes when it lands (squash and stretch, plus a dust puff at the base and a deep impact hit)"
+     }
     }
    ],
    "compact": "The letters show up one by one, then a ball drops in and squishes when it lands.\nletters(staggered-reveal)\nball(squash-and-stretch)"
@@ -62,7 +102,25 @@
      "guide": null,
      "rewrite": "slows down at the end, using ease in / ease out",
      "subject": "title",
-     "detail": null
+     "detail": null,
+     "spice": {
+      "pairs": [],
+      "first_items": [
+       "cushion",
+       "easeoutexpo",
+       "stagger",
+       "accordion",
+       "favouring",
+       "snap",
+       "interpolation",
+       "maskreveal",
+       "mograph",
+       "durationtokens",
+       "keyframe",
+       "oddlysatisfying"
+      ],
+      "rewrite": "slows down at the end (ease in / ease out, plus cushion and a sharp ease-out curve)"
+     }
     }
    ],
    "compact": "The title slides up and slows down at the end.\ntitle(ease-in-ease-out)"
@@ -81,7 +139,8 @@
      "guide": null,
      "rewrite": "hit to feel hard (clear intensity; wind-up: anticipation, smear frame, speed lines; contact: hit stop, hit flash, impact frame, screen shake, crash zoom; aftermath: knockback, impact debris, damage numbers, follow-through)",
      "subject": "hit",
-     "detail": null
+     "detail": null,
+     "spice": null
     }
    ],
    "compact": "When the hero punches the robot, I want the hit to feel hard.\nhit(anticipation + smear-frame + speed-lines > hit-stop + hit-flash + impact-frame + screen-shake + crash-zoom > knockback + impact-debris + damage-numbers + follow-through)@clear"
@@ -104,7 +163,25 @@
      "guide": null,
      "rewrite": "look powerful (low-angle hero shot)",
      "subject": "shot",
-     "detail": null
+     "detail": null,
+     "spice": {
+      "pairs": [],
+      "first_items": [
+       "shoulderlevel",
+       "swell",
+       "orbit",
+       "eyelevel",
+       "anamorphic",
+       "kneelevel",
+       "groundlevel",
+       "moneyshot",
+       "arcshot",
+       "dollyzoom",
+       "hitstop",
+       "shake"
+      ],
+      "rewrite": "look powerful (low-angle hero shot, plus shoulder-level shot and a musical swell)"
+     }
     },
     {
      "phrase": "show how huge",
@@ -120,7 +197,27 @@
      "guide": null,
      "rewrite": "show how huge (extreme wide establishing shot)",
      "subject": "city",
-     "detail": null
+     "detail": null,
+     "spice": {
+      "pairs": [
+       "size-it-up"
+      ],
+      "first_items": [
+       "rackfocus",
+       "aerial",
+       "dollyzoom",
+       "scale",
+       "silhouette",
+       "droneflyover",
+       "openingshot",
+       "wide",
+       "coverage",
+       "bridgingshot",
+       "anamorphic",
+       "locationtitle"
+      ],
+      "rewrite": "show how huge (extreme wide establishing shot, plus a slow pull out and a single braam)"
+     }
     }
    ],
    "compact": "I want them to look powerful, and I want to show how huge the city behind them is.\nshot(hero-shot)\ncity(establishing-shot)"
@@ -143,7 +240,25 @@
      "guide": null,
      "rewrite": "slides away really fast, using whip pan",
      "subject": "camera",
-     "detail": "away"
+     "detail": "away",
+     "spice": {
+      "pairs": [],
+      "first_items": [
+       "jumpcut",
+       "stretchtransition",
+       "crashzoom",
+       "motionblur",
+       "pushtransition",
+       "invisiblecut",
+       "whiptilt",
+       "rollingshutter",
+       "speedlines",
+       "whoosh",
+       "doppler",
+       "iris"
+      ],
+      "rewrite": "slides away really fast (whip pan, plus jump cut and stretch transition)"
+     }
     },
     {
      "phrase": "fades into",
@@ -160,7 +275,27 @@
      "guide": null,
      "rewrite": "fades into, using cross dissolve",
      "subject": "shot",
-     "detail": null
+     "detail": null,
+     "spice": {
+      "pairs": [
+       "glint-and-sting"
+      ],
+      "first_items": [
+       "lumafade",
+       "diptowhite",
+       "morphcut",
+       "rippledissolve",
+       "wash",
+       "matchdissolve",
+       "crosszoom",
+       "multipleexposure",
+       "lightleak",
+       "defocus",
+       "fadetoblack",
+       "musiccrossfade"
+      ],
+      "rewrite": "fades into (cross dissolve, plus a shimmer sweep across it and a short logo sting)"
+     }
     }
    ],
    "compact": "The camera slides away really fast to the next shot, which fades into the end card.\ncamera(whip-pan: away)\nshot(cross-dissolve)"
@@ -184,7 +319,28 @@
      "guide": null,
      "rewrite": "feel lonely (heavy negative space)",
      "subject": "ending",
-     "detail": null
+     "detail": null,
+     "spice": {
+      "pairs": [
+       "air-and-light",
+       "slow-breath"
+      ],
+      "first_items": [
+       "isolation",
+       "gestalt",
+       "figureground",
+       "dutch",
+       "minimalism",
+       "breathingroom",
+       "framewithin",
+       "dominance",
+       "shortsiding",
+       "silhouette",
+       "fillframe",
+       "horizonline"
+      ],
+      "rewrite": "feel lonely (heavy negative space, plus soft god rays and dust drifting in the air)"
+     }
     },
     {
      "phrase": "dreamy",
@@ -202,7 +358,28 @@
      "guide": null,
      "rewrite": "dreamy (shallow depth of field, f/1.4 bokeh)",
      "subject": "ending",
-     "detail": null
+     "detail": null,
+     "spice": {
+      "pairs": [
+       "air-and-light",
+       "slow-breath"
+      ],
+      "first_items": [
+       "catseye",
+       "ovalbokeh",
+       "swirlybokeh",
+       "bokehballs",
+       "aperture",
+       "splitdiopter",
+       "focusfalloff",
+       "deepfocus",
+       "sensorsize",
+       "diffusion",
+       "halation",
+       "softfocus"
+      ],
+      "rewrite": "dreamy (shallow depth of field, f/1.4 bokeh, plus soft god rays and dust drifting in the air)"
+     }
     }
    ],
    "compact": "The ending should feel lonely and a little dreamy.\nending(negative-space + shallow-depth-of-field)"
@@ -224,7 +401,25 @@
      "guide": null,
      "rewrite": "background is blurry, using shallow depth of field",
      "subject": "background",
-     "detail": null
+     "detail": null,
+     "spice": {
+      "pairs": [],
+      "first_items": [
+       "bokehballs",
+       "catseye",
+       "ovalbokeh",
+       "swirlybokeh",
+       "aperture",
+       "splitdiopter",
+       "focusfalloff",
+       "sensorsize",
+       "anamorphic",
+       "rackfocus",
+       "ndfilter",
+       "foregroundframing"
+      ],
+      "rewrite": "background is blurry (shallow depth of field, plus bokeh balls from background lights and cat’s-eye bokeh)"
+     }
     },
     {
      "phrase": "look washed out",
@@ -240,7 +435,25 @@
      "guide": null,
      "rewrite": "look washed out, using contrast",
      "subject": "colours",
-     "detail": null
+     "detail": null,
+     "spice": {
+      "pairs": [],
+      "first_items": [
+       "liftedblacks",
+       "crushedblacks",
+       "curves",
+       "tonalrange",
+       "bleachbypass",
+       "colorwheels",
+       "pastel",
+       "fadedfilm",
+       "clarity",
+       "huevshue",
+       "grading",
+       "filmemulation"
+      ],
+      "rewrite": "look washed out (contrast, plus lifted, faded blacks and crushed blacks)"
+     }
     }
    ],
    "compact": "The background is blurry and the colours look washed out.\nbackground(shallow-depth-of-field)\ncolours(contrast)"
@@ -259,7 +472,8 @@
      "guide": "bold",
      "rewrite": null,
      "subject": null,
-     "detail": null
+     "detail": null,
+     "spice": null
     }
    ],
    "compact": "Logo intro for my channel. I want it to be bold."
@@ -280,7 +494,25 @@
      "guide": null,
      "rewrite": "camera follows, using tracking shot",
      "subject": "camera",
-     "detail": null
+     "detail": null,
+     "spice": {
+      "pairs": [],
+      "first_items": [
+       "crabshot",
+       "russianarm",
+       "carmount",
+       "gimbal",
+       "steadicam",
+       "rearshot",
+       "counterdolly",
+       "arcshot",
+       "wide",
+       "fpvdrone",
+       "pan",
+       "dollytrack"
+      ],
+      "rewrite": "camera follows (tracking shot, plus crab shot and russian arm)"
+     }
     }
    ],
    "compact": "The camera follows her down the hallway and then spins around her.\ncamera(tracking-shot)"
@@ -301,7 +533,25 @@
      "guide": null,
      "rewrite": "Cards show up one by one, using staggered reveal",
      "subject": "page",
-     "detail": null
+     "detail": null,
+     "spice": {
+      "pairs": [],
+      "first_items": [
+       "accordion",
+       "tilthover",
+       "skeleton",
+       "easing",
+       "megamenu",
+       "morph",
+       "maskreveal",
+       "overshoot",
+       "revealonscroll",
+       "infinitescroll",
+       "choreography",
+       "listreorder"
+      ],
+      "rewrite": "Cards show up one by one (staggered reveal, plus accordion and tilt on hover)"
+     }
     },
     {
      "phrase": "bounces",
@@ -316,7 +566,28 @@
      "guide": null,
      "rewrite": "bounces, using squash and stretch",
      "subject": "button",
-     "detail": null
+     "detail": null,
+     "spice": {
+      "pairs": [
+       "windup-and-wobble",
+       "press-and-ripple"
+      ],
+      "first_items": [
+       "followthrough",
+       "arcs",
+       "weight",
+       "slapstick",
+       "easeoutbounce",
+       "cartoonphysics",
+       "doublebounce",
+       "exaggeration",
+       "typestretch",
+       "momentum",
+       "spacing",
+       "settle"
+      ],
+      "rewrite": "bounces (squash and stretch, plus a quick anticipation beat first and an overshoot and settle)"
+     }
     },
     {
      "phrase": "when you hover",
@@ -331,7 +602,28 @@
      "guide": null,
      "rewrite": "when you hover, using hover effect",
      "subject": "button",
-     "detail": null
+     "detail": null,
+     "spice": {
+      "pairs": [
+       "press-and-ripple",
+       "windup-and-wobble"
+      ],
+      "first_items": [
+       "tilthover",
+       "magnetic",
+       "customcursor",
+       "pickuplift",
+       "focusring",
+       "tooltipanim",
+       "hoverreveal",
+       "dropshadow",
+       "bentogrid",
+       "animunderline",
+       "draganddrop",
+       "stagger"
+      ],
+      "rewrite": "when you hover (hover effect, plus a squashy press state and a ripple from the touch point)"
+     }
     }
    ],
    "compact": "Cards show up one by one when the page loads, and the button bounces when you hover it.\npage(staggered-reveal)\nbutton(squash-and-stretch + hover-effect)"
@@ -352,7 +644,27 @@
      "guide": null,
      "rewrite": "shakes, using screen shake",
      "subject": "screen",
-     "detail": null
+     "detail": null,
+     "spice": {
+      "pairs": [
+       "crack-and-ring"
+      ],
+      "first_items": [
+       "hitstop",
+       "debris",
+       "smear",
+       "impactframe",
+       "hitflash",
+       "knockback",
+       "crashzoom",
+       "anticipation",
+       "dmgnum",
+       "speedlines",
+       "spriteshake",
+       "shaketransition"
+      ],
+      "rewrite": "shakes (screen shake, plus a shockwave ring and a single white flash frame)"
+     }
     },
     {
      "phrase": "freezes for a second",
@@ -367,7 +679,25 @@
      "guide": null,
      "rewrite": "freezes for a second (hit stop)",
      "subject": "bomb",
-     "detail": null
+     "detail": null,
+     "spice": {
+      "pairs": [],
+      "first_items": [
+       "shake",
+       "impactframe",
+       "hitflash",
+       "debris",
+       "smear",
+       "speedlines",
+       "knockback",
+       "dmgnum",
+       "anticipation",
+       "crashzoom",
+       "spriteshake",
+       "hitsparks"
+      ],
+      "rewrite": "freezes for a second (hit stop, plus screen shake and impact frame)"
+     }
     }
    ],
    "compact": "The screen shakes when the bomb goes off and everything freezes for a second.\nscreen(screen-shake)\nbomb(hit-stop)"
@@ -389,7 +719,25 @@
      "guide": null,
      "rewrite": "deep boom, using sub drop",
      "subject": "deep",
-     "detail": null
+     "detail": null,
+     "spice": {
+      "pairs": [],
+      "first_items": [
+       "impacthit",
+       "braam",
+       "textslam",
+       "downer",
+       "bassdrop",
+       "distortion",
+       "sweetener",
+       "soundlayering",
+       "riser",
+       "ducksfx",
+       "debrissfx",
+       "whooshtohit"
+      ],
+      "rewrite": "deep boom (sub drop, plus a layered impact hit and a trailer braam)"
+     }
     }
    ],
    "compact": "A whoosh when the title flies in, then a deep boom on the logo.\ndeep(sub-drop)"
@@ -410,7 +758,25 @@
      "guide": null,
      "rewrite": "music gets quieter whenever someone talks (sidechain ducking)",
      "subject": "music",
-     "detail": null
+     "detail": null,
+     "spice": {
+      "pairs": [],
+      "first_items": [
+       "compression2",
+       "sidechain",
+       "loudness",
+       "voiceover",
+       "vococentrism",
+       "musicbed",
+       "roomtone",
+       "musicfade",
+       "stems",
+       "beatsync",
+       "dialogueclean",
+       "adr"
+      ],
+      "rewrite": "music gets quieter whenever someone talks (sidechain ducking, plus audio compression and sidechain pump)"
+     }
     }
    ],
    "compact": "The music gets quieter whenever someone talks.\nmusic(sidechain-ducking)"
@@ -433,7 +799,25 @@
      "guide": null,
      "rewrite": "old film with grain and scratches (with dust and scratches)",
      "subject": "shot",
-     "detail": null
+     "detail": null,
+     "spice": {
+      "pairs": [],
+      "first_items": [
+       "gateweave",
+       "lightleak",
+       "restoration",
+       "drawnonfilm",
+       "vinylcrackle",
+       "super8",
+       "halation",
+       "film16",
+       "grainmatch",
+       "scanlines",
+       "filmemulation",
+       "static"
+      ],
+      "rewrite": "old film with grain and scratches (with dust and scratches, plus gate weave and light leak transitions)"
+     }
     }
    ],
    "compact": "Make the shot look like an old film with grain and scratches.\nshot(dust-and-scratches)"
@@ -454,7 +838,25 @@
      "guide": null,
      "rewrite": "zooms in while moving, using dolly zoom",
      "subject": "camera",
-     "detail": null
+     "detail": null,
+     "spice": {
+      "pairs": [],
+      "first_items": [
+       "ecu",
+       "handheld",
+       "dutch",
+       "framewithin",
+       "smashcut",
+       "rackfocus",
+       "pushin",
+       "establishing",
+       "hero",
+       "silhouette",
+       "anamorphic",
+       "negative"
+      ],
+      "rewrite": "zooms in while moving (dolly zoom, plus extreme close-up and handheld camera)"
+     }
     },
     {
      "phrase": "room seems to stretch",
@@ -469,7 +871,25 @@
      "guide": null,
      "rewrite": "room seems to stretch (dolly zoom)",
      "subject": "room",
-     "detail": null
+     "detail": null,
+     "spice": {
+      "pairs": [],
+      "first_items": [
+       "ecu",
+       "handheld",
+       "dutch",
+       "framewithin",
+       "smashcut",
+       "rackfocus",
+       "pushin",
+       "establishing",
+       "hero",
+       "silhouette",
+       "anamorphic",
+       "negative"
+      ],
+      "rewrite": "room seems to stretch (dolly zoom, plus extreme close-up and handheld camera)"
+     }
     }
    ],
    "compact": "The camera zooms in while moving back so the room seems to stretch.\ncamera(dolly-zoom)\nroom(dolly-zoom)"
@@ -490,7 +910,25 @@
      "guide": null,
      "rewrite": "cut from the door closing to the door opening in another, using match cut",
      "subject": "shot",
-     "detail": "in"
+     "detail": "in",
+     "spice": {
+      "pairs": [],
+      "first_items": [
+       "bookend",
+       "callback",
+       "matchdissolve",
+       "supercut",
+       "outfitchange",
+       "contrastcut",
+       "cuttingonaction",
+       "eyetrace",
+       "metamorphosis",
+       "symmetry",
+       "handswipe",
+       "stoptrick"
+      ],
+      "rewrite": "cut from the door closing to the door opening in another (match cut, plus bookending and callback)"
+     }
     }
    ],
    "compact": "We cut from the door closing to the door opening in another house.\nshot(match-cut: in)"
@@ -512,7 +950,25 @@
      "guide": null,
      "rewrite": "face is lit from one side so half of it is in shadow (with split lighting)",
      "subject": "face",
-     "detail": "in"
+     "detail": "in",
+     "spice": {
+      "pairs": [],
+      "first_items": [
+       "rembrandt",
+       "crosslight",
+       "chiaroscuro",
+       "sidelight",
+       "contrastratio",
+       "mirrorshot",
+       "hardlight",
+       "loop",
+       "butterfly",
+       "kicker",
+       "lowkey",
+       "chromaticlight"
+      ],
+      "rewrite": "face is lit from one side so half of it is in shadow (with split lighting, plus Rembrandt lighting and cross lighting)"
+     }
     }
    ],
    "compact": "Her face is lit from one side so half of it is in shadow.\nface(split-lighting: in)"
@@ -533,7 +989,27 @@
      "guide": null,
      "rewrite": "sky turns orange and pink right before sunset (at golden hour)",
      "subject": "sky",
-     "detail": "right"
+     "detail": "right",
+     "spice": {
+      "pairs": [
+       "air-and-light"
+      ],
+      "first_items": [
+       "bluehour",
+       "lensflare",
+       "dappled",
+       "backlight",
+       "natural",
+       "colortemp",
+       "warmgrade",
+       "volumetric",
+       "contrejour",
+       "moonlight",
+       "hairlight",
+       "coolgrade"
+      ],
+      "rewrite": "sky turns orange and pink right before sunset (at golden hour, plus soft god rays and dust drifting in the air)"
+     }
     }
    ],
    "compact": "The sky turns orange and pink right before sunset.\nsky(golden-hour: right)"
@@ -554,7 +1030,25 @@
      "guide": null,
      "rewrite": "letter by letter, using typewriter text",
      "subject": "screen",
-     "detail": null
+     "detail": null,
+     "spice": {
+      "pairs": [],
+      "first_items": [
+       "terminal",
+       "monospace",
+       "textscramble",
+       "locationtitle",
+       "slabserif",
+       "streamingtext",
+       "typingsfx",
+       "asciitype",
+       "textanimator",
+       "interstitial",
+       "serif",
+       "splitflap"
+      ],
+      "rewrite": "letter by letter (typewriter text, plus terminal text and monospaced type)"
+     }
     }
    ],
    "compact": "Text types itself out letter by letter on the screen.\nscreen(typewriter-text)"
@@ -581,7 +1075,25 @@
      "guide": null,
      "rewrite": "black and white except for the red, using selective colour",
      "subject": "scene",
-     "detail": null
+     "detail": null,
+     "spice": {
+      "pairs": [],
+      "first_items": [
+       "graphicnoir",
+       "secondaries",
+       "dominance",
+       "huevshue",
+       "powerwindow",
+       "sepia",
+       "duotone",
+       "desaturated",
+       "noir",
+       "cyanotype",
+       "monochromatic",
+       "relighting"
+      ],
+      "rewrite": "black and white except for the red (selective colour, plus graphic noir and secondary correction)"
+     }
     }
    ],
    "compact": "The scene goes black and white except for the red coat.\nscene(selective-colour)"
@@ -602,7 +1114,25 @@
      "guide": null,
      "rewrite": "shatters, using shatter",
      "subject": "glass",
-     "detail": null
+     "detail": null,
+     "spice": {
+      "pairs": [],
+      "first_items": [
+       "destruction",
+       "cellpattern",
+       "cardwipe",
+       "debris",
+       "fractalnoise",
+       "debrissfx",
+       "opticalflow",
+       "smokesim",
+       "pixelate",
+       "zerog",
+       "explosion",
+       "shockwave"
+      ],
+      "rewrite": "shatters (shatter, plus a destruction simulation and falling debris and cell pattern)"
+     }
     }
    ],
    "compact": "Everything moves in slow motion as the glass shatters.\nglass(shatter)"
@@ -623,7 +1153,25 @@
      "guide": null,
      "rewrite": "tilted so the horizon (Dutch angle)",
      "subject": "camera",
-     "detail": null
+     "detail": null,
+     "spice": {
+      "pairs": [],
+      "first_items": [
+       "snorricam",
+       "dronetone",
+       "handheld",
+       "ecu",
+       "cameraroll",
+       "dollyzoom",
+       "diagonal",
+       "framewithin",
+       "horizonline",
+       "dutchcomp",
+       "dynamiccomp",
+       "shortsiding"
+      ],
+      "rewrite": "tilted so the horizon (Dutch angle, plus a snorricam shot and drone tone)"
+     }
     }
    ],
    "compact": "The camera is tilted so the horizon slants and it feels uneasy.\ncamera(dutch-angle)"
@@ -645,7 +1193,28 @@
      "guide": null,
      "rewrite": "menu slides in from the side, using side drawer",
      "subject": "menu",
-     "detail": "in"
+     "detail": "in",
+     "spice": {
+      "pairs": [
+       "blur-and-settle",
+       "open-and-dim"
+      ],
+      "first_items": [
+       "hamburger",
+       "bottomsheet",
+       "modalentrance",
+       "easeoutelastic",
+       "dragdismiss",
+       "popin",
+       "toast",
+       "stagger",
+       "sharedelement",
+       "rubberband",
+       "magicmove",
+       "morphicon"
+      ],
+      "rewrite": "menu slides in from the side (side drawer, plus motion blur on the move and a small overshoot and settle)"
+     }
     }
    ],
    "compact": "The menu slides in from the side and the rest of the page dims.\nmenu(side-drawer: in)"
@@ -664,7 +1233,8 @@
      "guide": "dynamic",
      "rewrite": null,
      "subject": null,
-     "detail": null
+     "detail": null,
+     "spice": null
     },
     {
      "phrase": "sparkle when you collect",
@@ -680,7 +1250,27 @@
      "guide": null,
      "rewrite": "sparkle when you collect, using collect burst",
      "subject": "sparkle",
-     "detail": null
+     "detail": null,
+     "spice": {
+      "pairs": [
+       "pop-and-burst"
+      ],
+      "first_items": [
+       "pickupbounce",
+       "lootdrop",
+       "magnetpickup",
+       "levelup",
+       "juice",
+       "powerup",
+       "xpgain",
+       "rumble",
+       "particles",
+       "easeoutelastic",
+       "rubberband",
+       "idle"
+      ],
+      "rewrite": "sparkle when you collect (collect burst, plus a quick spring in size and a small confetti burst)"
+     }
     }
    ],
    "compact": "The coin pops up with a little sparkle when you collect it.\nsparkle(collect-burst)"

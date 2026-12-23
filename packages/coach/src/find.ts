@@ -96,6 +96,13 @@ function knownRe(term: Term): RegExp | null {
   const words = [term.name.replace(/\s*\(.*\)$/, ''), ...term.aliases].map(w => w.trim().toLowerCase()).filter(w => w.length >= 4);
   return words.length ? new RegExp('\\b(?:' + words.map(escRe).join('|') + ')\\b', 'gi') : null;
 }
+/** Whether the text already names this term, by its name or a synonym. */
+export function namesTerm(term: Term, text: string): boolean {
+  let r = knownOnly.get(term);
+  if (r === undefined) { r = knownRe(term); knownOnly.set(term, r); }
+  return !!r?.test(text);
+}
+const knownOnly = new WeakMap<Term, RegExp | null>();
 function cues(obj: { cues: string[] }): RegExp[] {
   let c = compiled.get(obj);
   if (!c) { c = compile(obj.cues); compiled.set(obj, c); }
@@ -233,6 +240,7 @@ export function find(text: string, terms: Term[], opts: FindOptions = {}): Hit[]
         if (a[0] < b[1] && b[0] < a[1]) continue;
         if (e - s > 60 || /[.!?\n]/.test(text.slice(s, e))) continue;
         const ph = text.slice(s, e);
+        if (already(s, e)) continue;
         add(s, e, ph, 'pair', score('pair', s, e, ph));
       }
     }

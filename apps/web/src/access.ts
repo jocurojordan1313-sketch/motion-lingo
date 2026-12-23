@@ -1,7 +1,7 @@
 /* Stand-in for the free and Pro check. There are no accounts or payments yet, so this keeps a pretend plan on the
    device and the preview lets you switch it. When the real check exists, replace the bodies of these functions;
-   nothing else in the app reads the plan directly.
-   (Same file as the Spice it up branch; this copy adds the weekly Compact copy. Merge the two by keeping both.) */
+   nothing else in the app reads the plan directly. */
+import type { RecipeAccess } from '@motion-lingo/coach';
 import { load, save } from './lib.ts';
 
 export type Plan = 'free' | 'pro';
@@ -17,7 +17,7 @@ export function isoWeek(d = new Date()): string {
   return `${y}-W${String(w).padStart(2, '0')}`;
 }
 
-export const access = {
+export const access: RecipeAccess & { isPro(): boolean; recipesLeft(): number; canCompact(): boolean; useCompact(): void; pretend(plan: Plan, recipesLeft?: number): void } = {
   isPro: () => get().plan === 'pro',
   recipesLeft: () => get().recipesLeft,
   /** Pro, or a free recipe left. */
@@ -28,6 +28,6 @@ export const access = {
   canCompact: () => get().plan === 'pro' || get().compactWeek !== isoWeek(),
   /** Spends this week's free Compact copy (Pro is unlimited). */
   useCompact: () => { const s = get(); if (s.plan !== 'pro') save('plan', { ...s, compactWeek: isoWeek() }); },
-  /** Preview only: act as someone on this plan. */
-  pretend: (plan: Plan, recipesLeft = 0) => save('plan', { plan, recipesLeft })
+  /** Preview only: act as someone on this plan (keeps the Compact week). */
+  pretend: (plan, recipesLeft = 0) => save('plan', { ...get(), plan, recipesLeft })
 };
