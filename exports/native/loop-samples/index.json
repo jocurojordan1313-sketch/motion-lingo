@@ -1,0 +1,74 @@
+{
+ "version": 1,
+ "count": 9,
+ "size": 320,
+ "fps": 24,
+ "codec": "h264",
+ "bytes": 623165,
+ "loops": [
+  {
+   "id": "easing",
+   "file": "easing.mp4",
+   "seconds": 3,
+   "frames": 72,
+   "bytes": 14344
+  },
+  {
+   "id": "maskreveal",
+   "file": "maskreveal.mp4",
+   "seconds": 3.4166666666666665,
+   "frames": 82,
+   "bytes": 23494
+  },
+  {
+   "id": "crashzoom",
+   "file": "crashzoom.mp4",
+   "seconds": 2.5833333333333335,
+   "frames": 62,
+   "bytes": 40758
+  },
+  {
+   "id": "jumpcut",
+   "file": "jumpcut.mp4",
+   "seconds": 4,
+   "frames": 96,
+   "bytes": 18834
+  },
+  {
+   "id": "stagger",
+   "file": "stagger.mp4",
+   "seconds": 3.2083333333333335,
+   "frames": 77,
+   "bytes": 16843
+  },
+  {
+   "id": "dof",
+   "file": "dof.mp4",
+   "seconds": 4.416666666666667,
+   "frames": 106,
+   "bytes": 73781
+  },
+  {
+   "id": "negative",
+   "file": "negative.mp4",
+   "seconds": 6,
+   "frames": 144,
+   "bytes": 22161
+  },
+  {
+   "id": "whip",
+   "file": "whip.mp4",
+   "seconds": 3.4166666666666665,
+   "frames": 82,
+   "bytes": 45841
+  },
+  {
+   "id": "dollyzoom",
+   "file": "dollyzoom.mp4",
+   "seconds": 5,
+   "frames": 120,
+   "bytes": 367109
+  }
+ ],
+ "status": "sample, not yet reviewed for accuracy"
+}

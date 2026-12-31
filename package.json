@@ -16,6 +16,7 @@
     "source-check": "node --experimental-strip-types scripts/source-check.ts",
     "loops": "node --experimental-strip-types scripts/build-loops.ts",
     "loops:preview": "node --experimental-strip-types scripts/build-loop-preview.ts",
+    "loops:video": "node --experimental-strip-types scripts/build-loop-videos.ts",
     "sounds": "node --experimental-strip-types scripts/build-sounds.ts",
     "tokens": "node --experimental-strip-types scripts/build-tokens.ts",
     "export:native": "node --experimental-strip-types scripts/export-native.ts",
