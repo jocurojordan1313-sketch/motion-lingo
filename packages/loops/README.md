@@ -15,3 +15,7 @@ Short looping vector demos, one per term, drawn in code. Colors and lettering co
 Add `loop(termId, seconds, background, stillMoment, () => [...])` to the category file in `src/loops`. Everything can be a function of `t`, which runs 0 to 1 across the loop, and must end where it began. `src/parts.ts` has people, props and lettering; `src/motion.ts` has easing, springs and shakes.
 
 A loop earns its place when someone who has never heard the term can tell it apart from its neighbors: show what is particular to it, exaggerate that one thing, and keep the rest still. Do not reuse one animation under two names.
+
+## Video files for native apps
+
+`npm run loops:video -- <out folder> [ids...]` films every loop into a small MP4 (H.264, 320 x 320, 24 fps, no transparency), one per term id, plus an `index.json`. All of them take about 10 minutes. It needs ffmpeg and Playwright (`NODE_PATH=$(npm root -g)` if Playwright is installed globally). The files are not kept in main; `exports/native/loop-samples` on the working branch holds nine samples.
