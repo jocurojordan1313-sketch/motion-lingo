@@ -18,4 +18,4 @@ A loop earns its place when someone who has never heard the term can tell it apa
 
 ## Video files for native apps
 
-`npm run loops:video -- <out folder> [ids...]` films every loop into a small MP4 (H.264, 320 x 320, 24 fps, no transparency), one per term id, plus an `index.json`. All of them take about 10 minutes. It needs ffmpeg and Playwright (`NODE_PATH=$(npm root -g)` if Playwright is installed globally). The files are not kept in main; `exports/native/loop-samples` on the working branch holds nine samples.
+`npm run loops:video -- <out folder> [ids...]` films every loop into a small MP4 (H.264, 320 x 320, 24 fps, no transparency), one per term id, plus an `index.json`. All of them take about 10 minutes. It needs ffmpeg and Playwright (`NODE_PATH=$(npm root -g)` if Playwright is installed globally). The files are not kept in main: the finished set is on the `native-loops` branch, under `loops/<term id>.mp4`.
